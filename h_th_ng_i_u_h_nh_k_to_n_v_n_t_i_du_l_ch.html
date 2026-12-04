@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTY TNHH Du Lịch và vận tải ĐỨC ANH - Điều hành & Kế toán Vận tải</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono cho mã cuốc -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js cho biểu đồ thống kê -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Thanh điều hướng trên cùng (Header) -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Tên hệ thống -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-500 flex items-center justify-center text-white shadow-lg shadow-teal-500/30 shrink-0">
+                        <i class="fa-solid fa-van-shuttle text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm sm:text-base md:text-lg tracking-tight leading-tight block">CTY TNHH Du Lịch và vận tải <span class="text-teal-400">ĐỨC ANH</span></span>
+                        <span class="block text-[11px] text-slate-400">Điều hành Xe Nhà, Đối tác & Thu Chi</span>
+                    </div>
+                </div>
+
+                <!-- Menu điều hướng chính (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-1 bg-slate-800/80 p-1 rounded-xl">
+                    <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-teal-600 text-white shadow">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i>Tổng quan
+                    </button>
+                    <button onclick="switchView('trips')" id="nav-trips" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all">
+                        <i class="fa-solid fa-route mr-1.5"></i>Điều hành Cuốc xe
+                    </button>
+                    <button onclick="switchView('clients')" id="nav-clients" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all">
+                        <i class="fa-solid fa-address-book mr-1.5"></i>Mã Khách & Đối Tác Đặt
+                    </button>
+                    <button onclick="switchView('partners')" id="nav-partners" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all">
+                        <i class="fa-solid fa-handshake mr-1.5"></i>Đối soát Xe Đối tác
+                    </button>
+                    <button onclick="switchView('finance')" id="nav-finance" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all">
+                        <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i>Chi phí & Báo cáo P&L
+                    </button>
+                </nav>
+
+                <!-- Nút hành động nhanh -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openTripModal()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-sm shadow-sm transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Thêm cuốc xe</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu điều hướng Mobile / Tablet -->
+            <div class="flex lg:hidden border-t border-slate-800 py-2 gap-1 overflow-x-auto">
+                <button onclick="switchView('dashboard')" id="m-nav-dashboard" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-600 text-white text-center">Tổng quan</button>
+                <button onclick="switchView('trips')" id="m-nav-trips" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 text-center">Cuốc xe</button>
+                <button onclick="switchView('clients')" id="m-nav-clients" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 text-center">Mã Khách</button>
+                <button onclick="switchView('partners')" id="m-nav-partners" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 text-center">Xe Đối tác</button>
+                <button onclick="switchView('finance')" id="m-nav-finance" class="m-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 text-center">Thu & Chi</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Bộ lọc thời gian & Tiện ích xuất báo cáo chung -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1"><i class="fa-regular fa-calendar mr-1"></i>Kỳ thống kê:</span>
+                <select id="period-filter" onchange="refreshAllUI()" class="bg-slate-100 border-0 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-teal-500 cursor-pointer">
+                    <option value="all">Tất cả thời gian</option>
+                    <option value="this_month" selected>Tháng hiện tại</option>
+                    <option value="upcoming_7days">7 ngày tới (Lịch sắp chạy)</option>
+                </select>
+                <button onclick="resetDemoData()" title="Khôi phục dữ liệu mẫu ban đầu" class="text-xs text-slate-400 hover:text-slate-600 px-2.5 py-2 rounded-lg hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-rotate-right mr-1"></i>Dữ liệu mẫu
+                </button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openClientModal()" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-tag"></i> + Mã khách
+                </button>
+                <button onclick="openExpenseModal()" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-receipt"></i> + Chi vận hành
+                </button>
+                <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800 text-white hover:bg-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-excel"></i> Xuất CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 1: TỔNG QUAN (DASHBOARD) ==================== -->
+        <section id="view-dashboard" class="space-y-6">
+            <!-- 5 Thẻ KPI chính -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- KPI 1: Tổng Doanh Thu Đầu Vào -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tổng Thu Đầu Vào</p>
+                            <h3 id="kpi-revenue" class="text-xl font-bold text-slate-900 mt-1.5">0 ₫</h3>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-revenue-sub" class="text-[11px] text-slate-500 mt-2.5">Đã thu thực tế & công nợ</p>
+                </div>
+
+                <!-- KPI 2: Tổng Chi Phí Đầu Ra -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tổng Chi Đầu Ra</p>
+                            <h3 id="kpi-expense" class="text-xl font-bold text-rose-600 mt-1.5">0 ₫</h3>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-expense-sub" class="text-[11px] text-slate-500 mt-2.5">Trả đối tác + Vận hành</p>
+                </div>
+
+                <!-- KPI 3: Nợ Trả Xe Đối Tác -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Phải Trả Xe Đối Tác</p>
+                            <h3 id="kpi-partner-debt" class="text-xl font-bold text-amber-600 mt-1.5">0 ₫</h3>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-partner-sub" class="text-[11px] text-slate-500 mt-2.5">0 cuốc chưa tất toán</p>
+                </div>
+
+                <!-- KPI 4: Lợi Nhuận Ròng -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Lợi Nhuận Ròng</p>
+                            <h3 id="kpi-profit" class="text-xl font-bold text-emerald-600 mt-1.5">0 ₫</h3>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-margin" class="text-[11px] font-medium text-emerald-700 mt-2.5">Biên lợi nhuận: 0%</p>
+                </div>
+
+                <!-- KPI 5: Tiến Độ Cuốc Xe -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Số Cuốc Xe</p>
+                            <div class="flex items-baseline gap-2 mt-1.5">
+                                <h3 id="kpi-upcoming-count" class="text-xl font-bold text-indigo-600">0</h3>
+                                <span class="text-xs text-slate-400">sắp chạy /</span>
+                                <span id="kpi-completed-count" class="text-base font-bold text-slate-700">0</span>
+                                <span class="text-xs text-slate-400">xong</span>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2.5">Xe nhà & Xe thuê đối tác</p>
+                </div>
+            </div>
+
+            <!-- Khu vực Biểu đồ trực quan -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Biểu đồ Cột + Đường: Doanh thu vs Chi phí vs Lợi nhuận -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Biểu đồ Dòng tiền Đầu vào & Đầu ra</h2>
+                            <p class="text-xs text-slate-500">So sánh doanh thu, chi phí (gồm trả đối tác) và lãi ròng</p>
+                        </div>
+                    </div>
+                    <div class="h-72 relative w-full">
+                        <canvas id="cashflowChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Biểu đồ Tròn: Tỷ trọng Nguồn Thu Khách Hàng -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                    <h2 class="text-base font-bold text-slate-900 mb-1">Tỷ trọng Nguồn Thu Đầu Vào</h2>
+                    <p class="text-xs text-slate-500 mb-4">Phân bổ doanh thu theo kênh đặt xe</p>
+                    <div class="h-56 relative w-full flex items-center justify-center">
+                        <canvas id="sourceChart"></canvas>
+                    </div>
+                    <div id="source-legend" class="mt-4 space-y-1.5 text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Danh sách Cuốc xe Sắp Thực Hiện (Ưu tiên điều hành) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                            Lịch Cuốc Xe Sắp Thực Hiện & Đang Chạy
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Theo dõi mã cuốc, đơn vị thực hiện (xe nhà/đối tác) và nguồn thu dự kiến</p>
+                    </div>
+                    <button onclick="switchView('trips')" class="text-xs font-semibold text-teal-600 hover:text-teal-700">
+                        Xem toàn bộ danh sách <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200/80">
+                                <th class="py-3 px-4 font-semibold">Mã Cuốc & Giờ Đón</th>
+                                <th class="py-3 px-4 font-semibold">Lộ Trình & Nguồn Khách</th>
+                                <th class="py-3 px-4 font-semibold">Đơn Vị Thực Hiện</th>
+                                <th class="py-3 px-4 font-semibold text-right">Đầu Vào (Thu)</th>
+                                <th class="py-3 px-4 font-semibold text-right">Đầu Ra / Đối Tác</th>
+                                <th class="py-3 px-4 font-semibold text-center">Xử Lý Nhanh</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-upcoming-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render qua JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ĐIỀU HÀNH CUỐC XE ==================== -->
+        <section id="view-trips" class="hidden space-y-5">
+            <!-- Thanh công cụ lọc cuốc xe -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col lg:flex-row gap-3 justify-between">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setTripFilter('all')" class="trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white" data-status="all">Tất cả</button>
+                    <button onclick="setTripFilter('upcoming')" class="trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-status="upcoming">Sắp thực hiện</button>
+                    <button onclick="setTripFilter('ongoing')" class="trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-status="ongoing">Đang chạy</button>
+                    <button onclick="setTripFilter('completed')" class="trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-status="completed">Đã hoàn thành</button>
+                    <button onclick="setTripFilter('cancelled')" class="trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-status="cancelled">Đã hủy</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="trip-fleet-filter" onchange="renderTripsTable()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:ring-2 focus:ring-teal-500">
+                        <option value="all">Tất cả loại xe (Nhà & Đối tác)</option>
+                        <option value="inhouse">Chỉ Xe công ty (Xe nhà)</option>
+                        <option value="partner">Chỉ Xe thuê đối tác</option>
+                    </select>
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="trip-search" oninput="renderTripsTable()" placeholder="Tìm mã cuốc, đối tác, lộ trình..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng danh sách cuốc xe đầy đủ -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-semibold">Mã Cuốc & Trạng Thái</th>
+                                <th class="py-3.5 px-4 font-semibold">Lộ Trình & Nguồn Thu</th>
+                                <th class="py-3.5 px-4 font-semibold">Xe Thực Hiện / Đối Tác</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Đầu Vào (Thu)</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Đầu Ra (Chi / Trả Đối Tác)</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Lợi Nhuận Ròng</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trips-table-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render qua JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: MÃ KHÁCH HÀNG & ĐỐI TÁC ĐẶT XE ==================== -->
+        <section id="view-clients" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Danh Bạ Mã Khách Hàng & Đối Tác Đặt Xe</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Tạo mã riêng cho từng khách sạn, công ty du lịch, đại lý hoặc khách VIP để chọn nhanh và theo dõi doanh thu, chính sách VAT</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative w-full sm:w-60">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="client-search" oninput="renderClientsTable()" placeholder="Tìm mã KH, tên đối tác, SĐT..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <button onclick="openClientModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-plus"></i> Tạo mã khách mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bảng danh sách mã khách -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-semibold">Mã Khách</th>
+                                <th class="py-3.5 px-4 font-semibold">Tên Khách Hàng / Đơn Vị Đặt</th>
+                                <th class="py-3.5 px-4 font-semibold">Phân Nhóm & Liên Hệ</th>
+                                <th class="py-3.5 px-4 font-semibold">Chính Sách VAT & Thanh Toán</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">Số Cuốc</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Tổng Doanh Thu</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Công Nợ Phải Thu</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render qua JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ĐỐI SOÁT XE THUÊ ĐỐI TÁC ==================== -->
+        <section id="view-partners" class="hidden space-y-6">
+            <!-- Tổng hợp công nợ theo từng đối tác -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Tổng Hợp Công Nợ Phải Trả Nhà Xe / Đối Tác</h2>
+                        <p class="text-xs text-slate-500">Thống kê chi phí đầu ra phải thanh toán cho các đơn vị cung cấp xe ngoài</p>
+                    </div>
+                </div>
+                <div id="partner-summary-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Render qua JS -->
+                </div>
+            </div>
+
+            <!-- Chi tiết từng cuốc bắn đối tác -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Chi Tiết Các Cuốc Giao Xe Đối Tác</h3>
+                        <p class="text-xs text-slate-500">Theo dõi giá thu khách, giá giao đối tác, hoa hồng chênh lệch và trạng thái thanh toán</p>
+                    </div>
+                    <select id="partner-pay-filter" onchange="renderPartnersView()" class="bg-slate-100 border-0 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700">
+                        <option value="all">Tất cả trạng thái thanh toán</option>
+                        <option value="unpaid">Chưa thanh toán đối tác</option>
+                        <option value="paid">Đã thanh toán đối tác</option>
+                    </select>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-semibold">Mã Cuốc & Ngày</th>
+                                <th class="py-3.5 px-4 font-semibold">Nhà Xe / Đối Tác</th>
+                                <th class="py-3.5 px-4 font-semibold">Lộ Trình & Biển Số</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Thu Khách (Đầu Vào)</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Trả Đối Tác (Đầu Ra)</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Chênh Lệch / Hoa Hồng</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">Thanh Toán Đối Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partner-trips-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render qua JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: CHI PHÍ VẬN HÀNH & BÁO CÁO P&L ==================== -->
+        <section id="view-finance" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Bảng Báo cáo Kết quả Kinh doanh (P&L) -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 h-fit">
+                    <h2 class="text-base font-bold text-slate-900 mb-1">Báo Cáo Lãi / Lỗ (P&L)</h2>
+                    <p class="text-xs text-slate-500 mb-5">Tổng hợp dòng tiền đầu vào & đầu ra</p>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between py-2 border-b border-slate-100">
+                            <span class="font-medium text-slate-700">1. Doanh thu cuốc xe (Đầu vào)</span>
+                            <span id="pnl-revenue" class="font-bold text-teal-600">0 ₫</span>
+                        </div>
+                        <div class="pl-3 space-y-1.5 text-xs text-slate-500 border-b border-slate-100 pb-2">
+                            <div class="flex justify-between">
+                                <span>• Cước vận chuyển cơ bản</span>
+                                <span id="pnl-base-rev">0 ₫</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>• Phụ thu phát sinh (chờ, điểm đón...)</span>
+                                <span id="pnl-surcharge-rev">0 ₫</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between py-2 border-b border-slate-100">
+                            <span class="font-medium text-slate-700">2. Chi phí trả xe thuê đối tác</span>
+                            <span id="pnl-partner-cost" class="font-semibold text-amber-600">0 ₫</span>
+                        </div>
+
+                        <div class="flex justify-between py-2 border-b border-slate-100">
+                            <span class="font-medium text-slate-700">3. Chi phí trực tiếp cuốc xe nhà</span>
+                            <span id="pnl-direct-cost" class="font-semibold text-rose-600">0 ₫</span>
+                        </div>
+                        <div class="pl-3 space-y-1.5 text-xs text-slate-500 border-b border-slate-100 pb-2">
+                            <div class="flex justify-between">
+                                <span>• Vé cầu đường / Bến bãi</span>
+                                <span id="pnl-toll">0 ₫</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between py-2 border-b border-slate-100">
+                            <span class="font-medium text-slate-700">4. Chi phí vận hành định kỳ khác</span>
+                            <span id="pnl-op-cost" class="font-semibold text-rose-600">0 ₫</span>
+                        </div>
+
+                        <div class="flex justify-between py-3 bg-slate-900 text-white px-4 rounded-xl mt-4">
+                            <span class="font-bold">LỢI NHUẬN RÒNG</span>
+                            <span id="pnl-net-profit" class="font-bold text-teal-400 text-base">0 ₫</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách Chi phí hoạt động ngoài cuốc -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Chi Phí Vận Hành Định Kỳ & Phát Sinh</h2>
+                            <p class="text-xs text-slate-500">Bảo dưỡng xe, đăng kiểm, bảo hiểm, lương cứng, văn phòng...</p>
+                        </div>
+                        <button onclick="openExpenseModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                            + Ghi khoản chi
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3 px-4 font-semibold">Ngày Chi</th>
+                                    <th class="py-3 px-4 font-semibold">Hạng Mục</th>
+                                    <th class="py-3 px-4 font-semibold">Nội Dung / Biển Số Xe</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Số Tiền</th>
+                                    <th class="py-3 px-4 font-semibold text-center">Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-table-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Render qua JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng Nhật ký Dòng tiền Tổng hợp -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">Sổ Nhật Ký Thu - Chi Tổng Hợp</h2>
+                    <p class="text-xs text-slate-500">Ghi nhận chi tiết mọi khoản đầu vào (khách trả) và đầu ra (trả đối tác, chi vận hành)</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3 px-4 font-semibold">Thời Gian</th>
+                                <th class="py-3 px-4 font-semibold">Mã Tham Chiếu</th>
+                                <th class="py-3 px-4 font-semibold">Loại Giao Dịch</th>
+                                <th class="py-3 px-4 font-semibold">Diễn Giải Chi Tiết</th>
+                                <th class="py-3 px-4 font-semibold text-right">Số Tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledger-table-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render qua JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL THÊM / SỬA CUỐC XE ==================== -->
+    <div id="trip-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div>
+                    <h3 id="trip-modal-title" class="text-lg font-bold text-slate-900">Thêm Cuốc Xe Mới</h3>
+                    <p class="text-xs text-slate-500">Nhập mã cuốc, nguồn khách và chi phí xe nhà hoặc thuê đối tác</p>
+                </div>
+                <button onclick="closeTripModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="trip-form" onsubmit="saveTrip(event)" class="p-5 space-y-4">
+                <input type="hidden" id="trip-id">
+
+                <!-- Hàng 1: Mã cuốc, Ngày giờ đón, Trạng thái -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Mã cuốc xe *</label>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="trip-code" required placeholder="CX-261204-01" class="w-full px-3 py-2 bg-slate-900 text-teal-300 font-mono font-bold border border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500">
+                            <button type="button" onclick="regenerateTripCodeInput()" title="Tạo mã tự động mới" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Ngày & Giờ đón khách *</label>
+                        <input type="datetime-local" id="trip-datetime" required onchange="onTripDateChange()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Trạng thái cuốc *</label>
+                        <select id="trip-status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-teal-500">
+                            <option value="upcoming">Sắp thực hiện</option>
+                            <option value="ongoing">Đang chạy</option>
+                            <option value="completed">Đã hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hàng 2: Chọn nhanh Mã Khách hàng / Đối tác đặt -->
+                <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-semibold text-indigo-900"><i class="fa-solid fa-address-book mr-1 text-indigo-600"></i>Chọn Mã Khách / Đối tác đặt (Tự động điền)</label>
+                        <button type="button" onclick="openClientModal(null, true)" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800">+ Tạo mã khách mới</button>
+                    </div>
+                    <select id="trip-client-select" onchange="onSelectTripClient()" class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500">
+                        <option value="">-- Khách lẻ / Không dùng mã định danh --</option>
+                    </select>
+                </div>
+
+                <!-- Hàng 3: Tên đơn vị đặt & SĐT Khách hàng (Đã lược bỏ Nguồn thu) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tên đơn vị đặt / Tên khách</label>
+                        <input type="text" id="trip-source-detail" placeholder="VD: KS La Sinfonia / Anh Hùng" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">SĐT liên hệ khách hàng</label>
+                        <input type="tel" id="trip-customer-phone" placeholder="VD: 0904.112.233" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-teal-500">
+                    </div>
+                </div>
+
+                <!-- Hàng 4: Tuyến đường / Lộ trình (Nhiều dòng ghi chú chi tiết) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-semibold text-slate-700">Tuyến đường / Lộ trình chi tiết *</label>
+                        <span class="text-[11px] text-slate-400">Hỗ trợ xuống dòng ghi chú nhiều điểm đón/trả</span>
+                    </div>
+                    <textarea id="trip-route" rows="3" required placeholder="VD: Đón Sân bay Nội Bài (Ga T2 - Chuyến VN123 lúc 14:30)&#10;-> Đưa về Khách sạn La Sinfonia (Hàng Dầu, Hoàn Kiếm)&#10;-> Chờ ăn tối Phố Cổ & trả về khách sạn lúc 21:00" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm leading-relaxed focus:ring-2 focus:ring-teal-500 resize-y"></textarea>
+                </div>
+
+                <!-- Hàng 5: Phân loại Xe Nhà vs Xe Thuê Đối Tác -->
+                <div class="bg-slate-100/80 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-700"><i class="fa-solid fa-car-side mr-1 text-teal-600"></i>Đơn Vị Thực Hiện Cuốc Xe</span>
+                        <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="fleetType" value="inhouse" checked onchange="toggleFleetTypeFields()" class="peer sr-only">
+                                <span class="block px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 peer-checked:bg-teal-600 peer-checked:text-white transition">Xe công ty (Xe nhà)</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="fleetType" value="partner" onchange="toggleFleetTypeFields()" class="peer sr-only">
+                                <span class="block px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 peer-checked:bg-amber-600 peer-checked:text-white transition">Xe thuê đối tác</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1">Loại xe</label>
+                            <select id="trip-vehicle-type" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                                <option value="Sedan 4 chỗ">Sedan 4 chỗ</option>
+                                <option value="SUV 7 chỗ">SUV 7 chỗ</option>
+                                <option value="Limousine 9 chỗ">Limousine 9 chỗ</option>
+                                <option value="Van 16 chỗ">Van 16 chỗ</option>
+                                <option value="Bus 29-45 chỗ">Bus 29-45 chỗ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1">Biển số xe</label>
+                            <input type="text" id="trip-plate" placeholder="29A-123.45" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                        </div>
+                        <div id="inhouse-driver-box">
+                            <label class="block text-xs font-medium text-slate-600 mb-1">Lái xe phụ trách</label>
+                            <input type="text" id="trip-driver" placeholder="Nguyễn Văn A" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                        </div>
+                        <div id="partner-name-box" class="hidden">
+                            <label class="block text-xs font-semibold text-amber-800 mb-1">Tên Nhà xe / Đối tác *</label>
+                            <input type="text" id="trip-partner-name" placeholder="VD: Nhà xe Thành Công" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1">SĐT Lái xe</label>
+                            <input type="tel" id="trip-driver-phone" placeholder="0912.345.678" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hàng 6: Chi tiết Đầu vào (Thu khách) & Đầu ra (Chi phí) -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Chi tiết Đầu vào (Thu khách) & Đầu ra (Chi phí)</h4>
+                    
+                    <!-- Phần Đầu Vào -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-teal-700 mb-1">Giá cước cơ bản (VNĐ) *</label>
+                            <input type="number" id="trip-base-revenue" min="0" step="1000" required value="0" oninput="updateTripModalProfitPreview()" class="w-full px-3 py-2 bg-white border border-teal-200 rounded-xl text-sm font-semibold text-teal-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-teal-700 mb-1">Phụ thu đầu vào (VNĐ)</label>
+                            <input type="number" id="trip-surcharge" min="0" step="1000" value="0" oninput="updateTripModalProfitPreview()" placeholder="Chờ giờ, đón thêm điểm..." class="w-full px-3 py-2 bg-white border border-teal-200 rounded-xl text-sm text-teal-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1">Thanh toán của khách</label>
+                            <select id="trip-payment" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                                <option value="Đã thu đủ">Đã thu đủ</option>
+                                <option value="Chưa thu (Công nợ)">Chưa thu (Công nợ)</option>
+                                <option value="Đã đặt cọc">Đã đặt cọc</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Phần Hóa đơn VAT -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1"><i class="fa-solid fa-file-invoice mr-1 text-indigo-600"></i>Xuất hóa đơn VAT</label>
+                            <select id="trip-vat-required" onchange="toggleTripVatInput()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                                <option value="no">Không lấy hóa đơn VAT</option>
+                                <option value="yes">Có lấy hóa đơn VAT</option>
+                            </select>
+                        </div>
+                        <div id="trip-invoice-number-box" class="hidden">
+                            <label class="block text-xs font-semibold text-indigo-700 mb-1">Số hóa đơn VAT</label>
+                            <input type="text" id="trip-invoice-number" placeholder="VD: HĐ-000125 hoặc 0000125" class="w-full px-3 py-2 bg-indigo-50/50 border border-indigo-200 rounded-xl text-sm font-mono font-semibold text-indigo-900 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Phần Đầu Ra cho Xe Nhà -->
+                    <div id="inhouse-costs-grid" class="grid grid-cols-1 gap-3 pt-2 border-t border-slate-200/70">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1">Vé cầu đường / Bến bãi / Phát sinh (VNĐ)</label>
+                            <input type="number" id="trip-cost-toll" min="0" step="1000" value="0" oninput="updateTripModalProfitPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Phần Đầu Ra cho Xe Thuê Đối Tác -->
+                    <div id="partner-costs-grid" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-amber-200/80 bg-amber-50/60 p-3 rounded-xl">
+                        <div>
+                            <label class="block text-xs font-bold text-amber-800 mb-1">Chi phí phải trả xe đối tác (VNĐ) *</label>
+                            <input type="number" id="trip-partner-cost" min="0" step="1000" value="0" oninput="updateTripModalProfitPreview()" class="w-full px-3 py-2 bg-white border border-amber-300 rounded-xl text-sm font-bold text-amber-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-800 mb-1">Trạng thái trả tiền đối tác</label>
+                            <select id="trip-partner-paid-status" class="w-full px-3 py-2 bg-white border border-amber-300 rounded-xl text-sm text-amber-900">
+                                <option value="unpaid">Chưa thanh toán đối tác</option>
+                                <option value="paid">Đã thanh toán đủ cho đối tác</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Xem trước tổng kết tài chính cuốc -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-200 text-xs bg-white px-3 py-2 rounded-lg">
+                        <span class="text-slate-600">Tổng đầu vào: <strong id="preview-trip-total-in" class="text-teal-600">0 ₫</strong></span>
+                        <span class="text-slate-600">Tổng đầu ra: <strong id="preview-trip-cost" class="text-rose-600">0 ₫</strong></span>
+                        <span class="text-slate-800 font-semibold">Lãi / Hoa hồng: <strong id="preview-trip-profit" class="text-emerald-600 text-sm">0 ₫</strong></span>
+                    </div>
+                </div>
+
+                <!-- Thanh đường dẫn trực tiếp (URL) chỉnh sửa cuốc xe -->
+                <div id="trip-direct-link-box" class="hidden bg-teal-50/70 border border-teal-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <span class="block text-[11px] font-bold text-teal-800 mb-0.5"><i class="fa-solid fa-link mr-1"></i>Đường dẫn (URL) chỉnh sửa nhanh cuốc xe này:</span>
+                        <input type="text" id="trip-direct-url-input" readonly class="w-full bg-white border border-teal-200 rounded-lg px-2.5 py-1 text-xs font-mono text-slate-700 focus:outline-none">
+                    </div>
+                    <button type="button" onclick="copyCurrentModalTripLink()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 self-start sm:self-end">
+                        <i class="fa-regular fa-copy"></i> Sao chép link
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Thông tin khách & Ghi chú điều hành</label>
+                    <textarea id="trip-note" rows="2" placeholder="SĐT khách (VD: 0912.345.678 - Mr. Hùng), số hiệu chuyến bay, bảng đón tên khách, yêu cầu đặc biệt..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm leading-relaxed focus:ring-2 focus:ring-teal-500 resize-y"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeTripModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Hủy bỏ</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/20">Lưu thông tin cuốc xe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL THÊM / SỬA MÃ KHÁCH HÀNG & ĐỐI TÁC ĐẶT ==================== -->
+    <div id="client-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 id="client-modal-title" class="text-lg font-bold text-slate-900">Tạo Mã Khách Hàng / Đối Tác Đặt</h3>
+                    <p class="text-xs text-slate-500">Định danh riêng cho từng đối tác, khách sạn hoặc khách hàng thân thiết</p>
+                </div>
+                <button onclick="closeClientModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="client-form" onsubmit="saveClient(event)" class="p-5 space-y-4">
+                <input type="hidden" id="client-id">
+                <input type="hidden" id="client-from-trip" value="0">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Mã định danh khách *</label>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="client-code" required placeholder="KH-001" class="w-full px-3 py-2 bg-indigo-950 text-indigo-200 font-mono font-bold border border-indigo-800 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 uppercase">
+                            <button type="button" onclick="regenerateClientCodeInput()" title="Tạo mã tự động" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Phân nhóm kênh *</label>
+                        <select id="client-source" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Khách sạn / Resort đối tác">Khách sạn / Resort đối tác</option>
+                            <option value="Hợp đồng Công ty / Tour">Hợp đồng Công ty / Tour</option>
+                            <option value="Khách lẻ / Hotline">Khách lẻ / Hotline</option>
+                            <option value="Sàn OTA (Klook, Viator, Booking)">Sàn OTA (Klook, Viator, Booking)</option>
+                            <option value="Zalo / Facebook / Giới thiệu">Zalo / Facebook / Giới thiệu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tên Khách Hàng / Đơn Vị Đối Tác *</label>
+                    <input type="text" id="client-name" required placeholder="VD: Khách sạn La Sinfonia Del Rey / Anh Tuấn VIP" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">SĐT / Zalo Người phụ trách</label>
+                        <input type="text" id="client-phone" placeholder="0904.xxx.xxx - Ms. Lan" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Thanh toán mặc định</label>
+                        <select id="client-default-payment" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Chưa thu (Công nợ)">Công nợ (Đối soát định kỳ)</option>
+                            <option value="Đã thu đủ">Thanh toán ngay từng cuốc</option>
+                            <option value="Đã đặt cọc">Đặt cọc trước</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1"><i class="fa-solid fa-file-invoice mr-1 text-indigo-600"></i>Chính sách xuất hóa đơn VAT mặc định</label>
+                    <select id="client-default-vat" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <option value="no">Không lấy hóa đơn VAT</option>
+                        <option value="yes">Có lấy hóa đơn VAT</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ghi chú chính sách giá & công nợ</label>
+                    <textarea id="client-note" rows="2" placeholder="VD: Chiết khấu 10% giá niêm yết, chốt công nợ vào ngày 25 hàng tháng..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-y"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeClientModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20">Lưu mã khách</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL THÊM CHI PHÍ HOẠT ĐỘNG ==================== -->
+    <div id="expense-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-900">Ghi Nhận Chi Phí Hoạt Động</h3>
+                <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="expense-form" onsubmit="saveExpense(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ngày phát sinh chi phí *</label>
+                    <input type="date" id="exp-date" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Danh mục chi phí *</label>
+                    <select id="exp-category" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <option value="Đổ nhiên liệu định kỳ">Đổ nhiên liệu định kỳ</option>
+                        <option value="Bảo dưỡng & Sửa chữa">Bảo dưỡng & Sửa chữa</option>
+                        <option value="Đăng kiểm & Bảo hiểm">Đăng kiểm & Bảo hiểm</option>
+                        <option value="Lương cứng & Thưởng">Lương cứng & Thưởng</option>
+                        <option value="Rửa xe & Vật tư">Rửa xe & Vật tư</option>
+                        <option value="Chi phí quản lý khác">Chi phí quản lý khác</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Số tiền chi (VNĐ) *</label>
+                    <input type="number" id="exp-amount" min="1000" step="1000" required placeholder="500000" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-rose-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Diễn giải chi tiết *</label>
+                    <input type="text" id="exp-desc" required placeholder="VD: Thay dầu nhớt & lọc gió xe 29A-123.45" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20">Lưu khoản chi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN TÙY CHỈNH ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 id="confirm-title" class="text-base font-bold text-slate-900 mb-1">Xác nhận thao tác</h4>
+            <p id="confirm-message" class="text-xs text-slate-500 mb-5">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Hủy</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nổi (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ==================== KHỞI TẠO & DỮ LIỆU MẪU ====================
+        const STORAGE_TRIPS_KEY = 'ducanh_trips_v3';
+        const STORAGE_EXPENSES_KEY = 'ducanh_expenses_v3';
+        const STORAGE_CLIENTS_KEY = 'ducanh_clients_v3';
+
+        let trips = [];
+        let expenses = [];
+        let clients = [];
+        let currentTripFilter = 'all';
+        let cashflowChartInstance = null;
+        let sourceChartInstance = null;
+
+        function getRelativeDateISO(daysOffset, timeStr = "08:00") {
+            const d = new Date();
+            d.setDate(d.getDate() + daysOffset);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}T${timeStr}`;
+        }
+
+        function getRelativeDateOnly(daysOffset) {
+            return getRelativeDateISO(daysOffset).split('T')[0];
+        }
+
+        function formatCodePrefixFromDate(dateStr) {
+            const d = dateStr ? new Date(dateStr) : new Date();
+            const yy = String(d.getFullYear()).slice(-2);
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `CX-${yy}${mm}${dd}`;
+        }
+
+        function getDefaultDemoData() {
+            const dMinus3 = getRelativeDateISO(-3, "07:30");
+            const dMinus2 = getRelativeDateISO(-2, "09:00");
+            const dMinus1 = getRelativeDateISO(-1, "13:15");
+            const dZero = getRelativeDateISO(0, "15:30");
+            const dPlus1 = getRelativeDateISO(1, "06:45");
+            const dPlus2 = getRelativeDateISO(2, "10:00");
+
+            return {
+                clients: [
+                    {
+                        id: 'CL-1',
+                        code: 'KH-LASINFONIA',
+                        name: 'Khách sạn La Sinfonia Del Rey',
+                        source: 'Khách sạn / Resort đối tác',
+                        phone: '0904.112.233 - Ms. Hương (Lễ tân)',
+                        defaultPayment: 'Chưa thu (Công nợ)',
+                        defaultVat: 'yes',
+                        note: 'Chiết khấu 10% giá xe sân bay. Đối soát công nợ cuối tháng, xuất VAT đầy đủ.'
+                    },
+                    {
+                        id: 'CL-2',
+                        code: 'KH-VIETRAVEL',
+                        name: 'Công ty Du lịch Vietravel HN',
+                        source: 'Hợp đồng Công ty / Tour',
+                        phone: '0913.889.900 - Mr. Nam (Điều hành)',
+                        defaultPayment: 'Chưa thu (Công nợ)',
+                        defaultVat: 'yes',
+                        note: 'Hợp đồng tour tuyến Hạ Long, Ninh Bình, Sapa. Xuất hóa đơn VAT sau mỗi tour.'
+                    },
+                    {
+                        id: 'CL-3',
+                        code: 'KH-VIP01',
+                        name: 'Anh Hoàng Minh Tuấn (Khách VIP)',
+                        source: 'Khách lẻ / Hotline',
+                        phone: '0988.555.666',
+                        defaultPayment: 'Đã thu đủ',
+                        defaultVat: 'no',
+                        note: 'Thường đặt xe Limousine 9 chỗ đi công tác tỉnh, thanh toán chuyển khoản ngay.'
+                    }
+                ],
+                trips: [
+                    {
+                        id: 'TR-1001',
+                        tripCode: `${formatCodePrefixFromDate(dMinus3)}-01`,
+                        datetime: dMinus3,
+                        status: 'completed',
+                        route: 'Sân bay Nội Bài (Ga T2)\n-> Trung tâm Hoàn Kiếm (KS La Sinfonia)',
+                        clientId: 'CL-1',
+                        source: 'Khách sạn / Resort đối tác',
+                        sourceDetail: '[KH-LASINFONIA] Khách sạn La Sinfonia Del Rey',
+                        customerPhone: '0904.112.233',
+                        fleetType: 'inhouse',
+                        vehicleType: 'Sedan 4 chỗ',
+                        plate: '29A-682.19',
+                        driver: 'Trần Văn Hùng',
+                        driverPhone: '0912.345.678',
+                        partnerName: '',
+                        baseRevenue: 450000,
+                        surcharge: 50000,
+                        revenue: 500000,
+                        payment: 'Đã thu đủ',
+                        vatRequired: 'yes',
+                        invoiceNumber: 'HĐ-000101',
+                        costToll: 30000,
+                        partnerCost: 0,
+                        partnerPaidStatus: 'paid',
+                        note: 'Khách quốc tế, phụ thu chờ chuyến bay delay 45p'
+                    },
+                    {
+                        id: 'TR-1002',
+                        tripCode: `${formatCodePrefixFromDate(dMinus2)}-01`,
+                        datetime: dMinus2,
+                        status: 'completed',
+                        route: 'Đón tại 45 Lý Thường Kiệt, Hà Nội\n-> KDL Tràng An & Hang Múa (Ninh Bình)\n-> Trả khách về điểm đón ban đầu',
+                        clientId: 'CL-2',
+                        source: 'Hợp đồng Công ty / Tour',
+                        sourceDetail: '[KH-VIETRAVEL] Công ty Du lịch Vietravel HN',
+                        customerPhone: '0913.889.900',
+                        fleetType: 'partner',
+                        vehicleType: 'Limousine 9 chỗ',
+                        plate: '29B-514.88',
+                        driver: '',
+                        driverPhone: '0987.654.321',
+                        partnerName: 'Nhà xe Hoàng Gia Limo',
+                        baseRevenue: 2400000,
+                        surcharge: 100000,
+                        revenue: 2500000,
+                        payment: 'Đã thu đủ',
+                        vatRequired: 'yes',
+                        invoiceNumber: 'HĐ-000102',
+                        costToll: 0,
+                        partnerCost: 1950000,
+                        partnerPaidStatus: 'paid',
+                        note: 'Bắn cuốc đối tác Hoàng Gia, đã chuyển khoản đủ'
+                    },
+                    {
+                        id: 'TR-1003',
+                        tripCode: `${formatCodePrefixFromDate(dMinus1)}-01`,
+                        datetime: dMinus1,
+                        status: 'completed',
+                        route: 'Đón khách tại Phố Cổ Hà Nội\n-> Du thuyền Tuần Châu, Hạ Long (1 chiều)',
+                        clientId: '',
+                        source: 'Sàn OTA (Klook, Viator, Booking)',
+                        sourceDetail: 'Klook #KL-99482',
+                        customerPhone: '0981.234.567',
+                        fleetType: 'partner',
+                        vehicleType: 'SUV 7 chỗ',
+                        plate: '30H-771.20',
+                        driver: '',
+                        driverPhone: '0903.445.566',
+                        partnerName: 'Nhà xe Thành Công',
+                        baseRevenue: 1750000,
+                        surcharge: 0,
+                        revenue: 1750000,
+                        payment: 'Đã thu đủ',
+                        vatRequired: 'no',
+                        invoiceNumber: '',
+                        costToll: 0,
+                        partnerCost: 1350000,
+                        partnerPaidStatus: 'unpaid',
+                        note: 'Chưa thanh toán tiền xe cho Thành Công'
+                    },
+                    {
+                        id: 'TR-1004',
+                        tripCode: `${formatCodePrefixFromDate(dZero)}-01`,
+                        datetime: dZero,
+                        status: 'ongoing',
+                        route: 'Khách sạn Metropole Hà Nội\n-> Sân bay Nội Bài (Ga Quốc Tế T2)',
+                        clientId: 'CL-1',
+                        source: 'Khách sạn / Resort đối tác',
+                        sourceDetail: '[KH-LASINFONIA] Khách sạn La Sinfonia Del Rey',
+                        customerPhone: '0904.112.233',
+                        fleetType: 'inhouse',
+                        vehicleType: 'SUV 7 chỗ',
+                        plate: '30G-914.05',
+                        driver: 'Lê Minh Tuấn',
+                        driverPhone: '0915.222.888',
+                        partnerName: '',
+                        baseRevenue: 500000,
+                        surcharge: 0,
+                        revenue: 500000,
+                        payment: 'Chưa thu (Công nợ)',
+                        vatRequired: 'yes',
+                        invoiceNumber: '',
+                        costToll: 30000,
+                        partnerCost: 0,
+                        partnerPaidStatus: 'paid',
+                        note: 'Ghi công nợ lễ tân khách sạn cuối tháng'
+                    },
+                    {
+                        id: 'TR-1005',
+                        tripCode: `${formatCodePrefixFromDate(dPlus1)}-01`,
+                        datetime: dPlus1,
+                        status: 'upcoming',
+                        route: 'Đón đoàn tại BigC Thăng Long\n-> Đưa đi KDL Sapa (Lào Cai) 2 ngày 1 đêm\n-> Chờ phục vụ tham quan bản Cát Cát & Fansipan',
+                        clientId: 'CL-2',
+                        source: 'Hợp đồng Công ty / Tour',
+                        sourceDetail: '[KH-VIETRAVEL] Công ty Du lịch Vietravel HN',
+                        customerPhone: '0913.889.900',
+                        fleetType: 'partner',
+                        vehicleType: 'Van 16 chỗ',
+                        plate: '29B-309.44',
+                        driver: '',
+                        driverPhone: '0977.112.233',
+                        partnerName: 'Nhà xe Thành Công',
+                        baseRevenue: 5600000,
+                        surcharge: 200000,
+                        revenue: 5800000,
+                        payment: 'Đã đặt cọc',
+                        vatRequired: 'yes',
+                        invoiceNumber: '',
+                        costToll: 0,
+                        partnerCost: 4600000,
+                        partnerPaidStatus: 'unpaid',
+                        note: 'Khách đã cọc 2.000.000đ. Giao đối tác Thành Công chạy'
+                    },
+                    {
+                        id: 'TR-1006',
+                        tripCode: `${formatCodePrefixFromDate(dPlus2)}-01`,
+                        datetime: dPlus2,
+                        status: 'upcoming',
+                        route: 'Đón tại Sân bay Nội Bài\n-> Trả khách tại KCN VSIP Bắc Ninh',
+                        clientId: 'CL-3',
+                        source: 'Khách lẻ / Hotline',
+                        sourceDetail: '[KH-VIP01] Anh Hoàng Minh Tuấn (Khách VIP)',
+                        customerPhone: '0988.555.666',
+                        fleetType: 'inhouse',
+                        vehicleType: 'Sedan 4 chỗ',
+                        plate: '29A-682.19',
+                        driver: 'Trần Văn Hùng',
+                        driverPhone: '0912.345.678',
+                        partnerName: '',
+                        baseRevenue: 750000,
+                        surcharge: 0,
+                        revenue: 750000,
+                        payment: 'Chưa thu (Công nợ)',
+                        vatRequired: 'no',
+                        invoiceNumber: '',
+                        costToll: 45000,
+                        partnerCost: 0,
+                        partnerPaidStatus: 'paid',
+                        note: 'Đón chuyên gia Nhật Bản, cầm bảng tên Mr. Tanaka'
+                    }
+                ],
+                expenses: [
+                    {
+                        id: 'EX-201',
+                        date: getRelativeDateOnly(-2),
+                        category: 'Đổ nhiên liệu định kỳ',
+                        amount: 1200000,
+                        desc: 'Đổ đầy bình dầu Diesel xe 30G-914.05'
+                    },
+                    {
+                        id: 'EX-202',
+                        date: getRelativeDateOnly(-1),
+                        category: 'Bảo dưỡng & Sửa chữa',
+                        amount: 850000,
+                        desc: 'Thay dầu máy định kỳ & cân bằng động xe 29A-682.19'
+                    },
+                    {
+                        id: 'EX-203',
+                        date: getRelativeDateOnly(0),
+                        category: 'Rửa xe & Vật tư',
+                        amount: 180000,
+                        desc: 'Rửa xe dọn nội thất + nước suối khăn lạnh phục vụ khách'
+                    }
+                ]
+            };
+        }
+
+        function loadData() {
+            const savedTrips = localStorage.getItem(STORAGE_TRIPS_KEY);
+            const savedExpenses = localStorage.getItem(STORAGE_EXPENSES_KEY);
+            const savedClients = localStorage.getItem(STORAGE_CLIENTS_KEY);
+            if (savedTrips && savedExpenses) {
+                trips = JSON.parse(savedTrips);
+                expenses = JSON.parse(savedExpenses);
+                clients = savedClients ? JSON.parse(savedClients) : getDefaultDemoData().clients;
+            } else {
+                const demo = getDefaultDemoData();
+                trips = demo.trips;
+                expenses = demo.expenses;
+                clients = demo.clients;
+                saveToLocalStorage();
+            }
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_TRIPS_KEY, JSON.stringify(trips));
+            localStorage.setItem(STORAGE_EXPENSES_KEY, JSON.stringify(expenses));
+            localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clients));
+        }
+
+        function resetDemoData() {
+            openConfirm('Khôi phục dữ liệu mẫu?', 'Toàn bộ dữ liệu cuốc xe, mã khách và chi phí sẽ được đặt lại về bộ dữ liệu mẫu ban đầu.', () => {
+                const demo = getDefaultDemoData();
+                trips = demo.trips;
+                expenses = demo.expenses;
+                clients = demo.clients;
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast('Đã khôi phục dữ liệu mẫu thành công!');
+            });
+        }
+
+        // ==================== TIỆN ÍCH ĐỊNH DẠNG & TÍNH TOÁN ====================
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(num || 0);
+        }
+
+        function formatDateTimeDisplay(dtStr) {
+            if (!dtStr) return '';
+            const d = new Date(dtStr);
+            const hh = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            return `${hh}:${min} - ${dd}/${mm}/${yyyy}`;
+        }
+
+        function formatDateOnlyDisplay(dStr) {
+            if (!dStr) return '';
+            const [yyyy, mm, dd] = dStr.split('-');
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        function getTripTotalRevenue(t) {
+            if (t.baseRevenue !== undefined) {
+                return Number(t.baseRevenue || 0) + Number(t.surcharge || 0);
+            }
+            return Number(t.revenue || 0);
+        }
+
+        function getTripTotalCost(t) {
+            if (t.fleetType === 'partner') {
+                return Number(t.partnerCost || 0);
+            }
+            return Number(t.costToll || 0);
+        }
+
+        function getTripProfit(t) {
+            if (t.status === 'cancelled') return 0;
+            return getTripTotalRevenue(t) - getTripTotalCost(t);
+        }
+
+        function generateNextTripCode(dateStr) {
+            const prefix = formatCodePrefixFromDate(dateStr);
+            const sameDayTrips = trips.filter(t => (t.tripCode || '').startsWith(prefix));
+            const nextSeq = String(sameDayTrips.length + 1).padStart(2, '0');
+            return `${prefix}-${nextSeq}`;
+        }
+
+        function generateNextClientCode() {
+            const nextNum = clients.length + 1;
+            return `KH-${String(nextNum).padStart(3, '0')}`;
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700 transition-all';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-teal-400"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        let confirmCallback = null;
+        function openConfirm(title, msg, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = msg;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        // ==================== LỌC DỮ LIỆU THEO KỲ ====================
+        function getFilteredData() {
+            const period = document.getElementById('period-filter').value;
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+
+            const filteredTrips = trips.filter(t => {
+                const d = new Date(t.datetime);
+                if (period === 'this_month') {
+                    return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+                }
+                if (period === 'upcoming_7days') {
+                    const diffDays = (d - now) / (1000 * 60 * 60 * 24);
+                    return diffDays >= -0.5 && diffDays <= 7;
+                }
+                return true;
+            });
+
+            const filteredExpenses = expenses.filter(e => {
+                const d = new Date(e.date);
+                if (period === 'this_month') {
+                    return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+                }
+                if (period === 'upcoming_7days') {
+                    const diffDays = (d - now) / (1000 * 60 * 60 * 24);
+                    return diffDays >= -1 && diffDays <= 7;
+                }
+                return true;
+            });
+
+            return { filteredTrips, filteredExpenses };
+        }
+
+        // ==================== CHUYỂN ĐỔI TAB GIAO DIỆN ====================
+        function switchView(viewName) {
+            ['dashboard', 'trips', 'clients', 'partners', 'finance'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const deskBtn = document.getElementById(`nav-${v}`);
+                const mobBtn = document.getElementById(`m-nav-${v}`);
+                if (deskBtn) deskBtn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all';
+                if (mobBtn) mobBtn.className = 'm-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 text-center';
+            });
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            const activeDesk = document.getElementById(`nav-${viewName}`);
+            const activeMob = document.getElementById(`m-nav-${viewName}`);
+            if (activeDesk) activeDesk.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-teal-600 text-white shadow';
+            if (activeMob) activeMob.className = 'm-nav-btn flex-1 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-600 text-white text-center';
+
+            if (viewName === 'dashboard') renderCharts();
+            if (viewName === 'clients') renderClientsTable();
+            if (viewName === 'partners') renderPartnersView();
+        }
+
+        // ==================== CẬP NHẬT TOÀN BỘ GIAO DIỆN ====================
+        function refreshAllUI() {
+            const { filteredTrips, filteredExpenses } = getFilteredData();
+
+            let totalRevenue = 0;
+            let totalBaseRev = 0;
+            let totalSurchargeRev = 0;
+            let totalDirectCost = 0;
+            let totalPartnerCost = 0;
+            let unpaidPartnerAmount = 0;
+            let unpaidPartnerCount = 0;
+            let upcomingCount = 0;
+            let completedCount = 0;
+            let sumToll = 0;
+
+            filteredTrips.forEach(t => {
+                if (t.status === 'upcoming' || t.status === 'ongoing') upcomingCount++;
+                if (t.status === 'completed') completedCount++;
+
+                if (t.status !== 'cancelled') {
+                    const rev = getTripTotalRevenue(t);
+                    totalRevenue += rev;
+                    totalBaseRev += Number(t.baseRevenue !== undefined ? t.baseRevenue : rev);
+                    totalSurchargeRev += Number(t.surcharge || 0);
+
+                    if (t.fleetType === 'partner') {
+                        const pCost = Number(t.partnerCost || 0);
+                        totalPartnerCost += pCost;
+                        if (t.partnerPaidStatus !== 'paid') {
+                            unpaidPartnerAmount += pCost;
+                            unpaidPartnerCount++;
+                        }
+                    } else {
+                        totalDirectCost += getTripTotalCost(t);
+                        sumToll += Number(t.costToll || 0);
+                    }
+                }
+            });
+
+            const totalOpExpense = filteredExpenses.reduce((acc, e) => acc + Number(e.amount || 0), 0);
+            const totalAllExpense = totalPartnerCost + totalDirectCost + totalOpExpense;
+            const netProfit = totalRevenue - totalAllExpense;
+            const profitMargin = totalRevenue > 0 ? ((netProfit / totalRevenue) * 100).toFixed(1) : 0;
+
+            // Cập nhật KPI
+            document.getElementById('kpi-revenue').textContent = formatCurrency(totalRevenue);
+            document.getElementById('kpi-expense').textContent = formatCurrency(totalAllExpense);
+            document.getElementById('kpi-partner-debt').textContent = formatCurrency(unpaidPartnerAmount);
+            document.getElementById('kpi-partner-sub').textContent = `${unpaidPartnerCount} cuốc chưa tất toán`;
+            document.getElementById('kpi-profit').textContent = formatCurrency(netProfit);
+            document.getElementById('kpi-profit').className = `text-xl font-bold mt-1.5 ${netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            document.getElementById('kpi-margin').textContent = `Biên lợi nhuận: ${profitMargin}%`;
+            document.getElementById('kpi-upcoming-count').textContent = upcomingCount;
+            document.getElementById('kpi-completed-count').textContent = completedCount;
+
+            // Cập nhật báo cáo P&L
+            document.getElementById('pnl-revenue').textContent = formatCurrency(totalRevenue);
+            document.getElementById('pnl-base-rev').textContent = formatCurrency(totalBaseRev);
+            document.getElementById('pnl-surcharge-rev').textContent = formatCurrency(totalSurchargeRev);
+            document.getElementById('pnl-partner-cost').textContent = formatCurrency(totalPartnerCost);
+            document.getElementById('pnl-direct-cost').textContent = formatCurrency(totalDirectCost);
+            document.getElementById('pnl-toll').textContent = formatCurrency(sumToll);
+            document.getElementById('pnl-op-cost').textContent = formatCurrency(totalOpExpense);
+            document.getElementById('pnl-net-profit').textContent = formatCurrency(netProfit);
+
+            renderDashboardUpcoming();
+            renderTripsTable();
+            renderClientsTable();
+            renderPartnersView();
+            renderExpensesTable(filteredExpenses);
+            renderLedgerTable(filteredTrips, filteredExpenses);
+            renderCharts();
+        }
+
+        // ==================== RENDER BẢNG DASHBOARD (SẮP CHẠY) ====================
+        function renderDashboardUpcoming() {
+            const tbody = document.getElementById('dashboard-upcoming-tbody');
+            const upcomingList = trips
+                .filter(t => t.status === 'upcoming' || t.status === 'ongoing')
+                .sort((a, b) => new Date(a.datetime) - new Date(b.datetime))
+                .slice(0, 6);
+
+            if (upcomingList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-sm">Không có cuốc xe nào đang chờ thực hiện.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = upcomingList.map(t => {
+                const isPartner = t.fleetType === 'partner';
+                const totalIn = getTripTotalRevenue(t);
+                const totalOut = getTripTotalCost(t);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openTripModal('${t.id}')" title="Mở sửa chi tiết cuốc xe" class="font-mono text-xs font-bold bg-slate-900 hover:bg-teal-700 text-teal-300 hover:text-white px-2 py-0.5 rounded transition cursor-pointer">${t.tripCode || t.id}</button>
+                                ${t.status === 'ongoing'
+                                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">Đang chạy</span>'
+                                    : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-700">Sắp chạy</span>'}
+                            </div>
+                            <div class="text-xs font-medium text-slate-600 mt-1">${formatDateTimeDisplay(t.datetime)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 max-w-xs">
+                            <div onclick="openTripModal('${t.id}')" class="font-semibold text-slate-900 hover:text-teal-700 text-sm whitespace-pre-line cursor-pointer">${t.route}</div>
+                            <div class="text-[11px] text-slate-500 mt-1 flex flex-wrap items-center gap-1.5">
+                                <span class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-medium">${t.source}</span>
+                                ${t.sourceDetail ? `<span>• ${t.sourceDetail}</span>` : ''}
+                                ${t.customerPhone ? `<a href="tel:${t.customerPhone}" class="inline-flex items-center gap-1 text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded font-semibold hover:underline"><i class="fa-solid fa-phone text-[9px]"></i>${t.customerPhone}</a>` : ''}
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            ${isPartner
+                                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-semibold"><i class="fa-solid fa-handshake text-[10px]"></i> ${t.partnerName || 'Xe đối tác'}</span>`
+                                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 font-semibold"><i class="fa-solid fa-building text-[10px]"></i> Xe nhà • ${t.driver || 'Chưa gán'}</span>`}
+                            ${t.driverPhone ? `<div class="text-slate-700 font-medium mt-1"><i class="fa-solid fa-phone text-[10px] text-teal-600 mr-1"></i><a href="tel:${t.driverPhone}" class="hover:underline">${t.driverPhone}</a></div>` : ''}
+                            <div class="text-slate-500 mt-0.5">${t.vehicleType} ${t.plate ? `(${t.plate})` : ''}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right font-bold text-teal-600 whitespace-nowrap">${formatCurrency(totalIn)}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div class="font-semibold ${isPartner ? 'text-amber-700' : 'text-rose-600'}">${formatCurrency(totalOut)}</div>
+                            <div class="text-[10px] text-slate-400">${isPartner ? 'Trả xe đối tác' : 'Chi phí cuốc'}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="quickCompleteTrip('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition">
+                                    <i class="fa-solid fa-check mr-1"></i>Chốt xong
+                                </button>
+                                <button onclick="openTripModal('${t.id}')" title="Sửa chi tiết" class="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-teal-600 hover:text-white transition">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== RENDER BẢNG ĐIỀU HÀNH CUỐC XE ====================
+        function setTripFilter(status) {
+            currentTripFilter = status;
+            document.querySelectorAll('.trip-tab-btn').forEach(btn => {
+                if (btn.dataset.status === status) {
+                    btn.className = 'trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white';
+                } else {
+                    btn.className = 'trip-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+            });
+            renderTripsTable();
+        }
+
+        function renderTripsTable() {
+            const { filteredTrips } = getFilteredData();
+            const search = (document.getElementById('trip-search').value || '').toLowerCase();
+            const fleetFilter = document.getElementById('trip-fleet-filter').value;
+            const tbody = document.getElementById('trips-table-tbody');
+
+            const list = filteredTrips
+                .filter(t => currentTripFilter === 'all' || t.status === currentTripFilter)
+                .filter(t => fleetFilter === 'all' || (t.fleetType || 'inhouse') === fleetFilter)
+                .filter(t =>
+                    (t.tripCode || '').toLowerCase().includes(search) ||
+                    t.route.toLowerCase().includes(search) ||
+                    (t.source || '').toLowerCase().includes(search) ||
+                    (t.sourceDetail || '').toLowerCase().includes(search) ||
+                    (t.customerPhone || '').toLowerCase().includes(search) ||
+                    (t.partnerName || '').toLowerCase().includes(search) ||
+                    (t.driver || '').toLowerCase().includes(search) ||
+                    (t.driverPhone || '').toLowerCase().includes(search) ||
+                    (t.plate || '').toLowerCase().includes(search) ||
+                    (t.invoiceNumber || '').toLowerCase().includes(search)
+                )
+                .sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">Không tìm thấy cuốc xe nào phù hợp.</td></tr>`;
+                return;
+            }
+
+            const statusBadges = {
+                upcoming: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700">Sắp thực hiện</span>',
+                ongoing: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700">Đang chạy</span>',
+                completed: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Đã hoàn thành</span>',
+                cancelled: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-600">Đã hủy</span>'
+            };
+
+            tbody.innerHTML = list.map(t => {
+                const isPartner = t.fleetType === 'partner';
+                const totalIn = getTripTotalRevenue(t);
+                const cost = getTripTotalCost(t);
+                const profit = getTripProfit(t);
+                return `
+                    <tr class="hover:bg-slate-50/90 transition align-top">
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openTripModal('${t.id}')" title="Bấm để mở chi tiết & sửa cuốc xe" class="font-mono text-xs font-bold bg-slate-900 hover:bg-teal-700 text-teal-300 hover:text-white px-2 py-0.5 rounded transition cursor-pointer">${t.tripCode || t.id}</button>
+                                <button onclick="copyTripEditLink('${t.id}')" title="Sao chép đường dẫn (URL) sửa cuốc xe này" class="text-slate-400 hover:text-teal-600 p-1 rounded transition">
+                                    <i class="fa-solid fa-link text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="font-medium text-slate-700 text-xs mt-1">${formatDateTimeDisplay(t.datetime)}</div>
+                            <div class="mt-1">${statusBadges[t.status]}</div>
+                        </td>
+                        <td class="py-3.5 px-4 max-w-xs">
+                            <div onclick="openTripModal('${t.id}')" class="font-bold text-slate-900 hover:text-teal-700 text-sm whitespace-pre-line cursor-pointer transition" title="Bấm để chỉnh sửa cuốc xe">${t.route}</div>
+                            <div class="text-[11px] text-slate-600 mt-1 flex flex-wrap items-center gap-1.5">
+                                <span class="bg-teal-50 text-teal-700 border border-teal-100 px-1.5 py-0.5 rounded font-medium">${t.source}</span>
+                                ${t.sourceDetail ? `<span class="font-medium text-slate-700">${t.sourceDetail}</span>` : ''}
+                                ${t.customerPhone ? `<a href="tel:${t.customerPhone}" class="inline-flex items-center gap-1 text-indigo-700 bg-indigo-50 border border-indigo-100 px-1.5 py-0.5 rounded font-semibold hover:underline"><i class="fa-solid fa-phone text-[9px]"></i>${t.customerPhone}</a>` : ''}
+                            </div>
+                            ${t.note ? `<div class="text-xs text-slate-500 mt-1 whitespace-pre-line bg-slate-100/70 px-2 py-1 rounded"><i class="fa-regular fa-note-sticky mr-1 text-slate-400"></i>${t.note}</div>` : ''}
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            ${isPartner
+                                ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold mb-1"><i class="fa-solid fa-handshake"></i> Xe Đối Tác</div>
+                                   <div class="font-semibold text-slate-800">${t.partnerName || 'Chưa rõ tên đối tác'}</div>`
+                                : `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold mb-1"><i class="fa-solid fa-building"></i> Xe Nhà</div>
+                                   <div class="font-semibold text-slate-800">LX: ${t.driver || 'Chưa phân công'}</div>`}
+                            ${t.driverPhone ? `<div class="text-slate-700 font-medium mt-0.5"><i class="fa-solid fa-phone text-[10px] text-teal-600 mr-1"></i><a href="tel:${t.driverPhone}" class="hover:underline">${t.driverPhone}</a></div>` : ''}
+                            <div class="text-slate-500 mt-0.5">${t.vehicleType} ${t.plate ? `• <span class="font-mono font-semibold text-slate-700">${t.plate}</span>` : ''}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div class="font-bold text-teal-600">${formatCurrency(totalIn)}</div>
+                            ${Number(t.surcharge || 0) > 0 ? `<div class="text-[10px] text-teal-700">+ Phụ thu: ${formatCurrency(t.surcharge)}</div>` : ''}
+                            <div class="text-[11px] text-slate-400 mt-0.5">${t.payment}</div>
+                            ${t.vatRequired === 'yes'
+                                ? `<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                     <i class="fa-solid fa-file-invoice"></i> VAT${t.invoiceNumber ? `: <span class="font-mono">${t.invoiceNumber}</span>` : ' (Chưa xuất số)'}
+                                   </div>`
+                                : `<div class="text-[10px] text-slate-400 mt-0.5">Không VAT</div>`}
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div class="font-semibold ${isPartner ? 'text-amber-700' : 'text-rose-600'}">${formatCurrency(cost)}</div>
+                            ${isPartner
+                                ? `<div class="text-[10px] mt-0.5 ${t.partnerPaidStatus === 'paid' ? 'text-emerald-600 font-medium' : 'text-amber-600 font-semibold'}">${t.partnerPaidStatus === 'paid' ? '✓ Đã trả đối tác' : '⏳ Nợ đối tác'}</div>`
+                                : `<div class="text-[10px] text-slate-400">Vé cầu đường / bãi</div>`}
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap font-bold ${profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
+                            ${t.status === 'cancelled' ? '0 ₫' : formatCurrency(profit)}
+                        </td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                ${t.status === 'upcoming' || t.status === 'ongoing' ? `
+                                    <button onclick="quickCompleteTrip('${t.id}')" title="Chốt hoàn thành cuốc" class="p-2 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                ` : ''}
+                                <a href="#edit-trip-${encodeURIComponent(t.tripCode || t.id)}" onclick="event.preventDefault(); openTripModal('${t.id}')" title="Đường dẫn chỉnh sửa chi tiết cuốc xe" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-700 hover:text-white text-xs font-semibold inline-flex items-center gap-1 transition shadow-sm">
+                                    <i class="fa-solid fa-pen-to-square"></i> Sửa
+                                </a>
+                                <button onclick="copyTripEditLink('${t.id}')" title="Sao chép link sửa cuốc xe" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-800 hover:text-white transition">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+                                <button onclick="deleteTrip('${t.id}')" title="Xóa cuốc" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== RENDER DANH BẠ MÃ KHÁCH HÀNG & ĐỐI TÁC ĐẶT ====================
+        function renderClientsTable() {
+            const tbody = document.getElementById('clients-table-tbody');
+            if (!tbody) return;
+            const search = (document.getElementById('client-search')?.value || '').toLowerCase();
+
+            const filtered = clients.filter(c =>
+                c.code.toLowerCase().includes(search) ||
+                c.name.toLowerCase().includes(search) ||
+                (c.phone || '').toLowerCase().includes(search) ||
+                (c.source || '').toLowerCase().includes(search)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Chưa có mã khách hàng nào phù hợp.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(c => {
+                const clientTrips = trips.filter(t =>
+                    t.status !== 'cancelled' &&
+                    (t.clientId === c.id || (t.sourceDetail && t.sourceDetail.includes(`[${c.code}]`)))
+                );
+                const totalRev = clientTrips.reduce((sum, t) => sum + getTripTotalRevenue(t), 0);
+                const unpaidRev = clientTrips
+                    .filter(t => t.payment === 'Chưa thu (Công nợ)')
+                    .reduce((sum, t) => sum + getTripTotalRevenue(t), 0);
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="font-mono text-xs font-bold bg-indigo-950 text-indigo-200 px-2.5 py-1 rounded-lg">${c.code}</span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-slate-900">${c.name}</div>
+                            ${c.note ? `<div class="text-xs text-slate-500 mt-0.5">${c.note}</div>` : ''}
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            <span class="inline-block bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-medium">${c.source}</span>
+                            ${c.phone ? `<div class="text-slate-600 mt-1"><i class="fa-solid fa-phone text-[10px] mr-1 text-slate-400"></i>${c.phone}</div>` : ''}
+                        </td>
+                        <td class="py-3.5 px-4 text-xs whitespace-nowrap">
+                            <div>
+                                ${c.defaultVat === 'yes'
+                                    ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-800"><i class="fa-solid fa-file-invoice mr-1"></i>Có lấy VAT</span>'
+                                    : '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">Không lấy VAT</span>'}
+                            </div>
+                            <div class="text-slate-500 mt-1">${c.defaultPayment || 'Chưa thu (Công nợ)'}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-center font-semibold text-slate-700">${clientTrips.length}</td>
+                        <td class="py-3.5 px-4 text-right font-bold text-teal-600 whitespace-nowrap">${formatCurrency(totalRev)}</td>
+                        <td class="py-3.5 px-4 text-right font-bold ${unpaidRev > 0 ? 'text-amber-600' : 'text-slate-400'} whitespace-nowrap">${formatCurrency(unpaidRev)}</td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="createTripForClient('${c.id}')" title="Tạo cuốc xe cho mã khách này" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-600 hover:text-white text-xs font-semibold transition">
+                                    + Cuốc
+                                </button>
+                                <button onclick="openClientModal('${c.id}')" title="Sửa mã khách" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-indigo-600 hover:text-white transition">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="deleteClient('${c.id}')" title="Xóa mã khách" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== RENDER ĐỐI SOÁT XE THUÊ ĐỐI TÁC ====================
+        function renderPartnersView() {
+            const { filteredTrips } = getFilteredData();
+            const payFilter = document.getElementById('partner-pay-filter').value;
+            const partnerTrips = filteredTrips.filter(t => t.fleetType === 'partner' && t.status !== 'cancelled');
+
+            const partnerMap = {};
+            partnerTrips.forEach(t => {
+                const pName = (t.partnerName || 'Đối tác chưa đặt tên').trim();
+                if (!partnerMap[pName]) {
+                    partnerMap[pName] = { name: pName, count: 0, totalCost: 0, unpaid: 0, profit: 0 };
+                }
+                const cost = Number(t.partnerCost || 0);
+                partnerMap[pName].count++;
+                partnerMap[pName].totalCost += cost;
+                partnerMap[pName].profit += getTripProfit(t);
+                if (t.partnerPaidStatus !== 'paid') {
+                    partnerMap[pName].unpaid += cost;
+                }
+            });
+
+            const cardsContainer = document.getElementById('partner-summary-cards');
+            const partnersArr = Object.values(partnerMap);
+
+            if (partnersArr.length === 0) {
+                cardsContainer.innerHTML = `<div class="col-span-3 text-center py-6 text-slate-400 text-sm">Chưa có cuốc xe thuê đối tác nào trong kỳ thống kê này.</div>`;
+            } else {
+                cardsContainer.innerHTML = partnersArr.map(p => `
+                    <div class="p-4 rounded-xl border ${p.unpaid > 0 ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50/50'}">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-building-user text-amber-600 mr-1.5"></i>${p.name}</span>
+                            <span class="text-xs bg-white border border-slate-200 px-2 py-0.5 rounded-full font-medium text-slate-600">${p.count} cuốc</span>
+                        </div>
+                        <div class="space-y-1 text-xs">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Tổng tiền thuê xe:</span>
+                                <span class="font-semibold text-slate-900">${formatCurrency(p.totalCost)}</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Còn nợ chưa trả:</span>
+                                <span class="font-bold ${p.unpaid > 0 ? 'text-rose-600' : 'text-emerald-600'}">${formatCurrency(p.unpaid)}</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600 pt-1 border-t border-slate-200/70">
+                                <span>Hoa hồng thu về:</span>
+                                <span class="font-bold text-teal-600">${formatCurrency(p.profit)}</span>
+                            </div>
+                        </div>
+                        ${p.unpaid > 0 ? `
+                            <button onclick="settleAllPartnerDebt('${p.name.replace(/'/g, "\\'")}')" class="mt-3 w-full py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+                                Tất toán công nợ nhà xe này
+                            </button>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+
+            const tbody = document.getElementById('partner-trips-tbody');
+            const displayTrips = partnerTrips
+                .filter(t => payFilter === 'all' || (t.partnerPaidStatus || 'unpaid') === payFilter)
+                .sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+
+            if (displayTrips.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Không có dữ liệu cuốc xe đối tác phù hợp.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = displayTrips.map(t => {
+                const totalIn = getTripTotalRevenue(t);
+                const pCost = Number(t.partnerCost || 0);
+                const margin = totalIn - pCost;
+                const isPaid = t.partnerPaidStatus === 'paid';
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <button onclick="openTripModal('${t.id}')" class="font-mono text-xs font-bold bg-slate-900 hover:bg-teal-700 text-teal-300 hover:text-white px-2 py-0.5 rounded transition">${t.tripCode || t.id}</button>
+                            <div class="text-xs text-slate-500 mt-1">${formatDateTimeDisplay(t.datetime)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-amber-800">${t.partnerName || 'Đối tác ngoài'}</td>
+                        <td class="py-3.5 px-4 max-w-xs">
+                            <div class="font-medium text-slate-900 text-sm whitespace-pre-line">${t.route}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${t.vehicleType} ${t.plate ? `• ${t.plate}` : ''}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-teal-600 whitespace-nowrap">${formatCurrency(totalIn)}</td>
+                        <td class="py-3.5 px-4 text-right font-bold text-amber-700 whitespace-nowrap">${formatCurrency(pCost)}</td>
+                        <td class="py-3.5 px-4 text-right font-bold text-emerald-600 whitespace-nowrap">${formatCurrency(margin)}</td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <button onclick="togglePartnerPaidStatus('${t.id}')" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isPaid ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-rose-100 text-rose-700 hover:bg-rose-200'}">
+                                ${isPaid ? '<i class="fa-solid fa-circle-check mr-1"></i>Đã thanh toán' : '<i class="fa-regular fa-clock mr-1"></i>Chưa thanh toán'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function togglePartnerPaidStatus(id) {
+            const idx = trips.findIndex(t => t.id === id);
+            if (idx > -1) {
+                trips[idx].partnerPaidStatus = trips[idx].partnerPaidStatus === 'paid' ? 'unpaid' : 'paid';
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast('Đã cập nhật trạng thái thanh toán đối tác!');
+            }
+        }
+
+        function settleAllPartnerDebt(partnerName) {
+            openConfirm(`Tất toán công nợ cho ${partnerName}?`, 'Đánh dấu toàn bộ các cuốc của nhà xe này trong kỳ hiện tại là Đã thanh toán đủ?', () => {
+                trips.forEach(t => {
+                    if (t.fleetType === 'partner' && (t.partnerName || '').trim() === partnerName) {
+                        t.partnerPaidStatus = 'paid';
+                    }
+                });
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast(`Đã tất toán công nợ cho ${partnerName}!`);
+            });
+        }
+
+        // ==================== RENDER BẢNG CHI PHÍ & SỔ QUỸ ====================
+        function renderExpensesTable(filteredExpenses) {
+            const tbody = document.getElementById('expenses-table-tbody');
+            const list = [...filteredExpenses].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Chưa có khoản chi vận hành nào trong kỳ này.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(e => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3 px-4 whitespace-nowrap text-xs font-medium text-slate-600">${formatDateOnlyDisplay(e.date)}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-700">${e.category}</span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-800">${e.desc}</td>
+                    <td class="py-3 px-4 text-right font-bold text-rose-600 whitespace-nowrap">${formatCurrency(e.amount)}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="deleteExpense('${e.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderLedgerTable(filteredTrips, filteredExpenses) {
+            const tbody = document.getElementById('ledger-table-tbody');
+            const entries = [];
+
+            filteredTrips.forEach(t => {
+                if (t.status !== 'cancelled') {
+                    const totalIn = getTripTotalRevenue(t);
+                    entries.push({
+                        date: t.datetime,
+                        ref: t.tripCode || t.id,
+                        type: 'in',
+                        label: `Thu đầu vào (${t.source})`,
+                        desc: `${t.route.replace(/\n/g, ' ')} ${t.sourceDetail ? `- ${t.sourceDetail}` : ''}`,
+                        amount: totalIn
+                    });
+
+                    const cost = getTripTotalCost(t);
+                    if (cost > 0) {
+                        const isPartner = t.fleetType === 'partner';
+                        entries.push({
+                            date: t.datetime,
+                            ref: t.tripCode || t.id,
+                            type: 'out',
+                            label: isPartner ? `Trả xe đối tác (${t.partnerName || 'Ngoài'})` : 'Chi trực tiếp xe nhà',
+                            desc: `${t.route.replace(/\n/g, ' ')} (${t.vehicleType})`,
+                            amount: cost
+                        });
+                    }
+                }
+            });
+
+            filteredExpenses.forEach(e => {
+                entries.push({
+                    date: e.date + 'T12:00',
+                    ref: e.id,
+                    type: 'out',
+                    label: `Chi phí (${e.category})`,
+                    desc: e.desc,
+                    amount: Number(e.amount || 0)
+                });
+            });
+
+            entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (entries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Chưa có phát sinh giao dịch nào.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = entries.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${formatDateTimeDisplay(item.date)}</td>
+                    <td class="py-3 px-4 whitespace-nowrap"><span class="font-mono text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${item.ref}</span></td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        ${item.type === 'in'
+                            ? `<span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">+ ${item.label}</span>`
+                            : `<span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">- ${item.label}</span>`}
+                    </td>
+                    <td class="py-3 px-4 text-slate-700 max-w-md truncate">${item.desc}</td>
+                    <td class="py-3 px-4 text-right font-bold whitespace-nowrap ${item.type === 'in' ? 'text-teal-600' : 'text-rose-600'}">
+                        ${item.type === 'in' ? '+' : '-'}${formatCurrency(item.amount)}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== BIỂU ĐỒ THỐNG KÊ (CHART.JS) ====================
+        function renderCharts() {
+            const { filteredTrips, filteredExpenses } = getFilteredData();
+
+            const dailyMap = {};
+            filteredTrips.forEach(t => {
+                if (t.status === 'cancelled') return;
+                const dayKey = t.datetime.split('T')[0];
+                if (!dailyMap[dayKey]) dailyMap[dayKey] = { rev: 0, exp: 0 };
+                dailyMap[dayKey].rev += getTripTotalRevenue(t);
+                dailyMap[dayKey].exp += getTripTotalCost(t);
+            });
+            filteredExpenses.forEach(e => {
+                if (!dailyMap[e.date]) dailyMap[e.date] = { rev: 0, exp: 0 };
+                dailyMap[e.date].exp += Number(e.amount || 0);
+            });
+
+            const sortedDays = Object.keys(dailyMap).sort();
+            const labels = sortedDays.map(d => formatDateOnlyDisplay(d).slice(0, 5));
+            const revData = sortedDays.map(d => dailyMap[d].rev);
+            const expData = sortedDays.map(d => dailyMap[d].exp);
+            const profitData = sortedDays.map(d => dailyMap[d].rev - dailyMap[d].exp);
+
+            const ctx1 = document.getElementById('cashflowChart').getContext('2d');
+            if (cashflowChartInstance) cashflowChartInstance.destroy();
+            cashflowChartInstance = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: labels.length ? labels : ['Chưa có dữ liệu'],
+                    datasets: [
+                        {
+                            label: 'Doanh thu đầu vào',
+                            data: revData.length ? revData : [0],
+                            backgroundColor: '#14b8a6',
+                            borderRadius: 6,
+                        },
+                        {
+                            label: 'Chi phí & Trả đối tác',
+                            data: expData.length ? expData : [0],
+                            backgroundColor: '#f43f5e',
+                            borderRadius: 6,
+                        },
+                        {
+                            label: 'Lợi nhuận ròng',
+                            data: profitData.length ? profitData : [0],
+                            type: 'line',
+                            borderColor: '#0f172a',
+                            backgroundColor: '#0f172a',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Inter', size: 12 } } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: val => (val / 1000000) + 'tr'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Biểu đồ tròn tỷ trọng nguồn thu khách hàng
+            const sourceMap = {};
+            filteredTrips.forEach(t => {
+                if (t.status === 'cancelled') return;
+                const src = t.source || 'Khách lẻ / Hotline';
+                sourceMap[src] = (sourceMap[src] || 0) + getTripTotalRevenue(t);
+            });
+
+            const srcLabels = Object.keys(sourceMap);
+            const srcValues = Object.values(sourceMap);
+            const palette = ['#0d9488', '#f59e0b', '#6366f1', '#ec4899', '#64748b'];
+
+            const ctx2 = document.getElementById('sourceChart').getContext('2d');
+            if (sourceChartInstance) sourceChartInstance.destroy();
+            sourceChartInstance = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: srcLabels.length ? srcLabels : ['Chưa có nguồn thu'],
+                    datasets: [{
+                        data: srcValues.length ? srcValues : [1],
+                        backgroundColor: srcValues.length ? palette : ['#e2e8f0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            const legendEl = document.getElementById('source-legend');
+            if (srcValues.length === 0) {
+                legendEl.innerHTML = `<p class="text-center text-slate-400">Chưa phát sinh doanh thu trong kỳ.</p>`;
+            } else {
+                legendEl.innerHTML = srcLabels.map((lbl, idx) => `
+                    <div class="flex items-center justify-between">
+                        <span class="flex items-center gap-2 text-slate-600 truncate pr-2">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span>
+                            <span class="truncate">${lbl}</span>
+                        </span>
+                        <span class="font-semibold text-slate-800 shrink-0">${formatCurrency(srcValues[idx])}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ==================== THAO TÁC MODAL CUỐC XE & ĐƯỜNG DẪN SỬA ====================
+        function populateTripClientDropdown(selectedClientId = '') {
+            const sel = document.getElementById('trip-client-select');
+            if (!sel) return;
+            sel.innerHTML = `<option value="">-- Khách lẻ / Không dùng mã định danh --</option>` +
+                clients.map(c => `<option value="${c.id}">[${c.code}] ${c.name} (${c.source})</option>`).join('');
+            sel.value = selectedClientId || '';
+        }
+
+        function onSelectTripClient() {
+            const clientId = document.getElementById('trip-client-select').value;
+            if (!clientId) return;
+            const c = clients.find(item => item.id === clientId);
+            if (!c) return;
+            document.getElementById('trip-source-detail').value = `[${c.code}] ${c.name}`;
+            if (c.phone) {
+                document.getElementById('trip-customer-phone').value = c.phone;
+            }
+            if (c.defaultPayment) {
+                document.getElementById('trip-payment').value = c.defaultPayment;
+            }
+            document.getElementById('trip-vat-required').value = c.defaultVat || 'no';
+            toggleTripVatInput();
+        }
+
+        function createTripForClient(clientId) {
+            openTripModal();
+            populateTripClientDropdown(clientId);
+            onSelectTripClient();
+        }
+
+        function toggleFleetTypeFields() {
+            const fleetType = document.querySelector('input[name="fleetType"]:checked').value;
+            const isPartner = fleetType === 'partner';
+
+            document.getElementById('inhouse-driver-box').classList.toggle('hidden', isPartner);
+            document.getElementById('partner-name-box').classList.toggle('hidden', !isPartner);
+            document.getElementById('inhouse-costs-grid').classList.toggle('hidden', isPartner);
+            document.getElementById('partner-costs-grid').classList.toggle('hidden', !isPartner);
+            document.getElementById('partner-costs-grid').classList.toggle('grid', isPartner);
+
+            updateTripModalProfitPreview();
+        }
+
+        function onTripDateChange() {
+            const id = document.getElementById('trip-id').value;
+            if (!id) {
+                const dt = document.getElementById('trip-datetime').value;
+                document.getElementById('trip-code').value = generateNextTripCode(dt);
+            }
+        }
+
+        function toggleTripVatInput() {
+            const vatReq = document.getElementById('trip-vat-required').value;
+            const invoiceBox = document.getElementById('trip-invoice-number-box');
+            if (invoiceBox) {
+                invoiceBox.classList.toggle('hidden', vatReq !== 'yes');
+            }
+        }
+
+        function regenerateTripCodeInput() {
+            const dt = document.getElementById('trip-datetime').value;
+            document.getElementById('trip-code').value = generateNextTripCode(dt);
+        }
+
+        function openTripModal(id = null) {
+            const modal = document.getElementById('trip-modal');
+            const form = document.getElementById('trip-form');
+            const linkBox = document.getElementById('trip-direct-link-box');
+            form.reset();
+
+            if (id) {
+                const t = trips.find(item => item.id === id);
+                if (!t) return;
+                document.getElementById('trip-modal-title').textContent = `Cập Nhật Cuốc Xe (${t.tripCode || t.id})`;
+                document.getElementById('trip-id').value = t.id;
+                document.getElementById('trip-code').value = t.tripCode || t.id;
+                document.getElementById('trip-datetime').value = t.datetime;
+                document.getElementById('trip-status').value = t.status;
+                document.getElementById('trip-route').value = t.route;
+                populateTripClientDropdown(t.clientId || '');
+                document.getElementById('trip-source-detail').value = t.sourceDetail || '';
+                document.getElementById('trip-customer-phone').value = t.customerPhone || '';
+                document.getElementById('trip-note').value = t.note || '';
+
+                const fType = t.fleetType || 'inhouse';
+                document.querySelector(`input[name="fleetType"][value="${fType}"]`).checked = true;
+                document.getElementById('trip-vehicle-type').value = t.vehicleType;
+                document.getElementById('trip-plate').value = t.plate || '';
+                document.getElementById('trip-driver').value = t.driver || '';
+                document.getElementById('trip-driver-phone').value = t.driverPhone || '';
+                document.getElementById('trip-partner-name').value = t.partnerName || '';
+
+                document.getElementById('trip-base-revenue').value = t.baseRevenue !== undefined ? t.baseRevenue : t.revenue;
+                document.getElementById('trip-surcharge').value = t.surcharge || 0;
+                document.getElementById('trip-payment').value = t.payment;
+                document.getElementById('trip-vat-required').value = t.vatRequired || 'no';
+                document.getElementById('trip-invoice-number').value = t.invoiceNumber || '';
+
+                document.getElementById('trip-cost-toll').value = t.costToll || 0;
+
+                document.getElementById('trip-partner-cost').value = t.partnerCost || 0;
+                document.getElementById('trip-partner-paid-status').value = t.partnerPaidStatus || 'unpaid';
+
+                const editUrl = buildTripEditUrl(t);
+                document.getElementById('trip-direct-url-input').value = editUrl;
+                linkBox.classList.remove('hidden');
+                try {
+                    window.history.replaceState(null, '', `?trip=${encodeURIComponent(t.tripCode || t.id)}`);
+                } catch (e) {}
+            } else {
+                document.getElementById('trip-modal-title').textContent = 'Thêm Cuốc Xe Mới';
+                document.getElementById('trip-id').value = '';
+                populateTripClientDropdown('');
+                const now = new Date();
+                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                const dtStr = now.toISOString().slice(0, 16);
+                document.getElementById('trip-datetime').value = dtStr;
+                document.getElementById('trip-code').value = generateNextTripCode(dtStr);
+                document.getElementById('trip-status').value = 'upcoming';
+                document.getElementById('trip-vat-required').value = 'no';
+                document.getElementById('trip-invoice-number').value = '';
+                document.querySelector('input[name="fleetType"][value="inhouse"]').checked = true;
+                linkBox.classList.add('hidden');
+            }
+
+            toggleTripVatInput();
+            toggleFleetTypeFields();
+            updateTripModalProfitPreview();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function buildTripEditUrl(trip) {
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const code = encodeURIComponent(trip.tripCode || trip.id);
+            return `${baseUrl}?trip=${code}`;
+        }
+
+        function copyTextFallback(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        function copyTripEditLink(id) {
+            const t = trips.find(item => item.id === id);
+            if (!t) return;
+            const url = buildTripEditUrl(t);
+            copyTextFallback(url);
+            showToast(`Đã sao chép đường dẫn sửa cuốc ${t.tripCode || t.id}!`);
+        }
+
+        function copyCurrentModalTripLink() {
+            const input = document.getElementById('trip-direct-url-input');
+            if (!input || !input.value) return;
+            input.select();
+            document.execCommand('copy');
+            showToast('Đã sao chép đường dẫn chỉnh sửa cuốc xe!');
+        }
+
+        function closeTripModal() {
+            const modal = document.getElementById('trip-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            try {
+                const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+                window.history.replaceState(null, '', cleanUrl);
+            } catch (e) {}
+        }
+
+        function updateTripModalProfitPreview() {
+            const baseRev = Number(document.getElementById('trip-base-revenue').value || 0);
+            const surcharge = Number(document.getElementById('trip-surcharge').value || 0);
+            const totalIn = baseRev + surcharge;
+
+            const fleetType = document.querySelector('input[name="fleetType"]:checked').value;
+            let totalCost = 0;
+
+            if (fleetType === 'partner') {
+                totalCost = Number(document.getElementById('trip-partner-cost').value || 0);
+            } else {
+                totalCost = Number(document.getElementById('trip-cost-toll').value || 0);
+            }
+
+            const profit = totalIn - totalCost;
+            document.getElementById('preview-trip-total-in').textContent = formatCurrency(totalIn);
+            document.getElementById('preview-trip-cost').textContent = formatCurrency(totalCost);
+            const profitEl = document.getElementById('preview-trip-profit');
+            profitEl.textContent = formatCurrency(profit);
+            profitEl.className = profit >= 0 ? 'text-emerald-600 text-sm' : 'text-rose-600 text-sm';
+        }
+
+        function saveTrip(e) {
+            e.preventDefault();
+            const id = document.getElementById('trip-id').value;
+            const fleetType = document.querySelector('input[name="fleetType"]:checked').value;
+            const baseRevenue = Number(document.getElementById('trip-base-revenue').value || 0);
+            const surcharge = Number(document.getElementById('trip-surcharge').value || 0);
+            const vatRequired = document.getElementById('trip-vat-required').value;
+            const invoiceNumber = vatRequired === 'yes' ? document.getElementById('trip-invoice-number').value.trim() : '';
+
+            const tripData = {
+                id: id || 'TR-' + Date.now().toString().slice(-5),
+                tripCode: document.getElementById('trip-code').value.trim().toUpperCase(),
+                datetime: document.getElementById('trip-datetime').value,
+                status: document.getElementById('trip-status').value,
+                route: document.getElementById('trip-route').value.trim(),
+                clientId: document.getElementById('trip-client-select').value,
+                source: 'Khách hàng',
+                sourceDetail: document.getElementById('trip-source-detail').value.trim(),
+                customerPhone: document.getElementById('trip-customer-phone').value.trim(),
+                fleetType: fleetType,
+                vehicleType: document.getElementById('trip-vehicle-type').value,
+                plate: document.getElementById('trip-plate').value.trim().toUpperCase(),
+                driver: fleetType === 'inhouse' ? document.getElementById('trip-driver').value.trim() : '',
+                driverPhone: document.getElementById('trip-driver-phone').value.trim(),
+                partnerName: fleetType === 'partner' ? document.getElementById('trip-partner-name').value.trim() : '',
+                baseRevenue: baseRevenue,
+                surcharge: surcharge,
+                revenue: baseRevenue + surcharge,
+                payment: document.getElementById('trip-payment').value,
+                vatRequired: vatRequired,
+                invoiceNumber: invoiceNumber,
+                costToll: fleetType === 'inhouse' ? Number(document.getElementById('trip-cost-toll').value || 0) : 0,
+                partnerCost: fleetType === 'partner' ? Number(document.getElementById('trip-partner-cost').value || 0) : 0,
+                partnerPaidStatus: fleetType === 'partner' ? document.getElementById('trip-partner-paid-status').value : 'paid',
+                note: document.getElementById('trip-note').value.trim()
+            };
+
+            if (id) {
+                const idx = trips.findIndex(t => t.id === id);
+                if (idx > -1) trips[idx] = tripData;
+                showToast(`Đã cập nhật cuốc ${tripData.tripCode}!`);
+            } else {
+                trips.push(tripData);
+                showToast(`Đã tạo cuốc xe mới ${tripData.tripCode}!`);
+            }
+
+            saveToLocalStorage();
+            closeTripModal();
+            refreshAllUI();
+        }
+
+        function quickCompleteTrip(id) {
+            const idx = trips.findIndex(t => t.id === id);
+            if (idx > -1) {
+                trips[idx].status = 'completed';
+                trips[idx].payment = 'Đã thu đủ';
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast(`Đã chốt hoàn thành cuốc ${trips[idx].tripCode || id}!`);
+            }
+        }
+
+        function deleteTrip(id) {
+            openConfirm('Xóa cuốc xe này?', 'Dữ liệu cuốc xe và doanh thu liên quan sẽ bị xóa vĩnh viễn.', () => {
+                trips = trips.filter(t => t.id !== id);
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast('Đã xóa cuốc xe!');
+            });
+        }
+
+        // ==================== THAO TÁC MODAL MÃ KHÁCH HÀNG ====================
+        function regenerateClientCodeInput() {
+            document.getElementById('client-code').value = generateNextClientCode();
+        }
+
+        function openClientModal(id = null, fromTrip = false) {
+            const modal = document.getElementById('client-modal');
+            const form = document.getElementById('client-form');
+            form.reset();
+            document.getElementById('client-from-trip').value = fromTrip ? '1' : '0';
+
+            if (id) {
+                const c = clients.find(item => item.id === id);
+                if (!c) return;
+                document.getElementById('client-modal-title').textContent = `Cập Nhật Mã Khách (${c.code})`;
+                document.getElementById('client-id').value = c.id;
+                document.getElementById('client-code').value = c.code;
+                document.getElementById('client-source').value = c.source;
+                document.getElementById('client-name').value = c.name;
+                document.getElementById('client-phone').value = c.phone || '';
+                document.getElementById('client-default-payment').value = c.defaultPayment || 'Chưa thu (Công nợ)';
+                document.getElementById('client-default-vat').value = c.defaultVat || 'no';
+                document.getElementById('client-note').value = c.note || '';
+            } else {
+                document.getElementById('client-modal-title').textContent = 'Tạo Mã Khách Hàng / Đối Tác Đặt';
+                document.getElementById('client-id').value = '';
+                document.getElementById('client-code').value = generateNextClientCode();
+                document.getElementById('client-default-vat').value = 'no';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeClientModal() {
+            const modal = document.getElementById('client-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveClient(e) {
+            e.preventDefault();
+            const id = document.getElementById('client-id').value;
+            const fromTrip = document.getElementById('client-from-trip').value === '1';
+            const code = document.getElementById('client-code').value.trim().toUpperCase();
+
+            const duplicate = clients.find(c => c.code.toUpperCase() === code && c.id !== id);
+            if (duplicate) {
+                showToast(`Mã khách ${code} đã tồn tại, vui lòng đặt mã khác!`);
+                return;
+            }
+
+            const clientData = {
+                id: id || 'CL-' + Date.now().toString().slice(-5),
+                code: code,
+                source: document.getElementById('client-source').value,
+                name: document.getElementById('client-name').value.trim(),
+                phone: document.getElementById('client-phone').value.trim(),
+                defaultPayment: document.getElementById('client-default-payment').value,
+                defaultVat: document.getElementById('client-default-vat').value,
+                note: document.getElementById('client-note').value.trim()
+            };
+
+            if (id) {
+                const idx = clients.findIndex(c => c.id === id);
+                if (idx > -1) clients[idx] = clientData;
+                showToast(`Đã cập nhật mã khách ${clientData.code}!`);
+            } else {
+                clients.push(clientData);
+                showToast(`Đã tạo mã khách ${clientData.code}!`);
+            }
+
+            saveToLocalStorage();
+            closeClientModal();
+            refreshAllUI();
+
+            if (fromTrip) {
+                populateTripClientDropdown(clientData.id);
+                onSelectTripClient();
+            }
+        }
+
+        function deleteClient(id) {
+            openConfirm('Xóa mã khách hàng này?', 'Mã khách sẽ bị xóa khỏi danh bạ (các cuốc xe cũ vẫn được giữ nguyên).', () => {
+                clients = clients.filter(c => c.id !== id);
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast('Đã xóa mã khách hàng!');
+            });
+        }
+
+        // ==================== THAO TÁC MODAL CHI PHÍ ====================
+        function openExpenseModal() {
+            const modal = document.getElementById('expense-modal');
+            document.getElementById('expense-form').reset();
+            document.getElementById('exp-date').value = getRelativeDateOnly(0);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExpenseModal() {
+            const modal = document.getElementById('expense-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveExpense(e) {
+            e.preventDefault();
+            const expData = {
+                id: 'EX-' + Date.now().toString().slice(-4),
+                date: document.getElementById('exp-date').value,
+                category: document.getElementById('exp-category').value,
+                amount: Number(document.getElementById('exp-amount').value || 0),
+                desc: document.getElementById('exp-desc').value.trim()
+            };
+            expenses.push(expData);
+            saveToLocalStorage();
+            closeExpenseModal();
+            refreshAllUI();
+            showToast('Đã ghi nhận khoản chi vận hành!');
+        }
+
+        function deleteExpense(id) {
+            openConfirm('Xóa khoản chi này?', 'Khoản chi phí vận hành này sẽ bị xóa khỏi báo cáo.', () => {
+                expenses = expenses.filter(e => e.id !== id);
+                saveToLocalStorage();
+                refreshAllUI();
+                showToast('Đã xóa khoản chi!');
+            });
+        }
+
+        // ==================== XUẤT BÁO CÁO EXCEL / CSV ====================
+        function exportToCSV() {
+            const { filteredTrips, filteredExpenses } = getFilteredData();
+            let csvContent = "\uFEFF";
+            csvContent += "BÁO CÁO ĐIỀU HÀNH CUỐC XE & THU CHI - CTY TNHH DU LỊCH VÀ VẬN TẢI ĐỨC ANH\n\n";
+            csvContent += "Mã Cuốc,Thời Gian Đón,Trạng Thái,Lộ Trình,Tên Đơn Vị Đặt,SĐT Khách Hàng,Đơn Vị Thực Hiện,Lái Xe / Đối Tác,SĐT Lái Xe,Loại Xe,Biển Số,Giá Cước Cơ Bản,Phụ Thu Đầu Vào,Tổng Thu Đầu Vào,Lấy VAT,Số Hóa Đơn VAT,Chi Phí Đầu Ra / Trả Đối Tác,Trạng Thái Trả Đối Tác,Lợi Nhuận Ròng\n";
+
+            filteredTrips.forEach(t => {
+                const totalIn = getTripTotalRevenue(t);
+                const cost = getTripTotalCost(t);
+                const profit = getTripProfit(t);
+                const fleetLabel = t.fleetType === 'partner' ? 'Xe thuê đối tác' : 'Xe công ty';
+                const driverOrPartner = t.fleetType === 'partner' ? (t.partnerName || '') : (t.driver || '');
+                const paidLabel = t.fleetType === 'partner' ? (t.partnerPaidStatus === 'paid' ? 'Đã trả đối tác' : 'Nợ đối tác') : 'N/A';
+                const vatLabel = t.vatRequired === 'yes' ? 'Có VAT' : 'Không VAT';
+                const invNum = t.vatRequired === 'yes' ? (t.invoiceNumber || '') : '';
+                const cleanRoute = (t.route || '').replace(/\n/g, ' - ').replace(/"/g, '""');
+                csvContent += `"${t.tripCode || t.id}","${formatDateTimeDisplay(t.datetime)}","${t.status}","${cleanRoute}","${(t.sourceDetail || '').replace(/"/g, '""')}","${t.customerPhone || ''}","${fleetLabel}","${driverOrPartner}","${t.driverPhone || ''}","${t.vehicleType}","${t.plate}",${t.baseRevenue || totalIn},${t.surcharge || 0},${totalIn},"${vatLabel}","${invNum}",${cost},"${paidLabel}",${profit}\n`;
+            });
+
+            csvContent += "\nCHI PHÍ HOẠT ĐỘNG ĐỊNH KỲ\n";
+            csvContent += "Mã Chi,Ngày Chi,Danh Mục,Diễn Giải,Số Tiền\n";
+            filteredExpenses.forEach(e => {
+                csvContent += `"${e.id}","${formatDateOnlyDisplay(e.date)}","${e.category}","${e.desc.replace(/"/g, '""')}",${e.amount}\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BaoCao_DucAnh_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống file báo cáo CSV!');
+        }
+
+        // ==================== KHỞI CHẠY ỨNG DỤNG ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            refreshAllUI();
+
+            // Kiểm tra tham số đường dẫn ?trip=CX-... hoặc #edit-trip-... để mở thẳng form sửa cuốc
+            const params = new URLSearchParams(window.location.search);
+            let targetCode = params.get('trip');
+            if (!targetCode && window.location.hash.startsWith('#edit-trip-')) {
+                targetCode = decodeURIComponent(window.location.hash.replace('#edit-trip-', ''));
+            }
+            if (targetCode) {
+                const found = trips.find(t =>
+                    (t.tripCode && t.tripCode.toUpperCase() === targetCode.toUpperCase()) ||
+                    t.id.toUpperCase() === targetCode.toUpperCase()
+                );
+                if (found) {
+                    switchView('trips');
+                    openTripModal(found.id);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
