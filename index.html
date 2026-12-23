@@ -54,7 +54,6 @@
     ::-webkit-scrollbar-track { background: #F4F8FC; }
     ::-webkit-scrollbar-thumb { background: #BCD2EB; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #1D6FD8; }
-    /* Tùy chỉnh giao diện bản đồ cho đồng bộ tông xanh trắng */
     .leaflet-container {
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       z-index: 10;
@@ -68,7 +67,7 @@
       border-radius: 9999px;
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11px;
       border: 2.5px solid #FFFFFF;
       box-shadow: 0 4px 10px rgba(10, 77, 148, 0.35);
     }
@@ -95,7 +94,7 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
+        <!-- Desktop Navigation (5 mục tinh gọn) -->
         <nav class="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-slate-700">
           <a href="#dat-xe" class="hover:text-azure transition">Đặt xe</a>
           <a href="#golf" class="text-golf hover:text-navy transition flex items-center gap-1.5">
@@ -109,7 +108,7 @@
 
         <!-- Actions: Zalo + Hotline -->
         <div class="flex items-center gap-2">
-          <button onclick="showToast('Đang mở Zalo tư vấn nhanh BắcViệt Go (0777 888 247)...')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ice border border-line text-navy hover:bg-blue-50 text-xs font-bold transition">
+          <button type="button" onclick="showToast('Đang mở Zalo tư vấn nhanh BắcViệt Go (0777 888 247)...')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ice border border-line text-navy hover:bg-blue-50 text-xs font-bold transition">
             <span class="w-2 h-2 rounded-full bg-azure"></span>
             <span>Zalo 24/7</span>
           </button>
@@ -119,7 +118,7 @@
             </svg>
             <span>0777 888 247</span>
           </a>
-          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-line text-navy hover:bg-ice" aria-label="Menu">
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-line text-navy hover:bg-ice" aria-label="Menu">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -127,7 +126,7 @@
         </div>
       </div>
 
-      <!-- Mobile Dropdown Menu (Đồng bộ 5 mục) -->
+      <!-- Mobile Dropdown Menu -->
       <div id="mobile-menu" class="hidden lg:hidden pb-3 pt-2 border-t border-line grid grid-cols-2 gap-1.5 text-xs font-semibold text-slate-700">
         <a href="#dat-xe" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-ice hover:text-navy">Đặt xe</a>
         <a href="#golf" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-golfbg text-golf font-bold">Thuê xe Golf (VIP)</a>
@@ -139,83 +138,83 @@
   </header>
 
   <!-- ==================== 2. KHỐI 1: HERO BANNER 2 CỘT CÂN ĐỐI ==================== -->
-  <section id="dat-xe" class="relative scroll-mt-16 bg-gradient-to-b from-ice via-white to-white pt-6 pb-10 lg:pt-9 lg:pb-14 overflow-hidden">
+  <section id="dat-xe" class="relative scroll-mt-16 bg-gradient-to-b from-ice via-white to-white pt-3 pb-10 md:pt-8 md:pb-14 overflow-hidden">
     <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-100/50 blur-3xl"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
 
-        <!-- CỘT TRÁI (5 cols): USP + Ảnh Dịch vụ VIP + 3 Chỉ số tin cậy -->
-        <div class="lg:col-span-5 flex flex-col justify-between space-y-5 lg:pt-1">
+        <!-- CỘT TRÁI (4 cols): Chỉ ẩn trên mobile (< 768px), hiển thị bình thường trên bản web (>= 768px) -->
+        <div class="hidden md:grid md:grid-cols-2 md:gap-5 md:items-center lg:flex lg:flex-col lg:items-stretch lg:col-span-4 lg:gap-0 lg:space-y-4 lg:pt-1">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-line text-navy text-[11px] font-bold shadow-sm mb-3.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-line text-navy text-[11px] font-bold shadow-sm mb-3">
               <span class="w-2 h-2 rounded-full bg-azure animate-pulse"></span>
-              <span>Nền tảng đặt xe Miền Bắc 24/7 • Du lịch • Golf • Doanh nghiệp</span>
+              <span>Đặt xe Miền Bắc 24/7 • Trọn gói</span>
             </div>
-            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-[1.18] tracking-tight">
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-[1.2] tracking-tight">
               Đặt Xe Trọn Gói <span class="text-azure">Sân Bay, Du Lịch, Golf &amp; Hợp Đồng</span>
             </h1>
-            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              Giải pháp di chuyển chuẩn mực tại Hà Nội &amp; Miền Bắc: xe đời mới sạch sẽ, cốp rộng, tài xế chuyên nghiệp phục vụ từ cuốc sân bay đến chuyên gia doanh nghiệp.
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Xe đời mới sạch sẽ, cốp rộng, biết trước 100% giá cước theo km thực tế — phục vụ từ cuốc sân bay, du lịch Miền Bắc đến chuyên gia doanh nghiệp.
             </p>
 
             <!-- 3 Core USPs -->
-            <ul class="mt-4 space-y-2 text-[13px] font-semibold text-navy">
-              <li class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-blue-100 text-azure flex items-center justify-center shrink-0 text-xs">✓</span>
-                <span>Giá trọn gói không phí ẩn — Biết trước 100% chi phí</span>
+            <ul class="mt-3.5 space-y-2 text-xs sm:text-[13px] font-semibold text-navy">
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-100 text-azure flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                <span>Báo giá trọn gói theo km — Không phí ẩn</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-golfbg text-golf flex items-center justify-center shrink-0 text-xs">✓</span>
-                <span>Miễn phí chờ 60 phút sân bay &amp; 6 tiếng chờ đánh Golf</span>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-golfbg text-golf flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                <span>Chờ miễn phí 60p sân bay &amp; 6h đánh Golf</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-blue-100 text-azure flex items-center justify-center shrink-0 text-xs">✓</span>
-                <span>Hợp đồng pháp nhân đầy đủ &amp; Xuất VAT 8% trong ngày</span>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-100 text-azure flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                <span>Hợp đồng pháp nhân &amp; Xuất VAT 8% ngay</span>
               </li>
             </ul>
           </div>
 
-          <!-- Hero Real Image with SVG Fallback -->
-          <div class="relative rounded-2xl overflow-hidden border border-line shadow-soft group">
-            <img
-              src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80"
-              alt="Dịch vụ xe du lịch, đưa đón sân bay và xe VIP đi đánh Golf BắcViệt Go"
-              onerror="handleImgError(this, 'hero')"
-              class="w-full h-52 sm:h-56 object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent"></div>
-            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-full bg-white/95 text-navy text-[10px] font-bold shadow-sm">Xe đời mới 2023–2026</span>
-              <span class="px-2.5 py-1 rounded-full bg-golf text-white text-[10px] font-bold shadow-sm">Golf &amp; B2B VIP</span>
-            </div>
-            <div class="absolute bottom-3 left-3.5 right-3.5 text-white flex items-end justify-between gap-2">
-              <div>
-                <div class="text-[11px] font-medium text-blue-100">Đón tận sảnh T1/T2 • Club House • KCN Miền Bắc</div>
-                <div class="font-display text-sm sm:text-base font-bold">Xác nhận biển số &amp; tài xế trong 3 phút</div>
+          <div class="space-y-3">
+            <!-- Hero Real Image with SVG Fallback -->
+            <div class="relative rounded-2xl overflow-hidden border border-line shadow-soft group">
+              <img
+                src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80"
+                alt="Dịch vụ xe du lịch, đưa đón sân bay và xe VIP đi đánh Golf BắcViệt Go"
+                onerror="handleImgError(this, 'hero')"
+                class="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent"></div>
+              <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/95 text-navy text-[10px] font-bold shadow-sm">Xe đời mới 2023–2026</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-golf text-white text-[10px] font-bold shadow-sm">Golf &amp; B2B</span>
+              </div>
+              <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+                <div class="text-[11px] font-medium text-blue-100">Đón tận sảnh T1/T2 • Club House • KCN</div>
+                <div class="font-display text-sm font-bold">Xác nhận biển số &amp; tài xế trong 3 phút</div>
               </div>
             </div>
-          </div>
 
-          <!-- 3 Trust Metrics -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="bg-white rounded-2xl border border-line p-3 text-center shadow-card">
-              <div class="font-display text-lg font-extrabold text-azure">34+</div>
-              <div class="text-[11px] text-slate-500 font-medium">Sân Golf Miền Bắc</div>
-            </div>
-            <div class="bg-white rounded-2xl border border-line p-3 text-center shadow-card">
-              <div class="font-display text-lg font-extrabold text-azure">28+</div>
-              <div class="text-[11px] text-slate-500 font-medium">Tuyến &amp; Sân Golf</div>
-            </div>
-            <div class="bg-white rounded-2xl border border-line p-3 text-center shadow-card">
-              <div class="font-display text-lg font-extrabold text-golf">24/7</div>
-              <div class="text-[11px] text-slate-500 font-medium">Điều phối tức thì</div>
+            <!-- 3 Trust Metrics -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white rounded-2xl border border-line p-2.5 text-center shadow-card">
+                <div class="font-display text-base sm:text-lg font-extrabold text-azure">34+</div>
+                <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Sân Golf Bắc Bộ</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-line p-2.5 text-center shadow-card">
+                <div class="font-display text-base sm:text-lg font-extrabold text-azure">28+</div>
+                <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Tuyến tỉnh</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-line p-2.5 text-center shadow-card">
+                <div class="font-display text-base sm:text-lg font-extrabold text-golf">24/7</div>
+                <div class="text-[10px] sm:text-[11px] text-slate-500 font-medium">Điều phối nhanh</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- CỘT PHẢI (7 cols): FORM ĐẶT XE THÔNG MINH 4 TAB -->
-        <div id="booking-form" class="lg:col-span-7 scroll-mt-20 bg-white rounded-3xl border border-line shadow-soft overflow-hidden">
+        <!-- CỘT PHẢI (8 cols): FORM ĐẶT XE THOÁNG RỘNG — CHIA 3 BƯỚC RÕ RÀNG -->
+        <div id="booking-form" class="lg:col-span-8 scroll-mt-20 bg-white rounded-3xl border border-line shadow-soft overflow-hidden">
           <!-- 4 Service Tabs -->
           <div class="grid grid-cols-2 sm:grid-cols-4 bg-ice border-b border-line p-1.5 gap-1.5">
             <button type="button" id="ftab-airport" onclick="setFormTab('airport')" class="py-2.5 px-2 rounded-2xl text-xs font-bold transition bg-navy text-white shadow-sm">
@@ -232,112 +231,100 @@
             </button>
           </div>
 
-          <form onsubmit="handleBookingSubmit(event)" class="p-4 sm:p-6 space-y-4">
+          <form onsubmit="handleBookingSubmit(event)" class="p-4 sm:p-5 space-y-4">
 
             <!-- ===== PANEL TAB 1 & 2: SÂN BAY & ĐI TỈNH / TOUR ===== -->
             <div id="fpanel-standard" class="space-y-3">
-              <!-- Bố cục 2 cột: Trái (Điểm đón trên / Điểm trả dưới) — Phải (Thông tin chuyến đi) -->
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
 
-                <!-- CỘT TRÁI: LỘ TRÌNH (ĐIỂM ĐÓN TRÊN — ĐIỂM TRẢ DƯỚI) -->
-                <div class="sm:col-span-6 bg-ice/50 rounded-2xl border border-line p-3 flex flex-col justify-between space-y-2.5">
-                  <!-- 1. Điểm đón (Bên trên) -->
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                      <label class="block text-[11px] font-bold uppercase tracking-wider text-navy">Điểm đón</label>
-                      <span class="text-[10px] font-medium text-slate-400">Bấm + thêm điểm</span>
+                <!-- BƯỚC 1 (TRÁI): LỘ TRÌNH ĐIỂM ĐÓN (TRÊN) → ĐIỂM TRẢ (DƯỚI) -->
+                <div class="md:col-span-7 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-navy text-white text-[11px] font-extrabold flex items-center justify-center">1</span>
+                      <span class="text-xs font-extrabold text-navy">Lộ trình chuyến đi</span>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                      <div class="relative flex-1 min-w-0">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-azure ring-2 ring-blue-100"></span>
-                        <input id="pickup-input" list="location-presets" type="text" value="Sân bay Nội Bài (Ga T1/T2)" oninput="onAddressInput('pickup')"
-                          class="w-full pl-8 pr-2.5 py-2.5 rounded-xl border border-line bg-white focus:border-azure outline-none text-xs sm:text-sm font-semibold text-ink transition" />
-                      </div>
-                      <button type="button" onclick="addExtraPickup()" title="Thêm điểm đón khác"
-                        class="w-10 h-10 shrink-0 rounded-xl border border-azure/40 bg-white hover:bg-azure text-azure hover:text-white font-extrabold text-lg flex items-center justify-center transition shadow-sm">
-                        +
-                      </button>
-                    </div>
-
-                    <!-- Danh sách điểm đón thêm -->
-                    <div id="extra-pickups-wrapper" class="hidden bg-blue-50/70 rounded-xl border border-blue-200/80 px-2.5 py-2 space-y-1.5">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold text-navy">Điểm đón thêm dọc đường</span>
-                        <button type="button" onclick="addExtraPickup()" class="text-[10px] font-bold text-azure hover:text-navy bg-white px-2 py-0.5 rounded-md border border-line transition">
-                          + Thêm
-                        </button>
-                      </div>
-                      <div id="extra-pickups-list" class="space-y-1.5"></div>
-                    </div>
-                  </div>
-
-                  <!-- Nút Đảo chiều nằm gọn giữa Điểm đón & Điểm trả -->
-                  <div class="relative flex items-center justify-center py-0.5">
-                    <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-line"></div>
                     <button type="button" onclick="swapLocations()" title="Đảo chiều điểm đón và điểm trả"
-                      class="relative z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-blue-50 border border-line text-[11px] font-bold text-navy shadow-sm transition">
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ice hover:bg-blue-100 text-[11px] font-bold text-navy transition">
                       <span>⇅</span>
                       <span>Đảo chiều</span>
                     </button>
                   </div>
 
-                  <!-- 2. Điểm trả (Bên dưới) -->
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                      <label class="block text-[11px] font-bold uppercase tracking-wider text-navy">Điểm trả</label>
-                      <span class="text-[10px] font-medium text-slate-400">Bấm + thêm điểm</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <div class="relative flex-1 min-w-0">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-navy ring-2 ring-slate-200"></span>
-                        <input id="dropoff-input" list="location-presets" type="text" value="Phố cổ Hà Nội (Hoàn Kiếm)" oninput="onAddressInput('dropoff')"
-                          class="w-full pl-8 pr-2.5 py-2.5 rounded-xl border border-line bg-white focus:border-azure outline-none text-xs sm:text-sm font-semibold text-ink transition" />
-                      </div>
-                      <button type="button" onclick="addExtraDropoff()" title="Thêm điểm trả khác"
-                        class="w-10 h-10 shrink-0 rounded-xl border border-navy/35 bg-white hover:bg-navy text-navy hover:text-white font-extrabold text-lg flex items-center justify-center transition shadow-sm">
-                        +
-                      </button>
-                    </div>
+                  <div class="relative pl-5 space-y-3">
+                    <div class="absolute left-[7px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-azure via-blue-200 to-navy rounded-full"></div>
 
-                    <!-- Danh sách điểm trả thêm -->
-                    <div id="extra-dropoffs-wrapper" class="hidden bg-white rounded-xl border border-line px-2.5 py-2 space-y-1.5">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold text-navy">Điểm trả thêm (Nhiều địa chỉ)</span>
-                        <button type="button" onclick="addExtraDropoff()" class="text-[10px] font-bold text-navy hover:text-azure bg-ice px-2 py-0.5 rounded-md border border-line transition">
-                          + Thêm
+                    <!-- 1A. ĐIỂM ĐÓN (BÊN TRÊN) -->
+                    <div class="relative space-y-1.5">
+                      <span class="absolute -left-5 top-7 w-3.5 h-3.5 rounded-full bg-azure ring-4 ring-blue-100"></span>
+                      <div class="flex items-center justify-between">
+                        <label for="pickup-input" class="text-[11px] font-bold text-slate-600">Điểm đón</label>
+                        <button type="button" onclick="addExtraPickup()" class="text-[11px] font-bold text-azure hover:text-navy transition">
+                          + Thêm điểm đón
                         </button>
                       </div>
-                      <div id="extra-dropoffs-list" class="space-y-1.5"></div>
+                      <div class="flex items-center gap-1.5">
+                        <input id="pickup-input" list="location-presets" type="text" value="Sân bay Nội Bài (Ga T1/T2)" oninput="onAddressInput('pickup')"
+                          placeholder="Nhập điểm đón (Sân bay, quận, địa chỉ...)"
+                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-azure focus:ring-2 focus:ring-blue-100 outline-none text-sm font-semibold text-ink transition" />
+                        <button type="button" onclick="addExtraPickup()" title="Thêm điểm đón dọc đường"
+                          class="w-10 h-10 shrink-0 rounded-xl border border-line bg-ice hover:bg-azure text-azure hover:text-white font-extrabold text-lg flex items-center justify-center transition">
+                          +
+                        </button>
+                      </div>
+                      <div id="extra-pickups-wrapper" class="hidden pt-1 space-y-1.5">
+                        <div id="extra-pickups-list" class="space-y-1.5"></div>
+                      </div>
                     </div>
+
+                    <!-- 1B. ĐIỂM TRẢ (BÊN DƯỚI) -->
+                    <div class="relative space-y-1.5">
+                      <span class="absolute -left-5 top-7 w-3.5 h-3.5 rounded-sm bg-navy ring-4 ring-slate-200"></span>
+                      <div class="flex items-center justify-between">
+                        <label for="dropoff-input" class="text-[11px] font-bold text-slate-600">Điểm trả</label>
+                        <button type="button" onclick="addExtraDropoff()" class="text-[11px] font-bold text-navy hover:text-azure transition">
+                          + Thêm điểm trả
+                        </button>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <input id="dropoff-input" list="location-presets" type="text" value="Phố cổ Hà Nội (Hoàn Kiếm)" oninput="onAddressInput('dropoff')"
+                          placeholder="Nhập điểm trả khách..."
+                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-navy focus:ring-2 focus:ring-slate-200 outline-none text-sm font-semibold text-ink transition" />
+                        <button type="button" onclick="addExtraDropoff()" title="Thêm điểm trả khác"
+                          class="w-10 h-10 shrink-0 rounded-xl border border-line bg-ice hover:bg-navy text-navy hover:text-white font-extrabold text-lg flex items-center justify-center transition">
+                          +
+                        </button>
+                      </div>
+                      <div id="extra-dropoffs-wrapper" class="hidden pt-1 space-y-1.5">
+                        <div id="extra-dropoffs-list" class="space-y-1.5"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Điểm ghé tham quan / ăn uống (Hiện khi chọn Tab 2: Đi tỉnh / Tour) -->
+                  <div id="stops-wrapper" class="hidden pl-5 pt-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-semibold text-slate-500">Ghé tham quan / ăn uống dọc đường?</span>
+                      <button type="button" onclick="addStop()" class="text-[11px] font-bold text-azure hover:text-navy transition">
+                        + Thêm điểm ghé (+100k)
+                      </button>
+                    </div>
+                    <div id="stops-list" class="space-y-1.5 mt-1.5 empty:mt-0"></div>
                   </div>
                 </div>
 
-                <!-- CỘT PHẢI: THÔNG TIN CHUYẾN ĐI (KHÁCH, VALI, LOẠI XE, NGÀY GIỜ, TÙY CHỌN) -->
-                <div class="sm:col-span-6 bg-white rounded-2xl border border-line p-3 flex flex-col justify-between space-y-2.5">
-                  <!-- Hàng 1: Số khách & Số vali -->
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="flex items-center justify-between bg-ice/70 px-2.5 py-2 rounded-xl border border-line">
-                      <span class="text-[11px] font-bold text-navy">Khách</span>
-                      <div class="flex items-center gap-1">
-                        <button type="button" onclick="adjustCount('passengers', -1)" class="w-6 h-6 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">−</button>
-                        <span id="passengers-val" class="w-4 text-center text-xs font-extrabold">3</span>
-                        <button type="button" onclick="adjustCount('passengers', 1)" class="w-6 h-6 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">+</button>
-                      </div>
-                    </div>
-                    <div class="flex items-center justify-between bg-ice/70 px-2.5 py-2 rounded-xl border border-line">
-                      <span class="text-[11px] font-bold text-navy">Vali</span>
-                      <div class="flex items-center gap-1">
-                        <button type="button" onclick="adjustCount('luggage', -1)" class="w-6 h-6 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">−</button>
-                        <span id="luggage-val" class="w-4 text-center text-xs font-extrabold">2</span>
-                        <button type="button" onclick="adjustCount('luggage', 1)" class="w-6 h-6 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">+</button>
-                      </div>
-                    </div>
+                <!-- BƯỚC 2 (PHẢI): THÔNG TIN XE, HÀNH KHÁCH & THỜI GIAN -->
+                <div class="md:col-span-5 md:border-l md:border-line md:pl-5 space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-azure text-white text-[11px] font-extrabold flex items-center justify-center">2</span>
+                    <span class="text-xs font-extrabold text-navy">Thông tin xe &amp; Giờ đón</span>
                   </div>
 
-                  <!-- Hàng 2: Chọn loại xe -->
+                  <!-- Chọn loại xe -->
                   <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Loại xe phục vụ</label>
-                    <select id="vehicle-select" onchange="selectVehicle(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-azure bg-white text-xs font-bold text-navy outline-none">
+                    <label for="vehicle-select" class="block text-[11px] font-bold text-slate-600 mb-1">Loại xe</label>
+                    <select id="vehicle-select" onchange="selectVehicle(this.value)"
+                      class="w-full px-3 py-2.5 rounded-xl border border-azure/70 bg-white text-xs sm:text-sm font-bold text-navy outline-none focus:ring-2 focus:ring-blue-100">
                       <option value="4">Xe 4 chỗ Sedan / VinFast EV</option>
                       <option value="7">Xe 7 chỗ MPV / Kia Carnival</option>
                       <option value="16">Xe 16 chỗ Transit / Solati</option>
@@ -345,132 +332,124 @@
                     </select>
                   </div>
 
-                  <!-- Hàng 3: Ngày giờ đón -->
+                  <!-- Số khách & Số vali -->
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <span class="block text-[11px] font-bold text-slate-600 mb-1">Số khách</span>
+                      <div class="flex items-center justify-between bg-ice/60 px-2 py-1.5 rounded-xl border border-line">
+                        <button type="button" onclick="adjustCount('passengers', -1)" class="w-7 h-7 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">−</button>
+                        <span id="passengers-val" class="text-sm font-extrabold text-ink">3</span>
+                        <button type="button" onclick="adjustCount('passengers', 1)" class="w-7 h-7 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">+</button>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] font-bold text-slate-600 mb-1">Số vali</span>
+                      <div class="flex items-center justify-between bg-ice/60 px-2 py-1.5 rounded-xl border border-line">
+                        <button type="button" onclick="adjustCount('luggage', -1)" class="w-7 h-7 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">−</button>
+                        <span id="luggage-val" class="text-sm font-extrabold text-ink">2</span>
+                        <button type="button" onclick="adjustCount('luggage', 1)" class="w-7 h-7 rounded-lg bg-white border border-line font-bold text-navy text-xs hover:bg-blue-50">+</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Ngày giờ đón -->
                   <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Ngày &amp; giờ đón</label>
+                    <label for="pickup-datetime" class="block text-[11px] font-bold text-slate-600 mb-1">Ngày &amp; giờ đón</label>
                     <input id="pickup-datetime" type="datetime-local"
-                      class="w-full px-3 py-2 rounded-xl border border-line bg-ice/50 focus:bg-white focus:border-azure outline-none text-xs font-semibold text-ink" />
+                      class="w-full px-3 py-2 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-azure outline-none text-xs font-semibold text-ink" />
                   </div>
 
-                  <!-- Hàng 4: 2 chiều & VAT -->
-                  <div class="flex flex-wrap items-center justify-between gap-2 bg-ice/60 rounded-xl border border-line px-3 py-2 text-xs font-semibold text-slate-700">
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                      <input id="opt-roundtrip" type="checkbox" onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure" />
-                      <span>2 chiều (-10%)</span>
+                  <!-- Tùy chọn 2 chiều & VAT -->
+                  <div class="flex items-center justify-between gap-2 pt-0.5 text-xs font-semibold text-slate-700">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                      <input id="opt-roundtrip" type="checkbox" onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure accent-azure" />
+                      <span>2 chiều <span class="text-azure font-bold">(-10%)</span></span>
                     </label>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                      <input id="opt-vat" type="checkbox" onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure" />
-                      <span>Xuất VAT 8%</span>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                      <input id="opt-vat" type="checkbox" onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure accent-azure" />
+                      <span>VAT 8%</span>
                     </label>
                   </div>
                 </div>
               </div>
 
-              <!-- Cảnh báo sức chứa vali (nếu có) -->
+              <!-- Cảnh báo sức chứa vali (chỉ hiện khi cần) -->
               <div id="luggage-warning" class="hidden px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium"></div>
-
-              <!-- Stops Bar (Visible for Province/Tour) -->
-              <div id="stops-wrapper" class="hidden bg-ice/70 rounded-xl border border-line px-3 py-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-navy">Điểm ghé tham quan / ăn uống / check-in</span>
-                  <button type="button" onclick="addStop()" class="text-xs font-bold text-azure hover:text-navy bg-white px-2.5 py-1 rounded-lg border border-line transition">
-                    + Thêm điểm dừng
-                  </button>
-                </div>
-                <div id="stops-list" class="space-y-1.5 mt-2 empty:mt-0"></div>
-              </div>
             </div>
 
             <!-- ===== PANEL TAB 3: ĐI ĐÁNH GOLF ===== -->
             <div id="fpanel-golf" class="hidden space-y-3">
-              <!-- Bố cục 2 cột đồng bộ: Trái (Đón trên / Sân Golf dưới) — Phải (Golfer, Gậy, Xe, Giờ Tee-time) -->
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
 
-                <!-- CỘT TRÁI: ĐIỂM ĐÓN GOLFER (TRÊN) & SÂN GOLF / ĐIỂM TRẢ (DƯỚI) -->
-                <div class="sm:col-span-6 bg-golfbg/40 rounded-2xl border border-teal-200 p-3 flex flex-col justify-between space-y-2.5">
-                  <!-- Điểm đón Golfer -->
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                      <label class="block text-[11px] font-bold uppercase tracking-wider text-golf">Điểm đón Golfer</label>
-                      <span class="text-[10px] font-medium text-teal-600">Bấm + thêm điểm</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <div class="relative flex-1 min-w-0">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-golf ring-2 ring-teal-100"></span>
-                        <input id="golf-pickup" list="location-presets" type="text" value="Quận Cầu Giấy, Hà Nội" oninput="onAddressInput('golfPickup')"
-                          class="w-full pl-8 pr-2.5 py-2.5 rounded-xl border border-teal-300 bg-white focus:border-golf outline-none text-xs sm:text-sm font-semibold text-ink transition" />
-                      </div>
-                      <button type="button" onclick="addExtraGolfPickup()" title="Thêm điểm đón Golfer khác"
-                        class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-white hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition shadow-sm">
-                        +
-                      </button>
-                    </div>
-
-                    <!-- Extra Golf Pickup Points List -->
-                    <div id="extra-golf-pickups-wrapper" class="hidden bg-white rounded-xl border border-teal-200 px-2.5 py-2 space-y-1.5">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold text-golf">Điểm đón Golfer thêm</span>
-                        <button type="button" onclick="addExtraGolfPickup()" class="text-[10px] font-bold text-golf hover:text-navy bg-golfbg px-2 py-0.5 rounded-md border border-teal-200 transition">
-                          + Thêm
-                        </button>
-                      </div>
-                      <div id="extra-golf-pickups-list" class="space-y-1.5"></div>
+                <!-- BƯỚC 1 (TRÁI): ĐÓN GOLFER (TRÊN) → SÂN GOLF (DƯỚI) -->
+                <div class="md:col-span-7 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-golf text-white text-[11px] font-extrabold flex items-center justify-center">1</span>
+                      <span class="text-xs font-extrabold text-golf">Lộ trình đi đánh Golf (34 sân Miền Bắc)</span>
                     </div>
                   </div>
 
-                  <!-- Sân Golf / Điểm trả -->
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                      <label class="block text-[11px] font-bold uppercase tracking-wider text-golf">Sân Golf / Điểm trả (34 sân)</label>
-                      <span class="text-[10px] font-medium text-teal-600">Bấm + thêm điểm</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <select id="golf-course" onchange="onGolfCourseChange()" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-teal-300 bg-white text-xs sm:text-sm font-bold text-golf outline-none">
-                        <!-- Populated by JS with optgroups -->
-                      </select>
-                      <button type="button" onclick="addExtraGolfDropoff()" title="Thêm điểm trả / nhà hàng / khách sạn sau khi đánh Golf"
-                        class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-white hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition shadow-sm">
-                        +
-                      </button>
-                    </div>
+                  <div class="relative pl-5 space-y-3">
+                    <div class="absolute left-[7px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-teal-400 to-golf rounded-full"></div>
 
-                    <!-- Extra Golf Dropoff Points List -->
-                    <div id="extra-golf-dropoffs-wrapper" class="hidden bg-white rounded-xl border border-teal-200 px-2.5 py-2 space-y-1.5">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold text-golf">Điểm trả thêm (Nhà hàng, khách sạn...)</span>
-                        <button type="button" onclick="addExtraGolfDropoff()" class="text-[10px] font-bold text-golf hover:text-navy bg-golfbg px-2 py-0.5 rounded-md border border-teal-200 transition">
-                          + Thêm
+                    <!-- Điểm đón Golfer -->
+                    <div class="relative space-y-1.5">
+                      <span class="absolute -left-5 top-7 w-3.5 h-3.5 rounded-full bg-golf ring-4 ring-teal-100"></span>
+                      <div class="flex items-center justify-between">
+                        <label for="golf-pickup" class="text-[11px] font-bold text-slate-600">Điểm đón Golfer</label>
+                        <button type="button" onclick="addExtraGolfPickup()" class="text-[11px] font-bold text-golf hover:text-navy transition">
+                          + Thêm điểm đón
                         </button>
                       </div>
-                      <div id="extra-golf-dropoffs-list" class="space-y-1.5"></div>
+                      <div class="flex items-center gap-1.5">
+                        <input id="golf-pickup" list="location-presets" type="text" value="Quận Cầu Giấy, Hà Nội" oninput="onAddressInput('golfPickup')"
+                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-teal-300 bg-golfbg/30 focus:bg-white focus:border-golf outline-none text-sm font-semibold text-ink transition" />
+                        <button type="button" onclick="addExtraGolfPickup()" title="Thêm điểm đón Golfer khác"
+                          class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-golfbg hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition">
+                          +
+                        </button>
+                      </div>
+                      <div id="extra-golf-pickups-wrapper" class="hidden pt-1 space-y-1.5">
+                        <div id="extra-golf-pickups-list" class="space-y-1.5"></div>
+                      </div>
+                    </div>
+
+                    <!-- Sân Golf / Điểm trả -->
+                    <div class="relative space-y-1.5">
+                      <span class="absolute -left-5 top-7 w-3.5 h-3.5 rounded-sm bg-teal-800 ring-4 ring-teal-100"></span>
+                      <div class="flex items-center justify-between">
+                        <label for="golf-course" class="text-[11px] font-bold text-slate-600">Chọn Sân Golf đến</label>
+                        <button type="button" onclick="addExtraGolfDropoff()" class="text-[11px] font-bold text-golf hover:text-navy transition">
+                          + Thêm điểm trả
+                        </button>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <select id="golf-course" onchange="onGolfCourseChange()" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-teal-300 bg-golfbg/40 text-xs sm:text-sm font-bold text-golf outline-none">
+                          <!-- Populated by JS -->
+                        </select>
+                        <button type="button" onclick="addExtraGolfDropoff()" title="Thêm nhà hàng / khách sạn sau khi đánh Golf"
+                          class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-golfbg hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition">
+                          +
+                        </button>
+                      </div>
+                      <div id="extra-golf-dropoffs-wrapper" class="hidden pt-1 space-y-1.5">
+                        <div id="extra-golf-dropoffs-list" class="space-y-1.5"></div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- CỘT PHẢI: GOLFER, BỘ GẬY, LOẠI XE & GIỜ TEE-TIME -->
-                <div class="sm:col-span-6 bg-white rounded-2xl border border-teal-200 p-3 flex flex-col justify-between space-y-2.5">
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="flex items-center justify-between bg-golfbg/60 px-2.5 py-2 rounded-xl border border-teal-200">
-                      <span class="text-[11px] font-bold text-golf">Golfer</span>
-                      <div class="flex items-center gap-1">
-                        <button type="button" onclick="adjustGolfCount('golfers', -1)" class="w-6 h-6 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">−</button>
-                        <span id="golfers-val" class="w-4 text-center text-xs font-extrabold">4</span>
-                        <button type="button" onclick="adjustGolfCount('golfers', 1)" class="w-6 h-6 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">+</button>
-                      </div>
-                    </div>
-                    <div class="flex items-center justify-between bg-golfbg/60 px-2.5 py-2 rounded-xl border border-teal-200">
-                      <span class="text-[11px] font-bold text-golf">Bộ gậy</span>
-                      <div class="flex items-center gap-1">
-                        <button type="button" onclick="adjustGolfCount('golfBags', -1)" class="w-6 h-6 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">−</button>
-                        <span id="golfbags-val" class="w-4 text-center text-xs font-extrabold">4</span>
-                        <button type="button" onclick="adjustGolfCount('golfBags', 1)" class="w-6 h-6 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">+</button>
-                      </div>
-                    </div>
+                <!-- BƯỚC 2 (PHẢI): GOLFER, BỘ GẬY, LOẠI XE & GIỜ TEE-TIME -->
+                <div class="md:col-span-5 md:border-l md:border-teal-200 md:pl-5 space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] font-extrabold flex items-center justify-center">2</span>
+                    <span class="text-xs font-extrabold text-golf">Đoàn Golfer &amp; Tee-time</span>
                   </div>
 
                   <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Dòng xe cốp rộng</label>
-                    <select id="golf-vehicle" onchange="selectGolfVehicle(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-teal-400 bg-white text-xs font-bold text-golf outline-none">
+                    <label for="golf-vehicle" class="block text-[11px] font-bold text-slate-600 mb-1">Dòng xe cốp rộng</label>
+                    <select id="golf-vehicle" onchange="selectGolfVehicle(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-teal-400 bg-white text-xs sm:text-sm font-bold text-golf outline-none">
                       <option value="4">Sedan 4 chỗ (1–2 bộ gậy)</option>
                       <option value="7" selected>Kia Carnival / SUV 7 chỗ (4 bộ gậy)</option>
                       <option value="9">Limousine VIP (4–6 bộ gậy)</option>
@@ -478,123 +457,44 @@
                     </select>
                   </div>
 
-                  <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Giờ Tee-time / Đón sớm</label>
-                    <input id="golf-datetime" type="datetime-local"
-                      class="w-full px-3 py-2 rounded-xl border border-line bg-ice/50 text-xs font-semibold text-ink outline-none" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <span class="block text-[11px] font-bold text-slate-600 mb-1">Số Golfer</span>
+                      <div class="flex items-center justify-between bg-golfbg/60 px-2 py-1.5 rounded-xl border border-teal-200">
+                        <button type="button" onclick="adjustGolfCount('golfers', -1)" class="w-7 h-7 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">−</button>
+                        <span id="golfers-val" class="text-sm font-extrabold text-ink">4</span>
+                        <button type="button" onclick="adjustGolfCount('golfers', 1)" class="w-7 h-7 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">+</button>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] font-bold text-slate-600 mb-1">Bộ gậy</span>
+                      <div class="flex items-center justify-between bg-golfbg/60 px-2 py-1.5 rounded-xl border border-teal-200">
+                        <button type="button" onclick="adjustGolfCount('golfBags', -1)" class="w-7 h-7 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">−</button>
+                        <span id="golfbags-val" class="text-sm font-extrabold text-ink">4</span>
+                        <button type="button" onclick="adjustGolfCount('golfBags', 1)" class="w-7 h-7 rounded-lg bg-white border border-teal-200 font-bold text-golf text-xs">+</button>
+                      </div>
+                    </div>
                   </div>
 
-                  <div class="bg-golfbg/70 border border-teal-200 rounded-xl px-2.5 py-1.5 text-[11px] text-golf font-semibold leading-snug">
+                  <div>
+                    <label for="golf-datetime" class="block text-[11px] font-bold text-slate-600 mb-1">Giờ đón sáng sớm</label>
+                    <input id="golf-datetime" type="datetime-local"
+                      class="w-full px-3 py-2 rounded-xl border border-line bg-ice/40 text-xs font-semibold text-ink outline-none" />
+                  </div>
+
+                  <div class="bg-golfbg/80 border border-teal-200 rounded-xl px-2.5 py-2 text-[11px] text-golf font-medium leading-snug">
                     ⛳ <strong>Trọn gói 2 chiều:</strong> Gồm <strong>6h chờ</strong> (18 hố), cao tốc &amp; khuân gậy.
                   </div>
                 </div>
               </div>
-            </div>
-
-            <!-- ===== PANEL TAB 3: ĐI ĐÁNH GOLF ===== -->
-            <div id="fpanel-golf" class="hidden space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-golf">Điểm đón Golfer</label>
-                    <span class="text-[10px] font-medium text-teal-600">Bấm + thêm điểm đón</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <div class="relative flex-1">
-                      <span class="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-golf"></span>
-                      <input id="golf-pickup" list="location-presets" type="text" value="Quận Cầu Giấy, Hà Nội" oninput="onAddressInput('golfPickup')"
-                        class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-teal-300 bg-golfbg/40 focus:bg-white focus:border-golf outline-none text-sm font-semibold text-ink transition" />
-                    </div>
-                    <button type="button" onclick="addExtraGolfPickup()" title="Thêm điểm đón Golfer khác"
-                      class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-golfbg hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition shadow-sm">
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-golf">Sân Golf / Điểm đến (34 sân)</label>
-                    <span class="text-[10px] font-medium text-teal-600">Bấm + thêm điểm đến</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <select id="golf-course" onchange="onGolfCourseChange()" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-teal-300 bg-golfbg/60 text-sm font-bold text-golf outline-none">
-                      <!-- Populated by JS with optgroups -->
-                    </select>
-                    <button type="button" onclick="addExtraGolfDropoff()" title="Thêm điểm đến / nhà hàng / khách sạn sau khi đánh Golf"
-                      class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-golfbg hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition shadow-sm">
-                      +
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Extra Golf Pickup Points List -->
-              <div id="extra-golf-pickups-wrapper" class="hidden bg-golfbg/60 rounded-xl border border-teal-200 px-3 py-2.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-golf">Các điểm đón Golfer thêm (Flight nhiều người)</span>
-                  <button type="button" onclick="addExtraGolfPickup()" class="text-[11px] font-bold text-golf hover:text-navy bg-white px-2 py-0.5 rounded-lg border border-teal-200 transition">
-                    + Thêm điểm đón
-                  </button>
-                </div>
-                <div id="extra-golf-pickups-list" class="space-y-1.5"></div>
-              </div>
-
-              <!-- Extra Golf Dropoff Points List -->
-              <div id="extra-golf-dropoffs-wrapper" class="hidden bg-teal-50/60 rounded-xl border border-teal-200 px-3 py-2.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-golf">Các điểm đến thêm (Nhà hàng, khách sạn, sân Golf khác...)</span>
-                  <button type="button" onclick="addExtraGolfDropoff()" class="text-[11px] font-bold text-golf hover:text-navy bg-white px-2 py-0.5 rounded-lg border border-teal-200 transition">
-                    + Thêm điểm đến
-                  </button>
-                </div>
-                <div id="extra-golf-dropoffs-list" class="space-y-1.5"></div>
-              </div>
-
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-center">
-                <div class="flex items-center justify-between bg-golfbg/60 px-2.5 py-2 rounded-xl border border-teal-200">
-                  <span class="text-[11px] font-bold text-golf">Golfer</span>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="adjustGolfCount('golfers', -1)" class="w-6 h-6 rounded bg-white border border-teal-200 font-bold text-golf text-xs">−</button>
-                    <span id="golfers-val" class="w-4 text-center text-xs font-extrabold">4</span>
-                    <button type="button" onclick="adjustGolfCount('golfers', 1)" class="w-6 h-6 rounded bg-white border border-teal-200 font-bold text-golf text-xs">+</button>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between bg-golfbg/60 px-2.5 py-2 rounded-xl border border-teal-200">
-                  <span class="text-[11px] font-bold text-golf">Bộ gậy</span>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="adjustGolfCount('golfBags', -1)" class="w-6 h-6 rounded bg-white border border-teal-200 font-bold text-golf text-xs">−</button>
-                    <span id="golfbags-val" class="w-4 text-center text-xs font-extrabold">4</span>
-                    <button type="button" onclick="adjustGolfCount('golfBags', 1)" class="w-6 h-6 rounded bg-white border border-teal-200 font-bold text-golf text-xs">+</button>
-                  </div>
-                </div>
-                <div class="col-span-2">
-                  <select id="golf-vehicle" onchange="selectGolfVehicle(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-teal-400 bg-white text-xs font-bold text-golf outline-none">
-                    <option value="4">Sedan 4 chỗ (1–2 bộ gậy)</option>
-                    <option value="7" selected>Kia Carnival / SUV 7 chỗ (4 bộ gậy)</option>
-                    <option value="9">Limousine VIP (4–6 bộ gậy)</option>
-                    <option value="16">16 chỗ Solati (8–10 bộ gậy)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 mb-1">Giờ Tee-time / Đón sớm</label>
-                  <input id="golf-datetime" type="datetime-local"
-                    class="w-full px-3 py-2 rounded-xl border border-line bg-ice/50 text-xs sm:text-sm font-semibold text-ink outline-none" />
-                </div>
-                <div class="bg-golfbg/70 border border-teal-200 rounded-xl px-3 py-2 text-[11px] text-golf font-semibold leading-snug">
-                  ⛳ <strong>Mặc định trọn gói 2 chiều:</strong> Đã bao gồm <strong>6 tiếng chờ</strong> vòng 18 hố, phí cao tốc &amp; tài xế hỗ trợ khuân gậy tại Club House.
-                </div>
-              </div>
+              <div id="golf-capacity-warning" class="hidden px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium"></div>
             </div>
 
             <!-- ===== PANEL TAB 4: HỢP ĐỒNG THEO THÁNG (B2B) ===== -->
             <div id="fpanel-monthly" class="hidden space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nhu cầu hợp đồng</label>
+                  <label for="monthly-purpose" class="block text-[11px] font-bold text-slate-600 mb-1">Nhu cầu hợp đồng</label>
                   <select id="monthly-purpose" onchange="recalculatePrice()" class="w-full px-3 py-2.5 rounded-xl border border-line bg-ice/50 text-xs sm:text-sm font-bold text-navy outline-none">
                     <option value="expert">Đưa đón Chuyên gia / Sếp</option>
                     <option value="staff">Đưa đón CBCNV KCN (Bắc Ninh, Hải Phòng...)</option>
@@ -602,7 +502,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Hình thức thuê</label>
+                  <label for="monthly-mode" class="block text-[11px] font-bold text-slate-600 mb-1">Hình thức thuê</label>
                   <select id="monthly-mode" onchange="recalculatePrice()" class="w-full px-3 py-2.5 rounded-xl border border-line bg-ice/50 text-xs sm:text-sm font-bold text-navy outline-none">
                     <option value="driver">Có tài xế chuyên nghiệp (26 ngày/tháng)</option>
                     <option value="self">Thuê tự lái dài hạn (-30%)</option>
@@ -610,9 +510,9 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Dòng xe hợp đồng</label>
+                  <label for="monthly-vehicle" class="block text-[11px] font-bold text-slate-600 mb-1">Dòng xe hợp đồng</label>
                   <select id="monthly-vehicle" onchange="recalculatePrice()" class="w-full px-3 py-2.5 rounded-xl border border-azure bg-white text-xs sm:text-sm font-bold text-navy outline-none">
                     <option value="4">4 chỗ Sedan (Camry / VF 8)</option>
                     <option value="7">7 chỗ Kia Carnival / Fortuner</option>
@@ -621,7 +521,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Định mức Km / Tháng</label>
+                  <label for="monthly-quota" class="block text-[11px] font-bold text-slate-600 mb-1">Định mức Km / Tháng</label>
                   <select id="monthly-quota" onchange="recalculatePrice()" class="w-full px-3 py-2.5 rounded-xl border border-line bg-ice/50 text-xs sm:text-sm font-bold text-navy outline-none">
                     <option value="2600">2.600 km / tháng (Tiêu chuẩn)</option>
                     <option value="3000">3.000 km / tháng (+2.500.000đ)</option>
@@ -632,11 +532,11 @@
 
               <div class="flex flex-wrap items-center gap-4 bg-ice/70 border border-line rounded-xl px-3.5 py-2.5 text-xs font-semibold text-navy">
                 <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                  <input id="monthly-english" type="checkbox" onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure" />
-                  <span>Tài xế giao tiếp tiếng Anh / Nhật / Hàn (+1.5Tr)</span>
+                  <input id="monthly-english" type="checkbox" onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure accent-azure" />
+                  <span>Tài xế tiếng Anh / Nhật / Hàn (+1.5Tr)</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                  <input id="monthly-vat" type="checkbox" checked onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure" />
+                  <input id="monthly-vat" type="checkbox" checked onchange="recalculatePrice()" class="w-4 h-4 rounded text-azure accent-azure" />
                   <span>Xuất hóa đơn VAT 8%</span>
                 </label>
               </div>
@@ -651,40 +551,41 @@
               <option value="Quận Ba Đình, Hà Nội"></option>
               <option value="Quận Đống Đa, Hà Nội"></option>
               <option value="Quận Long Biên, Hà Nội"></option>
+              <option value="Quận Hai Bà Trưng, Hà Nội"></option>
+              <option value="Quận Thanh Xuân, Hà Nội"></option>
+              <option value="Quận Hoàng Mai, Hà Nội"></option>
+              <option value="Quận Hà Đông, Hà Nội"></option>
               <option value="Ninh Bình (Tràng An / Tam Cốc)"></option>
               <option value="Hạ Long (Bến tàu Tuần Châu)"></option>
+              <option value="Cát Bà (Bến phà Đồng Bài)"></option>
               <option value="Tam Đảo (Vĩnh Phúc)"></option>
               <option value="Mộc Châu (Sơn La)"></option>
               <option value="Sa Pa (Lào Cai)"></option>
               <option value="Hà Giang (TP. Hà Giang)"></option>
             </datalist>
 
-            <!-- ===== BẢN ĐỒ ĐO KM & VẼ TUYẾN ĐƯỜNG BỘ TRỰC QUAN ===== -->
-            <div id="route-map-section" class="rounded-2xl border border-line bg-ice/50 overflow-hidden">
-              <!-- Toolbar -->
-              <div class="px-3 py-2 bg-white border-b border-line flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span class="text-xs font-extrabold text-navy">Bản đồ đo Km thực tế</span>
-                  <span id="map-engine-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ice text-azure border border-line">Miễn phí (OSRM)</span>
+            <!-- ===== BẢN ĐỒ ĐO KM TỐI GIẢN, DỄ NHÌN ===== -->
+            <div id="route-map-section" class="rounded-2xl border border-line overflow-hidden bg-white">
+              <div class="px-3 py-2 bg-ice/70 border-b border-line flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="map-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span id="map-live-summary" class="text-xs font-extrabold text-navy truncate">28 km đường bộ • ~40 phút</span>
+                  <span id="map-engine-badge" class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-500 border border-line">Miễn phí (OSRM)</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" id="pin-pickup-btn" onclick="setPinMode('pickup')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-ice hover:bg-blue-100 text-navy border border-line transition">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="pin-pickup-btn" onclick="setPinMode('pickup')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-blue-50 text-navy border border-line transition" title="Chấm điểm đón trên bản đồ">
                     📍 Ghim đón
                   </button>
-                  <button type="button" id="pin-dropoff-btn" onclick="setPinMode('dropoff')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-ice hover:bg-blue-100 text-navy border border-line transition">
-                    🏁 Ghim đến
+                  <button type="button" id="pin-dropoff-btn" onclick="setPinMode('dropoff')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-blue-50 text-navy border border-line transition" title="Chấm điểm trả trên bản đồ">
+                    🏁 Ghim trả
                   </button>
-                  <button type="button" onclick="scheduleMapUpdate(true)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-ice text-azure border border-line transition" title="Tìm địa chỉ và đo lại km">
-                    🔄 Đo km
-                  </button>
-                  <button type="button" onclick="openExternalGoogleMaps()" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-ice text-slate-600 border border-line transition" title="Mở đối chiếu trên Google Maps">
+                  <button type="button" onclick="openExternalGoogleMaps()" class="hidden sm:inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-blue-50 text-slate-600 border border-line transition" title="Mở đối chiếu trên Google Maps">
                     Google Maps ↗
                   </button>
-                  <button type="button" onclick="openModal('gmaps-modal')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-ice text-slate-600 border border-line transition" title="Cấu hình Google Maps API Key">
-                    ⚙️ API
+                  <button type="button" onclick="openModal('gmaps-modal')" class="w-7 h-7 rounded-lg bg-white hover:bg-blue-50 text-slate-500 border border-line flex items-center justify-center text-xs transition" title="Cấu hình Google Maps API Key">
+                    ⚙
                   </button>
-                  <button type="button" id="toggle-map-btn" onclick="toggleMapPanel()" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-ice text-navy border border-line transition">
+                  <button type="button" id="toggle-map-btn" onclick="toggleMapPanel()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-blue-50 text-navy border border-line transition">
                     Thu gọn
                   </button>
                 </div>
@@ -698,29 +599,29 @@
 
               <!-- Map Canvas Container -->
               <div id="map-body" class="relative">
-                <div id="leaflet-map" class="w-full h-48 sm:h-56 bg-blue-50"></div>
-                <div id="google-map-canvas" class="hidden w-full h-48 sm:h-56 bg-blue-50"></div>
-                <!-- Floating Distance Pill -->
-                <div class="pointer-events-none absolute bottom-2.5 left-2.5 z-[400] bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl border border-line shadow-md flex items-center gap-2 text-[11px]">
-                  <span id="map-status-dot" class="w-2 h-2 rounded-full bg-azure"></span>
-                  <span id="map-live-summary" class="font-bold text-navy">Đang đo tuyến đường bộ...</span>
-                </div>
+                <div id="leaflet-map" class="w-full h-40 sm:h-44 bg-blue-50"></div>
+                <div id="google-map-canvas" class="hidden w-full h-40 sm:h-44 bg-blue-50"></div>
               </div>
             </div>
 
-            <!-- Contact + Realtime Price + Submit -->
-            <div class="pt-3 border-t border-line space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input id="customer-name" type="text" required placeholder="Họ tên / Tên Công ty"
-                  class="w-full px-3 py-2.5 rounded-xl border border-line bg-white focus:border-azure outline-none text-sm font-medium" />
-                <input id="customer-phone" type="tel" required placeholder="Số điện thoại / Zalo nhận báo giá"
-                  class="w-full px-3 py-2.5 rounded-xl border border-line bg-white focus:border-azure outline-none text-sm font-medium" />
+            <!-- ===== BƯỚC 3: THÔNG TIN LIÊN HỆ & BÁO GIÁ TRỌN GÓI ===== -->
+            <div class="pt-2 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-navy text-white text-[11px] font-extrabold flex items-center justify-center">3</span>
+                <span class="text-xs font-extrabold text-navy">Thông tin nhận xe &amp; Xác nhận</span>
               </div>
 
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-ice rounded-2xl p-3.5 border border-line">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="customer-name" type="text" required placeholder="Họ tên / Tên Công ty"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white focus:border-azure focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium transition" />
+                <input id="customer-phone" type="tel" required placeholder="Số điện thoại / Zalo nhận báo giá"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white focus:border-azure focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium transition" />
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-ice to-blue-50/70 rounded-2xl p-4 border border-line">
                 <div>
-                  <div class="flex items-center gap-2">
-                    <span id="price-label" class="text-[11px] font-bold uppercase text-slate-500">Giá trọn gói</span>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="price-label" class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Giá trọn gói</span>
                     <span id="route-meta-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-navy border border-line">~28 km • 40 phút</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-0.5">
@@ -730,10 +631,10 @@
                   <div id="price-subtitle" class="text-[11px] text-slate-600 font-medium">Đã gồm vé cổng sân bay &amp; 60p chờ miễn phí</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="showToast('Đang mở Zalo BắcViệt Go để gửi báo giá nhanh...')" class="py-3 px-3.5 rounded-xl bg-white hover:bg-blue-50 text-navy border border-line font-bold text-xs transition">
+                  <button type="button" onclick="showToast('Đang mở Zalo BắcViệt Go để gửi báo giá nhanh...')" class="py-3 px-4 rounded-xl bg-white hover:bg-blue-50 text-navy border border-line font-bold text-xs transition">
                     Chat Zalo
                   </button>
-                  <button type="submit" id="submit-btn-text" class="py-3 px-5 rounded-xl bg-navy hover:bg-azure text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                  <button type="submit" id="submit-btn-text" class="py-3 px-6 rounded-xl bg-navy hover:bg-azure text-white font-bold text-xs sm:text-sm shadow-sm transition">
                     Đặt giữ xe ngay →
                   </button>
                 </div>
@@ -749,7 +650,6 @@
   <!-- ==================== 3. KHỐI 2: CHUYÊN MỤC SEO THUÊ XE ĐI ĐÁNH GOLF VIP ==================== -->
   <section id="golf" class="scroll-mt-16 py-12 lg:py-14 bg-ice border-y border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
-      <!-- Header + Golf Visual Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-golfbg border border-teal-200 text-golf text-[11px] font-bold">
@@ -783,7 +683,7 @@
                 <div class="text-[11px] font-semibold text-teal-200">Xe số 1 cho Flight 4 Golfer</div>
                 <div class="font-display text-sm sm:text-base font-bold">Kia Carnival VIP • Chứa gọn 4 bộ gậy Golf</div>
               </div>
-              <button onclick="setFormTab('golf'); document.getElementById('dat-xe').scrollIntoView({behavior:'smooth'});" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-golf font-bold text-xs hover:bg-golfbg transition">
+              <button type="button" onclick="setFormTab('golf'); document.getElementById('dat-xe').scrollIntoView({behavior:'smooth'});" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-golf font-bold text-xs hover:bg-golfbg transition">
                 Đặt ngay →
               </button>
             </div>
@@ -806,9 +706,7 @@
             </svg>
           </div>
         </div>
-        <div id="golf-region-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="golf-region-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
       <!-- Golf Pricing Table -->
@@ -873,9 +771,7 @@
       </div>
 
       <!-- 3 B2B Monthly Packages -->
-      <div id="monthly-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="monthly-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
 
       <!-- 4 B2B Commitments -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -899,7 +795,7 @@
     </div>
   </section>
 
-  <!-- ==================== 5. KHỐI 4: KHÁM PHÁ MIỀN BẮC (DU LỊCH • ĂN UỐNG • CHECK-IN • GOLF) ==================== -->
+  <!-- ==================== 5. KHỐI 4: KHÁM PHÁ MIỀN BẮC ==================== -->
   <section id="kham-pha" class="scroll-mt-16 py-12 lg:py-14 bg-ice border-y border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -930,11 +826,10 @@
     </div>
   </section>
 
-  <!-- ==================== 6. KHỐI 5: DỮ LIỆU VẬN HÀNH THỰC TẾ & FAQ ĐA CHỦ ĐỀ ==================== -->
+  <!-- ==================== 6. KHỐI 5: DỮ LIỆU VẬN HÀNH & FAQ ==================== -->
   <section id="faq" class="scroll-mt-16 py-12 lg:py-14 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-      <!-- 3 Operational Information Gain Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-ice border border-line">
           <div class="text-xs font-bold uppercase tracking-wider text-azure mb-1">Kinh nghiệm di chuyển</div>
@@ -965,15 +860,12 @@
         </div>
       </div>
 
-      <!-- 6 Multi-topic FAQ Accordion -->
       <div class="max-w-4xl mx-auto">
         <div class="text-center mb-6">
           <span class="text-xs font-bold uppercase tracking-wider text-azure">Giải đáp minh bạch</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-1">Câu Hỏi Thường Gặp (Sân bay • Golf • Hợp đồng)</h2>
         </div>
-        <div id="faq-list" class="space-y-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="faq-list" class="space-y-2.5"></div>
       </div>
 
     </div>
@@ -983,14 +875,12 @@
   <footer class="bg-navy text-blue-100 pt-11 pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 pb-8 border-b border-white/15 text-xs leading-relaxed">
-        <!-- Brand & Pháp nhân -->
         <div class="space-y-2">
           <div class="font-display text-lg font-extrabold text-white">BắcViệt <span class="text-blue-300">Go</span></div>
           <p class="text-blue-200">Công Ty TNHH Vận Tải &amp; Du Lịch BắcViệt Go<br/>MST: 0110889968 • Xuất VAT 8%</p>
           <p class="text-blue-200">Hotline 24/7: <strong class="text-white">0777 888 247</strong><br/>VP: Quận Cầu Giấy, Hà Nội</p>
         </div>
 
-        <!-- Silo 1: Đặt xe & Tuyến trọng điểm -->
         <div class="space-y-2">
           <div class="font-bold text-white text-sm">Đặt xe Sân bay &amp; Du lịch</div>
           <ul class="space-y-1.5 text-blue-200">
@@ -1001,7 +891,6 @@
           </ul>
         </div>
 
-        <!-- Silo 2: Golf & Hợp đồng tháng -->
         <div class="space-y-2">
           <div class="font-bold text-white text-sm">Chuyên mục Golf &amp; Doanh nghiệp</div>
           <ul class="space-y-1.5 text-blue-200">
@@ -1012,7 +901,6 @@
           </ul>
         </div>
 
-        <!-- Silo 3: Cẩm nang Miền Bắc -->
         <div class="space-y-2">
           <div class="font-bold text-white text-sm">Khám phá Miền Bắc</div>
           <ul class="space-y-1.5 text-blue-200">
@@ -1035,20 +923,20 @@
   <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line px-3 py-2 shadow-lg">
     <div class="grid grid-cols-3 gap-2">
       <a href="#dat-xe" class="py-2 rounded-xl bg-ice text-navy text-center text-xs font-bold border border-line">Đặt nhanh</a>
-      <button onclick="showToast('Đang mở Zalo BắcViệt Go (0777 888 247)...')" class="py-2 rounded-xl bg-azure text-white text-center text-xs font-bold">Zalo</button>
+      <button type="button" onclick="showToast('Đang mở Zalo BắcViệt Go (0777 888 247)...')" class="py-2 rounded-xl bg-azure text-white text-center text-xs font-bold">Zalo</button>
       <a href="tel:0777888247" class="py-2 rounded-xl bg-navy text-white text-center text-xs font-bold">Gọi 24/7</a>
     </div>
   </div>
 
-  <!-- ==================== MODAL 1: PHIẾU XÁC NHẬN ĐẶT XE / BÁO GIÁ ==================== -->
-  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- ==================== MODAL 1: PHIẾU XÁC NHẬN ĐẶT XE ==================== -->
+  <div id="booking-modal" onclick="if(event.target===this) closeModal('booking-modal')" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full border border-line shadow-2xl overflow-hidden">
       <div class="bg-gradient-to-r from-navy to-azure p-5 text-white flex items-center justify-between">
         <div>
           <div class="text-[11px] font-semibold text-blue-100 uppercase tracking-wider">Phiếu xác nhận hệ thống</div>
           <h3 class="font-display text-lg font-extrabold mt-0.5">Đã tiếp nhận yêu cầu!</h3>
         </div>
-        <button onclick="closeModal('booking-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('booking-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
       </div>
       <div class="p-5 space-y-3.5 text-sm">
         <div class="flex items-center justify-between bg-ice px-3.5 py-2.5 rounded-xl border border-line">
@@ -1056,7 +944,7 @@
             <div class="text-[11px] text-slate-500 font-semibold">Mã đơn của bạn</div>
             <div id="modal-booking-code" class="font-display text-base font-extrabold text-navy">#BVG-2026-8868</div>
           </div>
-          <button onclick="copyBookingCode()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-line text-azure hover:bg-blue-50">
+          <button type="button" onclick="copyBookingCode()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-line text-azure hover:bg-blue-50">
             Sao chép mã
           </button>
         </div>
@@ -1065,10 +953,10 @@
           <strong>✓ Đang xử lý:</strong> Điều phối viên sẽ gửi thông tin xe / bảng báo giá chi tiết qua Zalo trong vòng <strong>3 phút</strong>.
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="showToast('Đang mở Zalo gửi mã đơn ' + state.lastCode)" class="py-2.5 rounded-xl bg-ice text-navy border border-line font-bold text-xs hover:bg-blue-50 transition">
+          <button type="button" onclick="showToast('Đang mở Zalo gửi mã đơn ' + state.lastCode)" class="py-2.5 rounded-xl bg-ice text-navy border border-line font-bold text-xs hover:bg-blue-50 transition">
             Mở Zalo ngay
           </button>
-          <button onclick="closeModal('booking-modal')" class="py-2.5 rounded-xl bg-navy hover:bg-azure text-white font-bold text-xs transition">
+          <button type="button" onclick="closeModal('booking-modal')" class="py-2.5 rounded-xl bg-navy hover:bg-azure text-white font-bold text-xs transition">
             Hoàn tất
           </button>
         </div>
@@ -1076,29 +964,29 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: CẨM NANG ĐIỂM ĐẾN + WIDGET ĐẶT XE ==================== -->
-  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- ==================== MODAL 2: CẨM NANG ĐIỂM ĐẾN ==================== -->
+  <div id="guide-modal" onclick="if(event.target===this) closeModal('guide-modal')" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col border border-line shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-line flex items-center justify-between bg-ice">
         <div>
           <span id="guide-modal-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-navy text-white"></span>
           <h3 id="guide-modal-title" class="font-display text-lg font-extrabold text-ink mt-1"></h3>
         </div>
-        <button onclick="closeModal('guide-modal')" class="w-8 h-8 rounded-full bg-white border border-line text-slate-600 hover:text-navy flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('guide-modal')" class="w-8 h-8 rounded-full bg-white border border-line text-slate-600 hover:text-navy flex items-center justify-center shrink-0">✕</button>
       </div>
       <div id="guide-modal-body" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed"></div>
     </div>
   </div>
 
   <!-- ==================== MODAL 3: CẤU HÌNH GOOGLE MAPS API KEY ==================== -->
-  <div id="gmaps-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="gmaps-modal" onclick="if(event.target===this) closeModal('gmaps-modal')" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full border border-line shadow-2xl overflow-hidden">
       <div class="bg-gradient-to-r from-navy to-azure p-4 text-white flex items-center justify-between">
         <div>
           <div class="text-[10px] font-semibold text-blue-100 uppercase tracking-wider">Chuyển đổi chế độ bản đồ</div>
           <h3 class="font-display text-base font-extrabold mt-0.5">Cấu hình Google Maps API Key</h3>
         </div>
-        <button onclick="closeModal('gmaps-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('gmaps-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
       </div>
       <div class="p-5 space-y-3.5 text-xs text-slate-600 leading-relaxed">
         <div class="p-3 rounded-xl bg-ice border border-line">
@@ -1106,7 +994,7 @@
           <p class="mt-1">Bạn có thể dùng bản đồ miễn phí để test ngay, hoặc dán <strong>Google Maps API Key</strong> (đã bật Maps JS, Directions &amp; Places API) để chuyển sang Google Maps chính hãng.</p>
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-navy mb-1">Google Maps API Key</label>
+          <label for="gmaps-api-key-input" class="block text-[11px] font-bold text-navy mb-1">Google Maps API Key</label>
           <input id="gmaps-api-key-input" type="text" placeholder="AIzaSy..." class="w-full px-3 py-2.5 rounded-xl border border-line bg-white focus:border-azure outline-none text-xs font-mono text-ink" />
         </div>
         <div class="flex items-center gap-2 pt-1">
@@ -1124,9 +1012,9 @@
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="hidden fixed top-20 right-4 z-50 max-w-xs bg-navy text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-blue-400/30"></div>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <!-- ==================== JAVASCRIPT LOGIC HOÀN CHỈNH ==================== -->
   <script>
-    // 2. SINGLE SOURCE OF TRUTH DATA — TOÀN BỘ 34 SÂN GOLF MIỀN BẮC (CẬP NHẬT 2026)
+    // 1. DỮ LIỆU ĐỒNG BỘ 34 SÂN GOLF MIỀN BẮC
     const GOLF_COURSES = [
       // --- HÀ NỘI (7 sân) ---
       { id: 'longbien', region: 'Hà Nội', holes: '27 hố', name: 'Long Biên Golf Course (Long Biên, Hà Nội)', km: 12, time: '25 phút', p4: 750000, p7: 950000, p16: 1350000, p9: 1650000, lat: 21.0445, lng: 105.9082 },
@@ -1215,29 +1103,37 @@
 
     const MONTHLY_BASE_PRICES = { '4': 26000000, '7': 32000000, '16': 35000000, '9': 46000000 };
 
+    const VEHICLE_LABELS = {
+      '4': 'Xe 4 chỗ Sedan / VinFast EV',
+      '7': 'Xe 7 chỗ MPV / Kia Carnival',
+      '16': 'Xe 16 chỗ Transit / Solati',
+      '9': 'Limousine VIP 9–11 chỗ'
+    };
+
     const PRICING_AIRPORT_DISTRICTS = [
-      { district: 'Quận Tây Hồ, Hà Nội', km: 22, time: '30 phút', p4: 200000, p7: 250000 },
-      { district: 'Quận Bắc Từ Liêm, Hà Nội', km: 24, time: '32 phút', p4: 210000, p7: 260000 },
-      { district: 'Quận Cầu Giấy, Hà Nội', km: 26, time: '35 phút', p4: 220000, p7: 270000 },
-      { district: 'Quận Ba Đình, Hà Nội', km: 27, time: '38 phút', p4: 220000, p7: 270000 },
-      { district: 'Quận Long Biên, Hà Nội', km: 27, time: '35 phút', p4: 230000, p7: 280000 },
-      { district: 'Phố cổ Hà Nội (Hoàn Kiếm)', km: 28, time: '40 phút', p4: 200000, p7: 260000 },
-      { district: 'Quận Nam Từ Liêm, Hà Nội', km: 29, time: '40 phút', p4: 230000, p7: 280000 },
-      { district: 'Quận Đống Đa, Hà Nội', km: 30, time: '42 phút', p4: 230000, p7: 280000 },
-      { district: 'Quận Hai Bà Trưng, Hà Nội', km: 31, time: '45 phút', p4: 240000, p7: 290000 },
-      { district: 'Quận Thanh Xuân, Hà Nội', km: 32, time: '45 phút', p4: 240000, p7: 290000 },
-      { district: 'Quận Hoàng Mai, Hà Nội', km: 35, time: '50 phút', p4: 260000, p7: 310000 },
-      { district: 'Quận Hà Đông, Hà Nội', km: 36, time: '50 phút', p4: 260000, p7: 310000 }
+      { district: 'tây hồ', km: 22, time: '30 phút', p4: 200000, p7: 250000, p16: 350000, p9: 550000 },
+      { district: 'bắc từ liêm', km: 24, time: '32 phút', p4: 210000, p7: 260000, p16: 360000, p9: 560000 },
+      { district: 'cầu giấy', km: 26, time: '35 phút', p4: 220000, p7: 270000, p16: 380000, p9: 580000 },
+      { district: 'ba đình', km: 27, time: '38 phút', p4: 220000, p7: 270000, p16: 380000, p9: 580000 },
+      { district: 'long biên', km: 27, time: '35 phút', p4: 230000, p7: 280000, p16: 390000, p9: 590000 },
+      { district: 'hoàn kiếm', km: 28, time: '40 phút', p4: 200000, p7: 260000, p16: 380000, p9: 580000 },
+      { district: 'phố cổ', km: 28, time: '40 phút', p4: 200000, p7: 260000, p16: 380000, p9: 580000 },
+      { district: 'nam từ liêm', km: 29, time: '40 phút', p4: 230000, p7: 280000, p16: 400000, p9: 600000 },
+      { district: 'đống đa', km: 30, time: '42 phút', p4: 230000, p7: 280000, p16: 400000, p9: 600000 },
+      { district: 'hai bà trưng', km: 31, time: '45 phút', p4: 240000, p7: 290000, p16: 420000, p9: 620000 },
+      { district: 'thanh xuân', km: 32, time: '45 phút', p4: 240000, p7: 290000, p16: 420000, p9: 620000 },
+      { district: 'hoàng mai', km: 35, time: '50 phút', p4: 260000, p7: 310000, p16: 450000, p9: 650000 },
+      { district: 'hà đông', km: 36, time: '50 phút', p4: 260000, p7: 310000, p16: 450000, p9: 650000 }
     ];
 
     const PRICING_NORTHERN_ROUTES = [
-      { name: 'Tam Đảo (Vĩnh Phúc)', highway: 'CT.05 → QL2B', km: 75, time: '1h30', p4: 750000, p7: 900000, p16: 1400000 },
-      { name: 'Ninh Bình (Tràng An / Tam Cốc)', highway: 'CT.01 Pháp Vân – Cầu Giẽ', km: 98, time: '1h45', p4: 950000, p7: 1150000, p16: 1700000 },
-      { name: 'Cát Bà (Bến phà Đồng Bài)', highway: 'CT.04 Hà Nội – Hải Phòng', km: 135, time: '2h15', p4: 1250000, p7: 1500000, p16: 2200000 },
-      { name: 'Hạ Long (Bến tàu Tuần Châu)', highway: 'CT.04 → CT.06', km: 155, time: '2h20', p4: 1350000, p7: 1600000, p16: 2350000 },
-      { name: 'Mộc Châu (Sơn La)', highway: 'Đại lộ Thăng Long → QL6', km: 188, time: '4h00', p4: 1750000, p7: 2100000, p16: 3000000 },
-      { name: 'Sa Pa (Lào Cai)', highway: 'CT.05 Nội Bài – Lào Cai', km: 315, time: '5h15', p4: 2750000, p7: 3250000, p16: 4500000 },
-      { name: 'Hà Giang (TP. Hà Giang)', highway: 'CT.05 → QL2', km: 295, time: '5h30', p4: 2650000, p7: 3150000, p16: 4400000 }
+      { key: 'tam đảo', name: 'Tam Đảo (Vĩnh Phúc)', km: 75, time: '1h30', p4: 750000, p7: 900000, p16: 1400000, p9: 1750000 },
+      { key: 'ninh bình', name: 'Ninh Bình (Tràng An / Tam Cốc)', km: 98, time: '1h45', p4: 950000, p7: 1150000, p16: 1700000, p9: 2150000 },
+      { key: 'cát bà', name: 'Cát Bà (Bến phà Đồng Bài)', km: 135, time: '2h15', p4: 1250000, p7: 1500000, p16: 2200000, p9: 2700000 },
+      { key: 'hạ long', name: 'Hạ Long (Bến tàu Tuần Châu)', km: 155, time: '2h20', p4: 1350000, p7: 1600000, p16: 2350000, p9: 2900000 },
+      { key: 'mộc châu', name: 'Mộc Châu (Sơn La)', km: 188, time: '4h00', p4: 1750000, p7: 2100000, p16: 3000000, p9: 3650000 },
+      { key: 'sa pa', name: 'Sa Pa (Lào Cai)', km: 315, time: '5h15', p4: 2750000, p7: 3250000, p16: 4500000, p9: 5400000 },
+      { key: 'hà giang', name: 'Hà Giang (TP. Hà Giang)', km: 295, time: '5h30', p4: 2650000, p7: 3150000, p16: 4400000, p9: 5250000 }
     ];
 
     const DISCOVERY_ITEMS = [
@@ -1393,8 +1289,8 @@
         a: 'Có. Chúng tôi cung cấp đội ngũ tài xế giao tiếp tiếng Anh/Hàn/Nhật cơ bản, đồng phục chỉnh tề và cam kết điều xe dự phòng tương đương trong vòng 60 phút nếu có sự cố kỹ thuật.'
       },
       {
-        q: 'Tôi có thể thêm điểm ghé ăn uống, check-in dọc đường khi đi du lịch không?',
-        a: 'Hoàn toàn được. Bạn bấm "+ Thêm điểm dừng" ngay trên Tab 2 (Đi tỉnh / Tour) để xem giá minh bạch trước, phụ phí ghé điểm gần chỉ 100.000đ/điểm.'
+        q: 'Tôi có thể thêm điểm đón, điểm trả hoặc ghé ăn uống, check-in dọc đường không?',
+        a: 'Hoàn toàn được. Bạn chỉ cần bấm dấu "+" ngay cạnh ô Điểm đón / Điểm trả hoặc "+ Thêm điểm ghé" ở Tab Đi tỉnh để bản đồ tự đo lại km thực tế và báo giá minh bạch ngay trước khi đặt.'
       },
       {
         q: 'Đặt xe có cần đặt cọc trước không? Chính sách hủy chuyến ra sao?',
@@ -1402,7 +1298,7 @@
       }
     ];
 
-    // Tọa độ chuẩn cho các điểm phổ biến & sân Golf Miền Bắc (tối ưu tốc độ vẽ tuyến ngay lập tức)
+    // Tọa độ chuẩn các điểm phổ biến & sân Golf Miền Bắc
     const KNOWN_COORDS = {
       'nội bài': { lat: 21.2187, lng: 105.8042, label: 'Sân bay Nội Bài (Ga T1/T2)' },
       'hoàn kiếm': { lat: 21.0285, lng: 105.8542, label: 'Phố cổ Hà Nội (Hoàn Kiếm)' },
@@ -1429,21 +1325,12 @@
       'mộc châu': { lat: 20.8442, lng: 104.6407, label: 'Mộc Châu (Sơn La)' },
       'sa pa': { lat: 22.3364, lng: 103.8438, label: 'Sa Pa (Lào Cai)' },
       'sapa': { lat: 22.3364, lng: 103.8438, label: 'Sa Pa (Lào Cai)' },
-      'hà giang': { lat: 22.8233, lng: 104.9836, label: 'TP. Hà Giang' },
-      'brg': { lat: 21.0736, lng: 105.4832, label: "BRG King's Island Golf (Đồng Mô)" },
-      'đồng mô': { lat: 21.0736, lng: 105.4832, label: "BRG King's Island Golf (Đồng Mô)" },
-      'thanh lanh': { lat: 21.4106, lng: 105.6914, label: 'Thanh Lanh Valley Golf (Vĩnh Phúc)' },
-      'sky lake': { lat: 20.8698, lng: 105.6197, label: 'Sky Lake Resort & Golf Club' },
-      'long biên golf': { lat: 21.0445, lng: 105.9082, label: 'Long Biên Golf Course (Hà Nội)' },
-      'đại lải': { lat: 21.3267, lng: 105.7222, label: 'Đại Lải Star Golf & Country Club' },
-      'tam đảo golf': { lat: 21.4148, lng: 105.6373, label: 'Tam Đảo Golf Resort' },
-      'flc hạ long': { lat: 20.9614, lng: 107.0972, label: 'FLC Hạ Long Golf Club' },
-      'hoàng gia': { lat: 20.1419, lng: 105.9515, label: 'Sân Golf Hoàng Gia (Ninh Bình)' }
+      'hà giang': { lat: 22.8233, lng: 104.9836, label: 'TP. Hà Giang' }
     };
 
-    // 3. STATE QUẢN LÝ TOÀN TRANG
+    // 2. STATE QUẢN LÝ TOÀN TRANG
     const state = {
-      formTab: 'airport', // airport | province | golf | monthly
+      formTab: 'airport',
       vehicle: '4',
       passengers: 3,
       luggage: 2,
@@ -1464,18 +1351,18 @@
       measuredExact: false,
       measuredKm: 28,
       measuredMinutes: 40,
-      pinMode: null, // 'pickup' | 'dropoff' | null
+      pinMode: null,
       mapCollapsed: false,
-      mapEngine: 'osm', // 'osm' | 'google'
+      mapEngine: 'osm',
       googleApiKey: '',
       activeProvince: 'Tất cả',
       activeCategory: 'Tất cả',
       showAllDiscovery: false,
+      openFaqIndex: 0,
       lastCode: '#BVG-2026-8868',
-      lastSummary: {}
+      lastPriceText: '200.000đ'
     };
 
-    // Biến điều khiển bản đồ & debounce
     let leafletMap = null;
     let leafletRouteLayer = null;
     let leafletMarkersLayer = null;
@@ -1486,16 +1373,31 @@
     let toastTimer = null;
     const geocodeCache = {};
 
-    // 4. TIỆN ÍCH CHUNG (FORMAT, TOAST, MODAL, MENU)
+    // 3. TIỆN ÍCH CHUNG (SVG FALLBACK AN TOÀN, FORMAT, TOAST, MODAL)
+    function makeSvgFallback(bg, accent, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${accent}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="680" cy="80" r="140" fill="rgba(255,255,255,0.08)"/><circle cx="120" cy="390" r="160" fill="rgba(255,255,255,0.06)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="700">${label}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
     function handleImgError(img, type) {
       if (!img) return;
       img.onerror = null;
-      const fallbackMap = {
-        hero: 'https://placehold.co/1000x560/0A4D94/FFFFFF?text=BacViet+Go+VIP+Car',
-        golf: 'https://placehold.co/900x520/0F766E/FFFFFF?text=Thue+Xe+Di+Golf+Mien+Bac',
-        dest: 'https://placehold.co/700x440/1D6FD8/FFFFFF?text=Kham+Pha+Mien+Bac'
-      };
-      img.src = fallbackMap[type] || fallbackMap.dest;
+      if (type === 'hero') {
+        img.src = makeSvgFallback('#0A4D94', '#1D6FD8', 'BắcViệt Go — Xe Đời Mới 24/7');
+      } else if (type === 'golf') {
+        img.src = makeSvgFallback('#0F766E', '#14B8A6', 'Thuê Xe Đi Đánh Golf VIP');
+      } else {
+        img.src = makeSvgFallback('#1D6FD8', '#0A4D94', 'Khám Phá Miền Bắc');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function formatVND(amount) {
@@ -1534,7 +1436,7 @@
       if (el) el.classList.add('hidden');
     }
 
-    // 5. XỬ LÝ BẢN ĐỒ ĐO KM (OPENSTREETMAP + OSRM & GOOGLE MAPS SWITCHER)
+    // 4. BẢN ĐỒ ĐO KM (OPENSTREETMAP + OSRM & GOOGLE MAPS SWITCHER)
     function haversineKm(a, b) {
       const toRad = d => (d * Math.PI) / 180;
       const R = 6371;
@@ -1547,7 +1449,12 @@
     function findKnownCoord(text) {
       if (!text) return null;
       const low = text.toLowerCase();
-      // Ưu tiên khớp cụm dài hơn trước để tránh nhầm "Long Biên" với "Long Biên Golf"
+      for (const c of GOLF_COURSES) {
+        const shortName = c.name.split('(')[0].trim().toLowerCase();
+        if (low.includes(shortName)) {
+          return { lat: c.lat, lng: c.lng, label: c.name };
+        }
+      }
       const keys = Object.keys(KNOWN_COORDS).sort((a, b) => b.length - a.length);
       for (const k of keys) {
         if (low.includes(k)) return { ...KNOWN_COORDS[k] };
@@ -1569,17 +1476,13 @@
         if (res.ok) {
           const data = await res.json();
           if (data && data.length > 0) {
-            const point = {
-              lat: parseFloat(data[0].lat),
-              lng: parseFloat(data[0].lon),
-              label: clean
-            };
+            const point = { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), label: clean };
             geocodeCache[clean] = point;
             return point;
           }
         }
       } catch (err) {
-        console.warn('Geocode fallback:', err);
+        // Fallback yên lặng về Hà Nội nếu mạng hạn chế
       }
       return { lat: 21.0285, lng: 105.8542, label: clean };
     }
@@ -1595,14 +1498,18 @@
           }
         }
       } catch (err) {
-        console.warn('Reverse geocode fallback:', err);
+        // Bỏ qua lỗi mạng
       }
       return `Vị trí ghim (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
     }
 
     function initLeafletMap() {
       const container = document.getElementById('leaflet-map');
-      if (!container || typeof L === 'undefined' || leafletMap) return;
+      if (!container || leafletMap) return;
+      if (typeof L === 'undefined') {
+        container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-slate-500 p-4 text-center">Bản đồ đang ngoại tuyến — Hệ thống vẫn tự động tính giá cước theo bảng giá chuẩn.</div>';
+        return;
+      }
       try {
         leafletMap = L.map('leaflet-map', { zoomControl: true, scrollWheelZoom: false }).setView([21.12, 105.83], 10);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1619,7 +1526,7 @@
           await applyPinnedPoint(mode, e.latlng.lat, e.latlng.lng);
         });
       } catch (err) {
-        console.error('Lỗi khởi tạo Leaflet:', err);
+        console.warn('Khởi tạo bản đồ fallback:', err);
       }
     }
 
@@ -1630,18 +1537,24 @@
       const btnP = document.getElementById('pin-pickup-btn');
       const btnD = document.getElementById('pin-dropoff-btn');
 
-      btnP.classList.toggle('bg-azure', state.pinMode === 'pickup');
-      btnP.classList.toggle('text-white', state.pinMode === 'pickup');
-      btnD.classList.toggle('bg-navy', state.pinMode === 'dropoff');
-      btnD.classList.toggle('text-white', state.pinMode === 'dropoff');
+      if (btnP) {
+        btnP.classList.toggle('bg-azure', state.pinMode === 'pickup');
+        btnP.classList.toggle('text-white', state.pinMode === 'pickup');
+      }
+      if (btnD) {
+        btnD.classList.toggle('bg-navy', state.pinMode === 'dropoff');
+        btnD.classList.toggle('text-white', state.pinMode === 'dropoff');
+      }
 
       if (state.pinMode) {
         if (state.mapCollapsed) toggleMapPanel();
-        banner.classList.remove('hidden');
-        text.textContent = state.pinMode === 'pickup'
-          ? 'Bấm trực tiếp lên bản đồ để chọn ĐIỂM ĐÓN (A)...'
-          : 'Bấm trực tiếp lên bản đồ để chọn ĐIỂM ĐẾN (B)...';
-      } else {
+        if (banner) banner.classList.remove('hidden');
+        if (text) {
+          text.textContent = state.pinMode === 'pickup'
+            ? 'Bấm trực tiếp lên bản đồ để chọn ĐIỂM ĐÓN (A)...'
+            : 'Bấm trực tiếp lên bản đồ để chọn ĐIỂM TRẢ (B)...';
+        }
+      } else if (banner) {
         banner.classList.add('hidden');
       }
     }
@@ -1653,20 +1566,23 @@
 
       if (mode === 'pickup') {
         if (state.formTab === 'golf') {
-          document.getElementById('golf-pickup').value = label;
+          const el = document.getElementById('golf-pickup');
+          if (el) el.value = label;
           state.customCoords.golfPickup = { lat, lng, label };
         } else {
-          document.getElementById('pickup-input').value = label;
+          const el = document.getElementById('pickup-input');
+          if (el) el.value = label;
           state.customCoords.pickup = { lat, lng, label };
         }
       } else if (mode === 'dropoff' && state.formTab !== 'golf') {
-        document.getElementById('dropoff-input').value = label;
+        const el = document.getElementById('dropoff-input');
+        if (el) el.value = label;
         state.customCoords.dropoff = { lat, lng, label };
       }
 
       state.isCustomPinRoute = true;
       state.measuredExact = false;
-      showToast(`Đã ghim ${mode === 'pickup' ? 'điểm đón' : 'điểm đến'}: ${label}`);
+      showToast(`Đã ghim ${mode === 'pickup' ? 'điểm đón' : 'điểm trả'}: ${label}`);
       scheduleMapUpdate(true);
     }
 
@@ -1706,10 +1622,11 @@
     async function collectWaypoints() {
       const points = [];
       if (state.formTab === 'golf') {
-        const pickupText = document.getElementById('golf-pickup').value;
+        const pickupText = (document.getElementById('golf-pickup') || {}).value || '';
         const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
         const validGolfPickups = state.extraGolfPickups.filter(s => s.trim().length > 0);
         const validGolfDropoffs = state.extraGolfDropoffs.filter(s => s.trim().length > 0);
+
         const p1 = await resolveCoord(pickupText, state.customCoords.golfPickup);
         if (p1) points.push({ ...p1, tag: validGolfPickups.length > 0 ? 'A1' : 'A' });
 
@@ -1718,10 +1635,7 @@
           if (pg) points.push({ ...pg, tag: 'A' + (i + 2) });
         }
 
-        const p2 = (typeof course.lat === 'number' && typeof course.lng === 'number')
-          ? { lat: course.lat, lng: course.lng, label: course.name }
-          : await resolveCoord(course.name, null);
-        if (p2) points.push({ ...p2, tag: '⛳' });
+        points.push({ lat: course.lat, lng: course.lng, label: course.name, tag: '⛳' });
 
         for (let i = 0; i < validGolfDropoffs.length; i++) {
           const pdg = await resolveCoord(validGolfDropoffs[i], null);
@@ -1730,10 +1644,11 @@
         return points;
       }
 
-      const pickupText = document.getElementById('pickup-input').value;
-      const dropoffText = document.getElementById('dropoff-input').value;
+      const pickupText = (document.getElementById('pickup-input') || {}).value || '';
+      const dropoffText = (document.getElementById('dropoff-input') || {}).value || '';
       const validExtraPickups = state.extraPickups.filter(s => s.trim().length > 0);
       const validExtraDropoffs = state.extraDropoffs.filter(s => s.trim().length > 0);
+
       const pStart = await resolveCoord(pickupText, state.customCoords.pickup);
       if (pStart) points.push({ ...pStart, tag: validExtraPickups.length > 0 ? 'A1' : 'A' });
 
@@ -1764,11 +1679,11 @@
       const summaryEl = document.getElementById('map-live-summary');
       const dotEl = document.getElementById('map-status-dot');
       if (summaryEl) summaryEl.textContent = 'Đang đo tuyến đường bộ...';
-      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
 
       const waypoints = await collectWaypoints();
       if (waypoints.length < 2) {
-        if (summaryEl) summaryEl.textContent = 'Nhập đủ Điểm đón và Điểm đến để đo km';
+        if (summaryEl) summaryEl.textContent = 'Nhập đủ Điểm đón và Điểm trả để đo km';
         return;
       }
 
@@ -1777,7 +1692,6 @@
         return;
       }
 
-      // Gọi OSRM đo tuyến ô tô thực tế
       let totalKm = 0;
       let totalMin = 0;
       let routeCoords = null;
@@ -1786,7 +1700,7 @@
       try {
         const coordStr = waypoints.map(w => `${w.lng},${w.lat}`).join(';');
         const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 5000);
+        const tid = setTimeout(() => controller.abort(), 4500);
         const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`, {
           signal: controller.signal
         });
@@ -1801,10 +1715,9 @@
           }
         }
       } catch (err) {
-        console.warn('OSRM fallback to Haversine:', err);
+        // Fallback sang ước tính đường bộ Haversine
       }
 
-      // Fallback an toàn nếu OSRM bận
       if (!routeCoords) {
         isDashed = true;
         routeCoords = waypoints.map(w => [w.lat, w.lng]);
@@ -1821,7 +1734,7 @@
       state.measuredExact = true;
 
       drawLeafletRoute(waypoints, routeCoords, isDashed);
-      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
       if (summaryEl) {
         summaryEl.textContent = `${totalKm} km đường bộ • ~${formatDuration(totalMin)}${isDashed ? ' (ước tính)' : ''}`;
       }
@@ -1844,35 +1757,35 @@
 
       waypoints.forEach((wp, idx) => {
         const isPickup = wp.tag.startsWith('A');
-        const isDropoff = wp.tag.startsWith('B') || wp.tag.startsWith('⛳');
+        const isDropoff = wp.tag.startsWith('B') || wp.tag === '⛳';
         const bg = isPickup
           ? (idx === 0 ? '#1D6FD8' : '#2563EB')
           : (isDropoff ? (state.formTab === 'golf' ? '#0F766E' : '#0A4D94') : '#F59E0B');
         const icon = L.divIcon({
           className: '',
-          html: `<div class="bvg-pin" style="background:${bg}">${wp.tag}</div>`,
+          html: `<div class="bvg-pin" style="background:${bg}">${escapeHtml(wp.tag)}</div>`,
           iconSize: [28, 28],
           iconAnchor: [14, 14]
         });
         L.marker([wp.lat, wp.lng], { icon })
-          .bindPopup(`<strong>${wp.tag}:</strong> ${wp.label}`)
+          .bindPopup(`<strong>${escapeHtml(wp.tag)}:</strong> ${escapeHtml(wp.label)}`)
           .addTo(leafletMarkersLayer);
       });
 
       try {
         leafletMap.fitBounds(poly.getBounds(), { padding: [26, 26], maxZoom: 13 });
       } catch (e) {
-        // Bỏ qua nếu tọa độ trùng nhau
+        // Bỏ qua nếu trùng tọa độ
       }
     }
 
     function openExternalGoogleMaps() {
       const origin = state.formTab === 'golf'
-        ? document.getElementById('golf-pickup').value
-        : document.getElementById('pickup-input').value;
+        ? (document.getElementById('golf-pickup') || {}).value || ''
+        : (document.getElementById('pickup-input') || {}).value || '';
       const mainDest = state.formTab === 'golf'
         ? (GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0]).name
-        : document.getElementById('dropoff-input').value;
+        : (document.getElementById('dropoff-input') || {}).value || '';
       const extraP = state.formTab === 'golf'
         ? state.extraGolfPickups.filter(s => s.trim())
         : state.extraPickups.filter(s => s.trim());
@@ -1893,7 +1806,8 @@
     }
 
     function applyGoogleMapsKey() {
-      const key = document.getElementById('gmaps-api-key-input').value.trim();
+      const keyEl = document.getElementById('gmaps-api-key-input');
+      const key = keyEl ? keyEl.value.trim() : '';
       if (!key) {
         showToast('Vui lòng nhập Google Maps API Key trước khi kích hoạt.');
         return;
@@ -1922,10 +1836,10 @@
         state.mapEngine = 'google';
         const lEl = document.getElementById('leaflet-map');
         const gEl = document.getElementById('google-map-canvas');
-        lEl.classList.add('hidden');
-        gEl.classList.remove('hidden');
+        if (lEl) lEl.classList.add('hidden');
+        if (gEl) gEl.classList.remove('hidden');
 
-        if (!googleMapObj) {
+        if (!googleMapObj && gEl) {
           googleMapObj = new google.maps.Map(gEl, {
             center: { lat: 21.05, lng: 105.82 },
             zoom: 11,
@@ -1942,12 +1856,13 @@
           googleDirectionsRenderer = new google.maps.DirectionsRenderer({ map: googleMapObj });
         }
 
-        document.getElementById('map-engine-badge').textContent = 'Google Maps API';
-        document.getElementById('gmaps-current-mode').textContent = 'Google Maps Chính Hãng';
+        const badge = document.getElementById('map-engine-badge');
+        const curMode = document.getElementById('gmaps-current-mode');
+        if (badge) badge.textContent = 'Google Maps API';
+        if (curMode) curMode.textContent = 'Google Maps Chính Hãng';
         showToast('Đã kích hoạt Google Maps chính hãng!');
         scheduleMapUpdate(true);
       } catch (err) {
-        console.error(err);
         resetToFreeMap();
       }
     }
@@ -1977,8 +1892,10 @@
           state.measuredKm = Math.max(1, Math.round(distM / 1000));
           state.measuredMinutes = Math.max(5, Math.round(durS / 60));
           state.measuredExact = true;
-          document.getElementById('map-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-500';
-          document.getElementById('map-live-summary').textContent = `${state.measuredKm} km (Google Maps) • ~${formatDuration(state.measuredMinutes)}`;
+          const dot = document.getElementById('map-status-dot');
+          const sum = document.getElementById('map-live-summary');
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          if (sum) sum.textContent = `${state.measuredKm} km (Google Maps) • ~${formatDuration(state.measuredMinutes)}`;
           recalculatePrice();
         } else {
           showToast('Google Maps không đo được tuyến này, vui lòng kiểm tra quyền Directions API.');
@@ -1988,17 +1905,21 @@
 
     function resetToFreeMap() {
       state.mapEngine = 'osm';
-      document.getElementById('google-map-canvas').classList.add('hidden');
-      document.getElementById('leaflet-map').classList.remove('hidden');
-      document.getElementById('map-engine-badge').textContent = 'Miễn phí (OSRM)';
-      document.getElementById('gmaps-current-mode').textContent = 'Miễn phí 0đ (OpenStreetMap + OSRM)';
+      const gEl = document.getElementById('google-map-canvas');
+      const lEl = document.getElementById('leaflet-map');
+      const badge = document.getElementById('map-engine-badge');
+      const curMode = document.getElementById('gmaps-current-mode');
+      if (gEl) gEl.classList.add('hidden');
+      if (lEl) lEl.classList.remove('hidden');
+      if (badge) badge.textContent = 'Miễn phí (OSRM)';
+      if (curMode) curMode.textContent = 'Miễn phí 0đ (OpenStreetMap + OSRM)';
       closeModal('gmaps-modal');
       if (leafletMap) setTimeout(() => leafletMap.invalidateSize(false), 100);
       scheduleMapUpdate(true);
       showToast('Đang sử dụng bản đồ đo km miễn phí (OpenStreetMap + OSRM).');
     }
 
-    // 6. FORM 4-TAB SWITCHING & CONTROLS
+    // 5. FORM 4-TAB SWITCHING & ĐIỂM ĐÓN / TRẢ / GHÉ
     function setFormTab(tab) {
       state.formTab = tab;
       state.measuredExact = false;
@@ -2022,43 +1943,44 @@
       const stopsWrap = document.getElementById('stops-wrapper');
       const mapSec = document.getElementById('route-map-section');
       const pinDropoffBtn = document.getElementById('pin-dropoff-btn');
+      const submitText = document.getElementById('submit-btn-text');
 
-      std.classList.add('hidden');
-      golf.classList.add('hidden');
-      monthly.classList.add('hidden');
+      if (std) std.classList.add('hidden');
+      if (golf) golf.classList.add('hidden');
+      if (monthly) monthly.classList.add('hidden');
       setPinMode(null);
 
       if (tab === 'airport' || tab === 'province') {
-        std.classList.remove('hidden');
-        mapSec.classList.remove('hidden');
-        pinDropoffBtn.classList.remove('hidden');
+        if (std) std.classList.remove('hidden');
+        if (mapSec) mapSec.classList.remove('hidden');
+        if (pinDropoffBtn) pinDropoffBtn.classList.remove('hidden');
+        const p = document.getElementById('pickup-input');
+        const d = document.getElementById('dropoff-input');
         if (tab === 'airport') {
-          stopsWrap.classList.add('hidden');
-          const p = document.getElementById('pickup-input');
-          const d = document.getElementById('dropoff-input');
-          if (!p.value.includes('Nội Bài') && !d.value.includes('Nội Bài')) {
+          if (stopsWrap) stopsWrap.classList.add('hidden');
+          if (p && d && !p.value.includes('Nội Bài') && !d.value.includes('Nội Bài')) {
             p.value = 'Sân bay Nội Bài (Ga T1/T2)';
             d.value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
           }
-          document.getElementById('opt-roundtrip').checked = false;
+          const rt = document.getElementById('opt-roundtrip');
+          if (rt) rt.checked = false;
         } else {
-          stopsWrap.classList.remove('hidden');
-          const d = document.getElementById('dropoff-input');
-          if (d.value.includes('Hà Nội') || d.value.includes('Nội Bài')) {
-            document.getElementById('pickup-input').value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
+          if (stopsWrap) stopsWrap.classList.remove('hidden');
+          if (p && d && (d.value.includes('Hà Nội') || d.value.includes('Nội Bài'))) {
+            p.value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
             d.value = 'Ninh Bình (Tràng An / Tam Cốc)';
           }
         }
-        document.getElementById('submit-btn-text').textContent = 'Đặt giữ xe ngay →';
+        if (submitText) submitText.textContent = 'Đặt giữ xe ngay →';
       } else if (tab === 'golf') {
-        golf.classList.remove('hidden');
-        mapSec.classList.remove('hidden');
-        pinDropoffBtn.classList.add('hidden');
-        document.getElementById('submit-btn-text').textContent = 'Đặt xe đi Golf →';
+        if (golf) golf.classList.remove('hidden');
+        if (mapSec) mapSec.classList.remove('hidden');
+        if (pinDropoffBtn) pinDropoffBtn.classList.add('hidden');
+        if (submitText) submitText.textContent = 'Đặt xe đi Golf →';
       } else if (tab === 'monthly') {
-        monthly.classList.remove('hidden');
-        mapSec.classList.add('hidden');
-        document.getElementById('submit-btn-text').textContent = 'Nhận báo giá ngay →';
+        if (monthly) monthly.classList.remove('hidden');
+        if (mapSec) mapSec.classList.add('hidden');
+        if (submitText) submitText.textContent = 'Nhận báo giá ngay →';
       }
 
       if (tab !== 'monthly') {
@@ -2074,6 +1996,7 @@
     function swapLocations() {
       const p = document.getElementById('pickup-input');
       const d = document.getElementById('dropoff-input');
+      if (!p || !d) return;
       [p.value, d.value] = [d.value, p.value];
       [state.customCoords.pickup, state.customCoords.dropoff] = [state.customCoords.dropoff, state.customCoords.pickup];
       [state.extraPickups, state.extraDropoffs] = [state.extraDropoffs, state.extraPickups];
@@ -2084,7 +2007,7 @@
       scheduleMapUpdate(true);
     }
 
-    // Quản lý nhiều điểm đón (Tab Sân bay & Đi tỉnh)
+    // Điểm đón thêm (Tab Sân bay & Đi tỉnh)
     function addExtraPickup(val = '') {
       if (state.extraPickups.length >= 3) {
         showToast('Tối đa 4 điểm đón trực tuyến. Đoàn đông hơn vui lòng gọi 0777 888 247.');
@@ -2123,18 +2046,18 @@
       wrap.classList.remove('hidden');
       list.innerHTML = state.extraPickups.map((p, i) => `
         <div class="flex items-center gap-1.5">
-          <span class="px-2 h-6 rounded-lg bg-azure text-white text-[10px] font-bold flex items-center justify-center shrink-0">Đón ${i + 2}</span>
-          <input type="text" list="location-presets" value="${p.replace(/"/g, '&quot;')}" oninput="updateExtraPickup(${i}, this.value)" placeholder="Nhập địa chỉ đón thêm (Quận, khách sạn, nhà riêng...)"
-            class="flex-1 px-2.5 py-1.5 rounded-lg border border-line bg-white text-xs font-medium outline-none focus:border-azure" />
-          <button type="button" onclick="removeExtraPickup(${i})" title="Xóa điểm đón này" class="w-7 h-7 rounded-lg bg-white border border-line text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0">✕</button>
+          <span class="px-2 h-9 rounded-xl bg-blue-50 text-azure border border-blue-200 text-[11px] font-bold flex items-center justify-center shrink-0">Đón ${i + 2}</span>
+          <input type="text" list="location-presets" value="${escapeHtml(p)}" oninput="updateExtraPickup(${i}, this.value)" placeholder="Nhập địa chỉ đón thêm..."
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-white text-xs sm:text-sm font-medium outline-none focus:border-azure" />
+          <button type="button" onclick="removeExtraPickup(${i})" title="Xóa điểm đón này" class="w-9 h-9 rounded-xl bg-ice hover:bg-red-50 border border-line text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
 
-    // Quản lý nhiều điểm đến (Tab Sân bay & Đi tỉnh)
+    // Điểm trả thêm (Tab Sân bay & Đi tỉnh)
     function addExtraDropoff(val = '') {
       if (state.extraDropoffs.length >= 3) {
-        showToast('Tối đa 4 điểm đến trực tuyến. Lộ trình nhiều điểm hơn vui lòng gọi 0777 888 247.');
+        showToast('Tối đa 4 điểm trả trực tuyến. Lộ trình nhiều điểm hơn vui lòng gọi 0777 888 247.');
         return;
       }
       state.extraDropoffs.push(val);
@@ -2170,15 +2093,15 @@
       wrap.classList.remove('hidden');
       list.innerHTML = state.extraDropoffs.map((d, i) => `
         <div class="flex items-center gap-1.5">
-          <span class="px-2 h-6 rounded-lg bg-navy text-white text-[10px] font-bold flex items-center justify-center shrink-0">Đến ${i + 2}</span>
-          <input type="text" list="location-presets" value="${d.replace(/"/g, '&quot;')}" oninput="updateExtraDropoff(${i}, this.value)" placeholder="Nhập địa chỉ trả khách / điểm đến tiếp theo..."
-            class="flex-1 px-2.5 py-1.5 rounded-lg border border-line bg-white text-xs font-medium outline-none focus:border-navy" />
-          <button type="button" onclick="removeExtraDropoff(${i})" title="Xóa điểm đến này" class="w-7 h-7 rounded-lg bg-white border border-line text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0">✕</button>
+          <span class="px-2 h-9 rounded-xl bg-ice text-navy border border-line text-[11px] font-bold flex items-center justify-center shrink-0">Trả ${i + 2}</span>
+          <input type="text" list="location-presets" value="${escapeHtml(d)}" oninput="updateExtraDropoff(${i}, this.value)" placeholder="Nhập địa chỉ trả khách tiếp theo..."
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-white text-xs sm:text-sm font-medium outline-none focus:border-navy" />
+          <button type="button" onclick="removeExtraDropoff(${i})" title="Xóa điểm trả này" class="w-9 h-9 rounded-xl bg-ice hover:bg-red-50 border border-line text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
 
-    // Quản lý nhiều điểm đón Golfer (Tab Đi đánh Golf)
+    // Điểm đón Golfer thêm (Tab Golf)
     function addExtraGolfPickup(val = '') {
       if (state.extraGolfPickups.length >= 3) {
         showToast('Tối đa 4 điểm đón Golfer trực tuyến. Đoàn lớn vui lòng gọi 0777 888 247.');
@@ -2217,18 +2140,18 @@
       wrap.classList.remove('hidden');
       list.innerHTML = state.extraGolfPickups.map((p, i) => `
         <div class="flex items-center gap-1.5">
-          <span class="px-2 h-6 rounded-lg bg-golf text-white text-[10px] font-bold flex items-center justify-center shrink-0">Đón ${i + 2}</span>
-          <input type="text" list="location-presets" value="${p.replace(/"/g, '&quot;')}" oninput="updateExtraGolfPickup(${i}, this.value)" placeholder="Nhập địa chỉ đón Golfer tiếp theo..."
-            class="flex-1 px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white text-xs font-medium outline-none focus:border-golf" />
-          <button type="button" onclick="removeExtraGolfPickup(${i})" title="Xóa điểm đón này" class="w-7 h-7 rounded-lg bg-white border border-teal-200 text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0">✕</button>
+          <span class="px-2 h-9 rounded-xl bg-golfbg text-golf border border-teal-200 text-[11px] font-bold flex items-center justify-center shrink-0">Đón ${i + 2}</span>
+          <input type="text" list="location-presets" value="${escapeHtml(p)}" oninput="updateExtraGolfPickup(${i}, this.value)" placeholder="Nhập địa chỉ đón Golfer tiếp theo..."
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm font-medium outline-none focus:border-golf" />
+          <button type="button" onclick="removeExtraGolfPickup(${i})" title="Xóa điểm đón này" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 border border-teal-200 text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
 
-    // Quản lý nhiều điểm đến thêm cho Tab Đi đánh Golf
+    // Điểm trả thêm (Tab Golf)
     function addExtraGolfDropoff(val = '') {
       if (state.extraGolfDropoffs.length >= 3) {
-        showToast('Tối đa 4 điểm đến trực tuyến. Lịch trình dài hơn vui lòng gọi 0777 888 247.');
+        showToast('Tối đa 4 điểm trả trực tuyến. Lịch trình dài hơn vui lòng gọi 0777 888 247.');
         return;
       }
       state.extraGolfDropoffs.push(val);
@@ -2264,23 +2187,24 @@
       wrap.classList.remove('hidden');
       list.innerHTML = state.extraGolfDropoffs.map((d, i) => `
         <div class="flex items-center gap-1.5">
-          <span class="px-2 h-6 rounded-lg bg-teal-800 text-white text-[10px] font-bold flex items-center justify-center shrink-0">Đến ${i + 2}</span>
-          <input type="text" list="location-presets" value="${d.replace(/"/g, '&quot;')}" oninput="updateExtraGolfDropoff(${i}, this.value)" placeholder="Nhập nhà hàng, khách sạn hoặc sân Golf tiếp theo..."
-            class="flex-1 px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white text-xs font-medium outline-none focus:border-golf" />
-          <button type="button" onclick="removeExtraGolfDropoff(${i})" title="Xóa điểm đến này" class="w-7 h-7 rounded-lg bg-white border border-teal-200 text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0">✕</button>
+          <span class="px-2 h-9 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center shrink-0">Trả ${i + 2}</span>
+          <input type="text" list="location-presets" value="${escapeHtml(d)}" oninput="updateExtraGolfDropoff(${i}, this.value)" placeholder="Nhập nhà hàng, khách sạn tiếp theo..."
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm font-medium outline-none focus:border-golf" />
+          <button type="button" onclick="removeExtraGolfDropoff(${i})" title="Xóa điểm trả này" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 border border-teal-200 text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
 
+    // Điểm ghé tham quan / ăn uống (Tab Đi tỉnh / Tour)
     function addStop(val = '') {
-      if (state.stops.length >= 3) {
-        showToast('Tối đa 3 điểm dừng trực tuyến. Lịch trình dài hơn vui lòng gọi 0777 888 247.');
+      if (state.stops.length >= 4) {
+        showToast('Tối đa 4 điểm ghé dọc đường trên form. Lịch trình dài hơn vui lòng gọi 0777 888 247.');
         return;
       }
       state.stops.push(val);
       renderStops();
       recalculatePrice();
-      scheduleMapUpdate(false);
+      if (val) scheduleMapUpdate(false);
     }
 
     function updateStop(i, v) {
@@ -2301,239 +2225,378 @@
     function renderStops() {
       const list = document.getElementById('stops-list');
       if (!list) return;
+      if (state.stops.length === 0) {
+        list.innerHTML = '';
+        return;
+      }
       list.innerHTML = state.stops.map((s, i) => `
         <div class="flex items-center gap-1.5">
-          <span class="w-5 h-5 rounded-full bg-blue-100 text-navy text-[10px] font-bold flex items-center justify-center shrink-0">${i + 1}</span>
-          <input type="text" value="${s.replace(/"/g, '&quot;')}" oninput="updateStop(${i}, this.value)" placeholder="Nhập điểm ghé tham quan / quán ăn..."
-            class="flex-1 px-2.5 py-1.5 rounded-lg border border-line bg-white text-xs font-medium outline-none focus:border-azure" />
-          <button type="button" onclick="removeStop(${i})" class="px-1.5 py-1 text-slate-400 hover:text-red-500 text-xs">✕</button>
+          <span class="px-2 h-9 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold flex items-center justify-center shrink-0">Ghé ${i + 1}</span>
+          <input type="text" list="location-presets" value="${escapeHtml(s)}" oninput="updateStop(${i}, this.value)" placeholder="Nhập điểm tham quan, quán ăn muốn ghé..."
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs sm:text-sm font-medium outline-none focus:border-amber-400" />
+          <button type="button" onclick="removeStop(${i})" title="Xóa điểm ghé" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 border border-line text-slate-400 hover:text-red-500 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
 
-    function adjustCount(type, delta) {
-      const limits = { passengers: [1, 16], luggage: [0, 14] };
-      state[type] = Math.min(limits[type][1], Math.max(limits[type][0], state[type] + delta));
-      document.getElementById('passengers-val').textContent = state.passengers;
-      document.getElementById('luggage-val').textContent = state.luggage;
+    // 6. CHỌN XE, SỐ KHÁCH / VALI / GOLFER & TÍNH GIÁ ĐỒNG BỘ
+    function selectVehicle(v) {
+      state.vehicle = String(v);
+      const sel = document.getElementById('vehicle-select');
+      if (sel && sel.value !== state.vehicle) sel.value = state.vehicle;
+      checkLuggageCapacity();
+      recalculatePrice();
+    }
 
-      // Tự động gợi ý dòng xe phù hợp theo số khách & vali
-      let recommended = '4';
-      if (state.passengers > 6 || state.luggage > 5) recommended = '16';
-      else if (state.passengers > 3 || state.luggage > 2) recommended = '7';
+    function adjustCount(field, delta) {
+      if (field === 'passengers') {
+        state.passengers = Math.max(1, Math.min(16, state.passengers + delta));
+        const el = document.getElementById('passengers-val');
+        if (el) el.textContent = state.passengers;
+      } else if (field === 'luggage') {
+        state.luggage = Math.max(0, Math.min(16, state.luggage + delta));
+        const el = document.getElementById('luggage-val');
+        if (el) el.textContent = state.luggage;
+      }
+      checkLuggageCapacity();
+      recalculatePrice();
+    }
 
-      const order = { '4': 1, '7': 2, '9': 3, '16': 4 };
+    function checkLuggageCapacity() {
       const warn = document.getElementById('luggage-warning');
-      if (order[recommended] > order[state.vehicle]) {
-        state.vehicle = recommended;
-        document.getElementById('vehicle-select').value = recommended;
-        warn.textContent = `💡 Với ${state.passengers} khách & ${state.luggage} vali, hệ thống đã tự chọn xe ${recommended} chỗ để đảm bảo khoang hành lý thoải mái.`;
+      if (!warn) return;
+      const p = state.passengers;
+      const l = state.luggage;
+      let suggested = null;
+      let reason = '';
+
+      if (state.vehicle === '4' && (p > 4 || l > 2)) {
+        suggested = (p > 6 || l > 5) ? '16' : '7';
+        reason = `Xe 4 chỗ chỉ chở tối đa 4 khách & 2 vali 24". Với ${p} khách + ${l} vali, bạn nên chuyển sang ${suggested === '16' ? 'Xe 16 chỗ' : 'Xe 7 chỗ MPV / Carnival'}.`;
+      } else if (state.vehicle === '7' && (p > 6 || l > 5)) {
+        suggested = '16';
+        reason = `Xe 7 chỗ chở thoải mái tối đa 6 khách & 5 vali. Với ${p} khách + ${l} vali, bạn nên chọn Xe 16 chỗ Solati để rộng cốp.`;
+      } else if (state.vehicle === '9' && (p > 10 || l > 8)) {
+        suggested = '16';
+        reason = `Limousine VIP phù hợp tối đa 9–10 khách & 8 vali. Đoàn lớn hơn nên chọn Xe 16 chỗ.`;
+      }
+
+      if (suggested) {
         warn.classList.remove('hidden');
+        warn.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><span>⚠️ ${reason}</span><button type="button" onclick="selectVehicle('${suggested}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shrink-0">Đổi ngay</button></div>`;
       } else {
         warn.classList.add('hidden');
+        warn.innerHTML = '';
       }
+    }
+
+    function selectGolfVehicle(v) {
+      state.golfVehicle = String(v);
+      const sel = document.getElementById('golf-vehicle');
+      if (sel && sel.value !== state.golfVehicle) sel.value = state.golfVehicle;
+      checkGolfCapacity();
       recalculatePrice();
     }
 
-    function selectVehicle(val) {
-      state.vehicle = val;
-      document.getElementById('luggage-warning').classList.add('hidden');
+    function adjustGolfCount(field, delta) {
+      if (field === 'golfers') {
+        state.golfers = Math.max(1, Math.min(15, state.golfers + delta));
+        const el = document.getElementById('golfers-val');
+        if (el) el.textContent = state.golfers;
+      } else if (field === 'golfBags') {
+        state.golfBags = Math.max(1, Math.min(12, state.golfBags + delta));
+        const el = document.getElementById('golfbags-val');
+        if (el) el.textContent = state.golfBags;
+      }
+      checkGolfCapacity();
       recalculatePrice();
     }
 
-    function adjustGolfCount(type, delta) {
-      const limits = { golfers: [1, 14], golfBags: [1, 12] };
-      state[type] = Math.min(limits[type][1], Math.max(limits[type][0], state[type] + delta));
-      document.getElementById('golfers-val').textContent = state.golfers;
-      document.getElementById('golfbags-val').textContent = state.golfBags;
+    function checkGolfCapacity() {
+      const warn = document.getElementById('golf-capacity-warning');
+      if (!warn) return;
+      const g = state.golfers;
+      const b = state.golfBags;
+      let suggested = null;
+      let msg = '';
 
-      let rec = '4';
-      if (state.golfers > 6 || state.golfBags > 6) rec = '16';
-      else if (state.golfers > 4 || state.golfBags > 4) rec = '9';
-      else if (state.golfers > 2 || state.golfBags > 2) rec = '7';
+      if (state.golfVehicle === '4' && (g > 3 || b > 2)) {
+        suggested = b > 4 || g > 6 ? '16' : '7';
+        msg = `Sedan 4 chỗ chỉ chứa tối đa 2 bộ gậy Golf. Với ${g} Golfer + ${b} bộ gậy, bạn nên chọn ${suggested === '16' ? 'Xe 16 chỗ Solati' : 'Kia Carnival / SUV 7 chỗ'}.`;
+      } else if (state.golfVehicle === '7' && (g > 6 || b > 4)) {
+        suggested = b > 6 || g > 8 ? '16' : '9';
+        msg = `Xe 7 chỗ chứa đẹp nhất 4 bộ gậy Golf. Với ${g} Golfer + ${b} bộ gậy, nên nâng lên ${suggested === '16' ? 'Xe 16 chỗ Solati' : 'Limousine VIP'}.`;
+      } else if (state.golfVehicle === '9' && (g > 9 || b > 6)) {
+        suggested = '16';
+        msg = `Limousine VIP chứa tối đa 6 bộ gậy. Với ${b} bộ gậy, nên chọn Xe 16 chỗ Solati.`;
+      }
 
-      state.golfVehicle = rec;
-      document.getElementById('golf-vehicle').value = rec;
-      recalculatePrice();
+      if (suggested) {
+        warn.classList.remove('hidden');
+        warn.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><span>⛳ ${msg}</span><button type="button" onclick="selectGolfVehicle('${suggested}')" class="px-2.5 py-1 rounded-lg bg-golf hover:bg-navy text-white text-[11px] font-bold shrink-0">Đổi xe phù hợp</button></div>`;
+      } else {
+        warn.classList.add('hidden');
+        warn.innerHTML = '';
+      }
     }
 
-    function selectGolfVehicle(val) {
-      state.golfVehicle = val;
-      recalculatePrice();
-    }
-
-    // 7. CÔNG THỨC TÍNH GIÁ THỐNG NHẤT THEO THỜI GIAN THỰC
-    function calcKmBasePrice4(km) {
-      if (km <= 20) return Math.max(200000, km * 11000);
-      if (km <= 80) return km * 10000;
-      if (km <= 180) return km * 9200;
-      return km * 8800;
+    function calcDistancePrice(km, vehicle) {
+      const rateTable = {
+        '4': { base: 200000, mid: 10000, long: 8800 },
+        '7': { base: 250000, mid: 12000, long: 10500 },
+        '16': { base: 380000, mid: 17500, long: 15000 },
+        '9': { base: 550000, mid: 21500, long: 18500 }
+      };
+      const r = rateTable[vehicle] || rateTable['4'];
+      if (km <= 25) return r.base;
+      if (km <= 100) return Math.round((km * r.mid) / 10000) * 10000;
+      return Math.round((100 * r.mid + (km - 100) * r.long) / 10000) * 10000;
     }
 
     function recalculatePrice() {
-      const priceLabel = document.getElementById('price-label');
-      const metaBadge = document.getElementById('route-meta-badge');
+      const labelEl = document.getElementById('price-label');
+      const badgeEl = document.getElementById('route-meta-badge');
       const totalEl = document.getElementById('total-price-display');
       const origEl = document.getElementById('original-price-display');
       const subEl = document.getElementById('price-subtitle');
+      if (!totalEl) return;
 
-      // --- TAB 4: HỢP ĐỒNG THÁNG B2B ---
-      if (state.formTab === 'monthly') {
-        const veh = document.getElementById('monthly-vehicle').value;
-        const mode = document.getElementById('monthly-mode').value;
-        const quota = document.getElementById('monthly-quota').value;
-        const hasEng = document.getElementById('monthly-english').checked;
-        const hasVat = document.getElementById('monthly-vat').checked;
-
-        let total = MONTHLY_BASE_PRICES[veh] || 26000000;
-        if (quota === '3000') total += 2500000;
-        if (quota === '3500') total += 4800000;
-        if (mode === 'self') total = Math.round(total * 0.7);
-        else if (hasEng) total += 1500000;
-        if (hasVat) total = Math.round(total * 1.08);
-
-        priceLabel.textContent = 'Báo giá hợp đồng / tháng';
-        metaBadge.textContent = `${Number(quota).toLocaleString('vi-VN')} km/tháng`;
-        totalEl.textContent = formatVND(total);
+      if (origEl) {
         origEl.classList.add('hidden');
-        subEl.textContent = `${mode === 'driver' ? '26 ngày công + tài xế' : 'Thuê tự lái dài hạn'} • ${hasVat ? 'Đã gồm VAT 8%' : 'Chưa gồm VAT'}`;
-        state.lastSummary = { total, meta: metaBadge.textContent, subtitle: subEl.textContent };
+        origEl.textContent = '';
+      }
+
+      // 1. TAB HỢP ĐỒNG THÁNG (B2B)
+      if (state.formTab === 'monthly') {
+        const veh = (document.getElementById('monthly-vehicle') || {}).value || '4';
+        const mode = (document.getElementById('monthly-mode') || {}).value || 'driver';
+        const quota = (document.getElementById('monthly-quota') || {}).value || '2600';
+        const eng = (document.getElementById('monthly-english') || {}).checked;
+        const vat = (document.getElementById('monthly-vat') || {}).checked;
+
+        let price = MONTHLY_BASE_PRICES[veh] || 26000000;
+        if (quota === '3000') price += 2500000;
+        if (quota === '3500') price += 4800000;
+        if (mode === 'self') price = Math.round(price * 0.7);
+        if (eng && mode === 'driver') price += 1500000;
+        if (vat) price = Math.round(price * 1.08);
+
+        if (labelEl) labelEl.textContent = 'ƯỚC TÍNH HỢP ĐỒNG THÁNG';
+        if (badgeEl) badgeEl.textContent = `${Number(quota).toLocaleString('vi-VN')} km / tháng`;
+        totalEl.textContent = formatVND(price);
+        if (subEl) {
+          subEl.textContent = `${mode === 'driver' ? '26 ngày/tháng • Gồm tài xế & bảo dưỡng' : 'Thuê tự lái dài hạn'} ${vat ? '• Đã gồm VAT 8%' : '• Chưa gồm VAT'}`;
+        }
+        state.lastPriceText = formatVND(price) + '/tháng';
         return;
       }
 
-      // --- TAB 3: ĐI ĐÁNH GOLF ---
+      // 2. TAB ĐI ĐÁNH GOLF
       if (state.formTab === 'golf') {
         const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
-        const keyMap = { '4': 'p4', '7': 'p7', '16': 'p16', '9': 'p9' };
-        let total = course[keyMap[state.golfVehicle]] || course.p7;
+        const vKey = 'p' + state.golfVehicle;
+        let base = course[vKey] || course.p7;
+        const extraPickupsCount = state.extraGolfPickups.length;
+        const extraDropoffsCount = state.extraGolfDropoffs.length;
+        const extraFee = (extraPickupsCount + extraDropoffsCount) * 50000;
+        const total = base + extraFee;
         const kmShow = state.measuredExact ? state.measuredKm : course.km;
         const timeShow = state.measuredExact ? formatDuration(state.measuredMinutes) : course.time;
-        const extraGolfCount = state.extraGolfPickups.filter(s => s.trim().length > 0).length;
-        const extraGolfDropoffCount = state.extraGolfDropoffs.filter(s => s.trim().length > 0).length;
 
-        // Phụ phí đón/trả thêm dọc đường (50.000đ/điểm thêm)
-        total += (extraGolfCount + extraGolfDropoffCount) * 50000;
-
-        // Nếu tổng lộ trình dài hơn đáng kể so với cự ly chuẩn sân Golf
-        if (state.measuredExact && kmShow > course.km + 15) {
-          total += (kmShow - course.km) * 14000;
-        }
-        total = Math.round(total / 10000) * 10000;
-
-        priceLabel.textContent = 'Trọn gói 2 chiều Golf';
-        metaBadge.textContent = `~${kmShow} km/chiều • ${timeShow}`;
+        if (labelEl) labelEl.textContent = 'TRỌN GÓI 2 CHIỀU ĐI GOLF';
+        if (badgeEl) badgeEl.textContent = `~${kmShow} km/chiều • ${timeShow}`;
         totalEl.textContent = formatVND(total);
-        origEl.classList.add('hidden');
-        const golfExtraNotes = [];
-        if (extraGolfCount > 0) golfExtraNotes.push(`+${extraGolfCount} điểm đón`);
-        if (extraGolfDropoffCount > 0) golfExtraNotes.push(`+${extraGolfDropoffCount} điểm đến`);
-        subEl.textContent = `Đã gồm chờ 6 tiếng (18 hố), cao tốc & ${state.golfBags} bộ gậy${golfExtraNotes.length ? ' • ' + golfExtraNotes.join(', ') : ''}`;
-        state.lastSummary = { total, meta: metaBadge.textContent, subtitle: subEl.textContent };
+        if (subEl) {
+          const extraNote = (extraPickupsCount + extraDropoffsCount) > 0
+            ? ` • Đã gồm +${formatVND(extraFee)} đón/trả thêm`
+            : '';
+          subEl.textContent = `Gồm 6h chờ 18 hố & cao tốc 2 chiều${extraNote}`;
+        }
+        state.lastPriceText = formatVND(total);
         return;
       }
 
-      // --- TAB 1 & 2: SÂN BAY & ĐI TỈNH / DU LỊCH ---
-      const pickup = document.getElementById('pickup-input').value;
-      const dropoff = document.getElementById('dropoff-input').value;
-      const isRoundtrip = document.getElementById('opt-roundtrip').checked;
-      const isVat = document.getElementById('opt-vat').checked;
-      const extraPickupCount = state.extraPickups.filter(s => s.trim().length > 0).length;
-      const extraDropoffCount = state.extraDropoffs.filter(s => s.trim().length > 0).length;
+      // 3. TAB SÂN BAY & ĐI TỈNH / TOUR
+      const pickupVal = ((document.getElementById('pickup-input') || {}).value || '').toLowerCase();
+      const dropoffVal = ((document.getElementById('dropoff-input') || {}).value || '').toLowerCase();
+      const isRoundTrip = (document.getElementById('opt-roundtrip') || {}).checked;
+      const isVat = (document.getElementById('opt-vat') || {}).checked;
+      const vKey = 'p' + state.vehicle;
 
-      let base4 = 200000;
-      let km = state.measuredExact ? state.measuredKm : 28;
-      let timeText = state.measuredExact ? formatDuration(state.measuredMinutes) : '40 phút';
+      let oneWayBase = 0;
+      let kmShow = state.measuredKm || 28;
+      let timeShow = formatDuration(state.measuredMinutes || 40);
 
       if (state.formTab === 'airport') {
-        const otherText = pickup.includes('Nội Bài') ? dropoff : pickup;
-        const matchDistrict = PRICING_AIRPORT_DISTRICTS.find(d =>
-          otherText.toLowerCase().includes(d.district.toLowerCase().replace('quận ', '').split(',')[0])
+        const matchedDistrict = PRICING_AIRPORT_DISTRICTS.find(d =>
+          pickupVal.includes(d.district) || dropoffVal.includes(d.district)
         );
-        if (matchDistrict && !state.isCustomPinRoute) {
-          base4 = matchDistrict.p4;
-          // Chiều Nội Bài -> Hà Nội cộng nhẹ 30k vé bến bãi/chờ sảnh
-          if (pickup.includes('Nội Bài')) base4 += 30000;
+        if (matchedDistrict && !state.isCustomPinRoute) {
+          oneWayBase = matchedDistrict[vKey] || matchedDistrict.p4;
           if (!state.measuredExact) {
-            km = matchDistrict.km;
-            timeText = matchDistrict.time;
+            kmShow = matchedDistrict.km;
+            timeShow = matchedDistrict.time;
+          }
+          if (pickupVal.includes('nội bài') && matchedDistrict.district !== 'hoàn kiếm' && matchedDistrict.district !== 'phố cổ') {
+            oneWayBase += 30000;
           }
         } else {
-          base4 = calcKmBasePrice4(km);
-          if (pickup.includes('Nội Bài')) base4 += 30000;
+          oneWayBase = calcDistancePrice(kmShow, state.vehicle);
         }
       } else {
-        const routeMatch = PRICING_NORTHERN_ROUTES.find(r =>
-          dropoff.toLowerCase().includes(r.name.toLowerCase().split(' (')[0])
+        const matchedRoute = PRICING_NORTHERN_ROUTES.find(r =>
+          dropoffVal.includes(r.key) || pickupVal.includes(r.key)
         );
-        if (routeMatch && !state.isCustomPinRoute && !state.measuredExact) {
-          base4 = routeMatch.p4;
-          km = routeMatch.km;
-          timeText = routeMatch.time;
+        if (matchedRoute && !state.isCustomPinRoute) {
+          oneWayBase = matchedRoute[vKey] || matchedRoute.p4;
+          if (!state.measuredExact) {
+            kmShow = matchedRoute.km;
+            timeShow = matchedRoute.time;
+          }
         } else {
-          base4 = calcKmBasePrice4(km);
+          oneWayBase = calcDistancePrice(kmShow, state.vehicle);
         }
       }
 
-      const mult = { '4': 1, '7': 1.25, '16': 1.75, '9': 1.9 };
-      let subtotal = base4 * mult[state.vehicle];
-      if (state.vehicle === '9' && subtotal < 950000) subtotal = 950000;
+      const extraPerPoint = state.formTab === 'airport' ? 30000 : 50000;
+      const extraPointsCount = state.extraPickups.length + state.extraDropoffs.length;
+      const stopsCount = state.formTab === 'province' ? state.stops.length : 0;
+      const extraPointsFee = extraPointsCount * extraPerPoint;
+      const stopsFee = stopsCount * 100000;
 
-      // Phụ phí điểm đón/đến thêm dọc đường (30k/điểm nội thành sân bay, 50k/điểm đi tỉnh)
-      const extraPointFee = state.formTab === 'airport' ? 30000 : 50000;
-      subtotal += (extraPickupCount + extraDropoffCount) * extraPointFee;
+      let total = oneWayBase + extraPointsFee + stopsFee;
+      let originalTotal = null;
 
-      if (state.formTab === 'province') {
-        const activeStops = state.stops.filter(s => s.trim().length > 0).length;
-        subtotal += activeStops * 100000;
-      }
-
-      let original = null;
-      if (isRoundtrip) {
-        original = subtotal * 2;
-        subtotal = subtotal * 2 * 0.9;
+      if (isRoundTrip) {
+        originalTotal = total * 2;
+        total = Math.round((originalTotal * 0.9) / 10000) * 10000;
       }
       if (isVat) {
-        subtotal *= 1.08;
-        if (original) original *= 1.08;
+        total = Math.round((total * 1.08) / 1000) * 1000;
+        if (originalTotal) originalTotal = Math.round((originalTotal * 1.08) / 1000) * 1000;
       }
 
-      const finalPrice = Math.round(subtotal / 10000) * 10000;
-      priceLabel.textContent = isRoundtrip ? 'Trọn gói 2 chiều (-10%)' : 'Giá trọn gói 1 chiều';
-      metaBadge.textContent = `~${km} km • ${timeText}`;
-      totalEl.textContent = formatVND(finalPrice);
+      if (labelEl) labelEl.textContent = isRoundTrip ? 'GIÁ TRỌN GÓI 2 CHIỀU (-10%)' : 'GIÁ TRỌN GÓI 1 CHIỀU';
+      if (badgeEl) badgeEl.textContent = `~${kmShow} km • ${timeShow}`;
+      totalEl.textContent = formatVND(total);
 
-      if (original) {
-        origEl.textContent = formatVND(Math.round(original / 10000) * 10000);
+      if (origEl && originalTotal) {
+        origEl.textContent = formatVND(originalTotal);
         origEl.classList.remove('hidden');
-      } else {
-        origEl.classList.add('hidden');
       }
 
-      const extraParts = [];
-      if (extraPickupCount > 0) extraParts.push(`+${extraPickupCount} điểm đón`);
-      if (extraDropoffCount > 0) extraParts.push(`+${extraDropoffCount} điểm đến`);
-      const extraNote = extraParts.length ? ` • ${extraParts.join(', ')}` : '';
-      subEl.textContent = state.formTab === 'airport'
-        ? `Đã gồm vé cổng sân bay & 60p chờ miễn phí${extraNote}${isVat ? ' + VAT 8%' : ''}`
-        : `Xe riêng đời mới, tài xế bản địa${extraNote}${isVat ? ' • Đã gồm VAT 8%' : ' • Hỗ trợ xuất VAT 8%'}`;
-
-      state.lastSummary = { total: finalPrice, meta: metaBadge.textContent, subtitle: subEl.textContent };
+      if (subEl) {
+        const notes = [];
+        if (state.formTab === 'airport') notes.push('Đã gồm vé cổng sân bay & 60p chờ miễn phí');
+        else notes.push('Xe riêng trọn gói theo km, không ghép khách');
+        if (extraPointsCount > 0) notes.push(`+${extraPointsCount} điểm đón/trả`);
+        if (stopsCount > 0) notes.push(`+${stopsCount} điểm ghé`);
+        if (isVat) notes.push('Đã gồm VAT 8%');
+        subEl.textContent = notes.join(' • ');
+      }
+      state.lastPriceText = formatVND(total);
     }
 
-    // 8. RENDER KHỐI GOLF (ĐẦY ĐỦ 34 SÂN + LỌC KHU VỰC + TÌM KIẾM) & KHỐI HỢP ĐỒNG THÁNG B2B
-    function renderGolfDropdown() {
+    // 7. XỬ LÝ GỬI FORM & PHIẾU XÁC NHẬN
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = ((document.getElementById('customer-name') || {}).value || '').trim();
+      const phone = ((document.getElementById('customer-phone') || {}).value || '').trim();
+      const cleanPhone = phone.replace(/[\s.\-()]/g, '');
+
+      if (!name) {
+        showToast('Vui lòng nhập Họ tên hoặc Tên Công ty.');
+        return;
+      }
+      if (!/^(\+84|0)[0-9]{8,10}$/.test(cleanPhone)) {
+        showToast('Số điện thoại chưa đúng định dạng Việt Nam (VD: 0912345678).');
+        return;
+      }
+
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      state.lastCode = `#BVG-2026-${rand}`;
+      const codeEl = document.getElementById('modal-booking-code');
+      const detailsEl = document.getElementById('modal-booking-details');
+      if (codeEl) codeEl.textContent = state.lastCode;
+
+      const rows = [
+        ['Khách hàng', `${name} — ${phone}`]
+      ];
+
+      if (state.formTab === 'monthly') {
+        const purposeSel = document.getElementById('monthly-purpose');
+        const modeSel = document.getElementById('monthly-mode');
+        const vehSel = document.getElementById('monthly-vehicle');
+        const quotaSel = document.getElementById('monthly-quota');
+        rows.push(['Dịch vụ', 'Thuê xe Hợp đồng theo tháng (B2B)']);
+        rows.push(['Nhu cầu', purposeSel ? purposeSel.options[purposeSel.selectedIndex].text : '']);
+        rows.push(['Hình thức', modeSel ? modeSel.options[modeSel.selectedIndex].text : '']);
+        rows.push(['Dòng xe', vehSel ? vehSel.options[vehSel.selectedIndex].text : '']);
+        rows.push(['Định mức', quotaSel ? quotaSel.options[quotaSel.selectedIndex].text : '']);
+      } else if (state.formTab === 'golf') {
+        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
+        const pickupMain = (document.getElementById('golf-pickup') || {}).value || '';
+        const extraP = state.extraGolfPickups.filter(s => s.trim());
+        const extraD = state.extraGolfDropoffs.filter(s => s.trim());
+        const dt = (document.getElementById('golf-datetime') || {}).value || '';
+        rows.push(['Dịch vụ', 'Thuê xe đi đánh Golf VIP (Khứ hồi + 6h chờ)']);
+        rows.push(['Điểm đón', [pickupMain, ...extraP].join(' → ')]);
+        rows.push(['Sân Golf / Trả', [course.name, ...extraD].join(' → ')]);
+        rows.push(['Đoàn Golfer', `${state.golfers} Golfer • ${state.golfBags} bộ gậy • ${VEHICLE_LABELS[state.golfVehicle]}`]);
+        if (dt) rows.push(['Giờ đón', dt.replace('T', ' ')]);
+      } else {
+        const pickupMain = (document.getElementById('pickup-input') || {}).value || '';
+        const dropoffMain = (document.getElementById('dropoff-input') || {}).value || '';
+        const extraP = state.extraPickups.filter(s => s.trim());
+        const extraD = state.extraDropoffs.filter(s => s.trim());
+        const activeStops = state.formTab === 'province' ? state.stops.filter(s => s.trim()) : [];
+        const dt = (document.getElementById('pickup-datetime') || {}).value || '';
+        const rt = (document.getElementById('opt-roundtrip') || {}).checked;
+        rows.push(['Dịch vụ', state.formTab === 'airport' ? 'Đưa đón Sân bay Nội Bài' : 'Thuê xe Đi tỉnh / Du lịch']);
+        rows.push(['Điểm đón', [pickupMain, ...extraP].join(' → ')]);
+        if (activeStops.length > 0) rows.push(['Điểm ghé', activeStops.join(' → ')]);
+        rows.push(['Điểm trả', [dropoffMain, ...extraD].join(' → ')]);
+        rows.push(['Xe & Hành lý', `${VEHICLE_LABELS[state.vehicle]} • ${state.passengers} khách • ${state.luggage} vali${rt ? ' • 2 chiều' : ''}`]);
+        if (dt) rows.push(['Giờ đón', dt.replace('T', ' ')]);
+      }
+
+      rows.push(['Giá trọn gói', `<strong class="text-navy text-sm">${escapeHtml(state.lastPriceText)}</strong>`]);
+
+      if (detailsEl) {
+        detailsEl.innerHTML = rows.map(([k, v]) => `
+          <div class="flex items-start justify-between gap-3 py-1 border-b border-slate-100 last:border-0">
+            <span class="text-slate-500 font-semibold shrink-0">${escapeHtml(k)}:</span>
+            <span class="text-right font-semibold text-ink">${k === 'Giá trọn gói' ? v : escapeHtml(v)}</span>
+          </div>
+        `).join('');
+      }
+
+      openModal('booking-modal');
+    }
+
+    function copyBookingCode() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(state.lastCode).then(() => {
+          showToast('Đã sao chép mã đơn ' + state.lastCode);
+        }).catch(() => {
+          showToast('Mã đơn của bạn: ' + state.lastCode);
+        });
+      } else {
+        showToast('Mã đơn của bạn: ' + state.lastCode);
+      }
+    }
+
+    // 8. RENDER 34 SÂN GOLF MIỀN BẮC (DROPDOWN + LỌC KHU VỰC + TÌM KIẾM + BẢNG GIÁ)
+    function populateGolfDropdown() {
       const sel = document.getElementById('golf-course');
       if (!sel) return;
       const regions = [...new Set(GOLF_COURSES.map(c => c.region))];
       sel.innerHTML = regions.map(reg => {
-        const list = GOLF_COURSES.filter(c => c.region === reg);
-        return `
-          <optgroup label="${reg} (${list.length} sân)">
-            ${list.map(c => `<option value="${c.id}">${c.name} (~${c.km} km)</option>`).join('')}
-          </optgroup>
-        `;
+        const items = GOLF_COURSES.filter(c => c.region === reg);
+        return `<optgroup label="${escapeHtml(reg)} (${items.length} sân)">
+          ${items.map(c => `<option value="${c.id}" ${c.id === state.golfCourseId ? 'selected' : ''}>${escapeHtml(c.name)} — ${c.km} km</option>`).join('')}
+        </optgroup>`;
       }).join('');
-      sel.value = state.golfCourseId;
     }
 
     function renderGolfRegionFilters() {
@@ -2543,18 +2606,16 @@
       wrap.innerHTML = regions.map(reg => {
         const count = reg === 'Tất cả' ? GOLF_COURSES.length : GOLF_COURSES.filter(c => c.region === reg).length;
         const active = state.activeGolfRegion === reg;
-        return `
-          <button type="button" onclick="filterGolfRegion('${reg}')"
-            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-golf text-white shadow-sm' : 'bg-ice text-slate-600 border border-line hover:text-golf'}">
-            ${reg} <span class="opacity-80">(${count})</span>
-          </button>
-        `;
+        return `<button type="button" onclick="selectGolfRegion('${escapeHtml(reg)}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? 'bg-golf text-white border-golf shadow-sm' : 'bg-ice/70 text-slate-600 border-line hover:bg-golfbg hover:text-golf'}">
+          ${escapeHtml(reg)} <span class="opacity-75">(${count})</span>
+        </button>`;
       }).join('');
     }
 
-    function filterGolfRegion(reg) {
-      state.activeGolfRegion = reg;
-      state.showAllGolf = reg !== 'Tất cả';
+    function selectGolfRegion(region) {
+      state.activeGolfRegion = region;
+      state.showAllGolf = region !== 'Tất cả';
       renderGolfRegionFilters();
       renderGolfTable();
     }
@@ -2577,52 +2638,47 @@
       if (!tbody) return;
 
       const filtered = GOLF_COURSES.filter(c => {
-        const okReg = state.activeGolfRegion === 'Tất cả' || c.region === state.activeGolfRegion;
-        const q = state.golfSearchQuery;
-        const okQuery = !q || c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q);
-        return okReg && okQuery;
+        const matchReg = state.activeGolfRegion === 'Tất cả' || c.region === state.activeGolfRegion;
+        const matchSearch = !state.golfSearchQuery ||
+          c.name.toLowerCase().includes(state.golfSearchQuery) ||
+          c.region.toLowerCase().includes(state.golfSearchQuery);
+        return matchReg && matchSearch;
       });
 
-      if (countBadge) {
-        countBadge.textContent = `${filtered.length} / ${GOLF_COURSES.length} sân`;
-      }
+      if (countBadge) countBadge.textContent = `${filtered.length} sân`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-8 px-4 text-center text-xs sm:text-sm text-slate-500">
-              Không tìm thấy sân Golf khớp từ khóa "<strong>${state.golfSearchQuery}</strong>". Hãy thử chọn khu vực "Tất cả".
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">Không tìm thấy sân Golf phù hợp với từ khóa "${escapeHtml(state.golfSearchQuery)}".</td></tr>`;
         if (moreWrap) moreWrap.classList.add('hidden');
         return;
       }
 
-      const shouldShowAll = state.showAllGolf || state.golfSearchQuery.length > 0 || state.activeGolfRegion !== 'Tất cả';
-      const displayList = shouldShowAll ? filtered : filtered.slice(0, 10);
+      const limit = (state.showAllGolf || state.golfSearchQuery) ? filtered.length : 10;
+      const visible = filtered.slice(0, limit);
 
-      tbody.innerHTML = displayList.map(c => `
+      tbody.innerHTML = visible.map(c => `
         <tr class="hover:bg-golfbg/40 transition">
-          <td class="py-3 px-4 font-bold text-ink">${c.name}</td>
-          <td class="py-3 px-4 text-xs">
-            <span class="inline-block px-2 py-0.5 rounded-full bg-ice border border-line text-navy font-semibold">${c.region}</span>
-            <span class="ml-1 text-slate-500 font-medium">${c.holes}</span>
+          <td class="py-3 px-4">
+            <div class="font-bold text-ink text-xs sm:text-sm">${escapeHtml(c.name)}</div>
           </td>
-          <td class="py-3 px-4 text-slate-600 text-xs font-medium">${c.km} km • ${c.time}</td>
-          <td class="py-3 px-4 font-extrabold text-golf">${formatVND(c.p7)}</td>
-          <td class="py-3 px-4 font-bold text-navy">${formatVND(c.p16)}</td>
-          <td class="py-3 px-4 font-bold text-navy">${formatVND(c.p9)}</td>
+          <td class="py-3 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-ice border border-line text-[11px] font-bold text-navy">${escapeHtml(c.region)}</span>
+            <span class="ml-1 text-[11px] font-semibold text-golf">${escapeHtml(c.holes)}</span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-600 font-medium">${c.km} km • ${escapeHtml(c.time)}</td>
+          <td class="py-3 px-4 font-extrabold text-golf text-xs sm:text-sm">${formatVND(c.p7)}</td>
+          <td class="py-3 px-4 font-bold text-navy text-xs sm:text-sm">${formatVND(c.p16)}</td>
+          <td class="py-3 px-4 font-bold text-slate-700 text-xs sm:text-sm">${formatVND(c.p9)}</td>
           <td class="py-3 px-4 text-right">
             <button type="button" onclick="bookGolfCourse('${c.id}')" class="px-3 py-1.5 rounded-xl bg-golf hover:bg-navy text-white text-xs font-bold transition">
-              Đặt xe →
+              Đặt xe
             </button>
           </td>
         </tr>
       `).join('');
 
       if (moreWrap && moreBtn) {
-        if (filtered.length > 10 && !state.golfSearchQuery && state.activeGolfRegion === 'Tất cả') {
+        if (filtered.length > 10 && !state.golfSearchQuery) {
           moreWrap.classList.remove('hidden');
           moreBtn.textContent = state.showAllGolf
             ? 'Thu gọn danh sách sân Golf ↑'
@@ -2633,99 +2689,93 @@
       }
     }
 
-    function renderGolfSection() {
-      renderGolfDropdown();
-      renderGolfRegionFilters();
-      renderGolfTable();
-    }
-
     function bookGolfCourse(courseId) {
+      const course = GOLF_COURSES.find(c => c.id === courseId);
+      if (!course) return;
       state.golfCourseId = courseId;
-      setFormTab('golf');
       const sel = document.getElementById('golf-course');
       if (sel) sel.value = courseId;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(true);
-      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const course = GOLF_COURSES.find(c => c.id === courseId);
-      if (course) showToast(`Đã chọn sân ${course.name} vào Form đặt xe!`);
+      setFormTab('golf');
+      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Đã chọn ${course.name} — Bản đồ đang đo tuyến đường bộ!`);
     }
 
-    function renderMonthlyCards() {
+    // 9. RENDER HỢP ĐỒNG THEO THÁNG B2B
+    function renderMonthlyPackages() {
       const grid = document.getElementById('monthly-cards-grid');
       if (!grid) return;
       grid.innerHTML = MONTHLY_PACKAGES.map(pkg => `
-        <div class="rounded-3xl p-5 border ${pkg.featured ? 'border-azure bg-gradient-to-b from-ice to-white shadow-soft ring-1 ring-azure/20' : 'border-line bg-white shadow-card'} flex flex-col justify-between">
+        <div class="rounded-2xl p-5 border flex flex-col justify-between transition ${pkg.featured ? 'bg-gradient-to-b from-ice to-white border-azure shadow-soft ring-1 ring-azure/20' : 'bg-white border-line shadow-card hover:border-azure/50'}">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${pkg.featured ? 'bg-azure text-white' : 'bg-ice text-navy border border-line'}">${pkg.badge}</span>
-              <span class="text-[11px] font-bold text-slate-500">Hợp đồng B2B</span>
-            </div>
-            <h3 class="font-display text-lg font-extrabold text-ink">${pkg.title}</h3>
-            <div class="text-xs font-semibold text-azure mt-0.5">${pkg.vehicle}</div>
-            <div class="mt-3 pb-3 border-b border-line flex items-baseline gap-1.5">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${pkg.featured ? 'bg-navy text-white' : 'bg-ice text-navy border border-line'}">${escapeHtml(pkg.badge)}</span>
+            <h3 class="font-display text-lg font-extrabold text-ink mt-3">${escapeHtml(pkg.title)}</h3>
+            <p class="text-xs font-semibold text-azure mt-1">${escapeHtml(pkg.vehicle)}</p>
+            <div class="mt-3 flex items-baseline gap-1">
               <span class="font-display text-2xl font-extrabold text-navy">${formatVND(pkg.price)}</span>
               <span class="text-xs text-slate-500 font-medium">/ tháng</span>
             </div>
-            <ul class="mt-3.5 space-y-2 text-xs text-slate-600">
-              ${pkg.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-azure font-bold">✓</span><span>${h}</span></li>`).join('')}
+            <ul class="mt-4 space-y-2 text-xs text-slate-600">
+              ${pkg.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-azure font-bold">✓</span><span>${escapeHtml(h)}</span></li>`).join('')}
             </ul>
           </div>
-          <button type="button" onclick="selectMonthlyPackage('${pkg.id}', '${pkg.purpose}', '${pkg.quota}')"
-            class="mt-5 w-full py-2.5 rounded-xl ${pkg.featured ? 'bg-navy hover:bg-azure text-white' : 'bg-ice hover:bg-navy text-navy hover:text-white border border-line'} font-bold text-xs transition">
+          <button type="button" onclick="selectMonthlyPackage('${pkg.id}')" class="mt-5 w-full py-2.5 rounded-xl font-bold text-xs transition ${pkg.featured ? 'bg-navy hover:bg-azure text-white' : 'bg-ice hover:bg-navy text-navy hover:text-white border border-line'}">
             Nhận báo giá gói này →
           </button>
         </div>
       `).join('');
     }
 
-    function selectMonthlyPackage(vehId, purpose, quota) {
+    function selectMonthlyPackage(pkgId) {
+      const pkg = MONTHLY_PACKAGES.find(p => p.id === pkgId);
+      if (!pkg) return;
+      const vSel = document.getElementById('monthly-vehicle');
+      const pSel = document.getElementById('monthly-purpose');
+      const qSel = document.getElementById('monthly-quota');
+      if (vSel) vSel.value = pkg.id;
+      if (pSel) pSel.value = pkg.purpose;
+      if (qSel) qSel.value = pkg.quota;
       setFormTab('monthly');
-      document.getElementById('monthly-vehicle').value = vehId;
-      document.getElementById('monthly-purpose').value = purpose;
-      document.getElementById('monthly-quota').value = quota;
-      recalculatePrice();
-      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast('Đã điền thông số gói Hợp đồng tháng lên Form!');
+      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Đã chọn ${pkg.title} — Nhập SĐT/Email để nhận báo giá VAT 8%!`);
     }
 
-    // 9. KHÁM PHÁ MIỀN BẮC (LỌC 2 TẦNG + MODAL CẨM NANG)
+    // 10. RENDER KHÁM PHÁ MIỀN BẮC (LỌC 2 TẦNG + MODAL CẨM NANG)
     function renderDiscoveryFilters() {
-      const provinces = ['Tất cả', ...new Set(DISCOVERY_ITEMS.map(i => i.province))];
+      const provWrap = document.getElementById('province-filters');
+      const catWrap = document.getElementById('category-filters');
+      const provinces = ['Tất cả', ...new Set(DISCOVERY_ITEMS.map(d => d.province))];
       const categories = ['Tất cả', 'Điểm du lịch', 'Ăn uống', 'Check-in', 'Sân Golf'];
 
-      const pEl = document.getElementById('province-filters');
-      const cEl = document.getElementById('category-filters');
-
-      if (pEl) {
-        pEl.innerHTML = provinces.map(p => `
-          <button type="button" onclick="filterProvince('${p}')"
-            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.activeProvince === p ? 'bg-navy text-white shadow-sm' : 'bg-white text-slate-600 border border-line hover:text-navy'}">
-            ${p}
-          </button>
-        `).join('');
+      if (provWrap) {
+        provWrap.innerHTML = provinces.map(p => {
+          const active = state.activeProvince === p;
+          return `<button type="button" onclick="filterProvince('${escapeHtml(p)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-600 border-line hover:border-azure hover:text-navy'}">
+            ${escapeHtml(p)}
+          </button>`;
+        }).join('');
       }
-      if (cEl) {
-        cEl.innerHTML = categories.map(c => `
-          <button type="button" onclick="filterCategory('${c}')"
-            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.activeCategory === c ? (c === 'Sân Golf' ? 'bg-golf text-white' : 'bg-azure text-white') : 'bg-white text-slate-600 border border-line hover:text-navy'}">
-            ${c}
-          </button>
-        `).join('');
+
+      if (catWrap) {
+        catWrap.innerHTML = categories.map(c => {
+          const active = state.activeCategory === c;
+          const isGolfCat = c === 'Sân Golf';
+          return `<button type="button" onclick="filterCategory('${escapeHtml(c)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? (isGolfCat ? 'bg-golf text-white border-golf' : 'bg-azure text-white border-azure') : 'bg-white text-slate-600 border-line hover:bg-blue-50 hover:text-navy'}">
+            ${escapeHtml(c)}
+          </button>`;
+        }).join('');
       }
     }
 
-    function filterProvince(p) {
-      state.activeProvince = p;
-      state.showAllDiscovery = false;
+    function filterProvince(prov) {
+      state.activeProvince = prov;
       renderDiscoveryFilters();
       renderDiscoveryGrid();
     }
 
-    function filterCategory(c) {
-      state.activeCategory = c;
-      state.showAllDiscovery = false;
+    function filterCategory(cat) {
+      state.activeCategory = cat;
       renderDiscoveryFilters();
       renderDiscoveryGrid();
     }
@@ -2742,234 +2792,192 @@
       if (!grid) return;
 
       const filtered = DISCOVERY_ITEMS.filter(item => {
-        const okP = state.activeProvince === 'Tất cả' || item.province === state.activeProvince;
-        const okC = state.activeCategory === 'Tất cả' || item.category === state.activeCategory;
-        return okP && okC;
+        const matchP = state.activeProvince === 'Tất cả' || item.province === state.activeProvince;
+        const matchC = state.activeCategory === 'Tất cả' || item.category === state.activeCategory;
+        return matchP && matchC;
       });
 
-      const list = state.showAllDiscovery ? filtered : filtered.slice(0, 6);
-
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-line text-sm text-slate-500">Chưa có bài cẩm nang khớp bộ lọc hiện tại. Hãy thử chọn "Tất cả".</div>`;
-        moreWrap.classList.add('hidden');
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-500 bg-white rounded-2xl border border-line">Chưa có bài viết cho bộ lọc này. Hãy chọn "Tất cả" để xem trọn bộ cẩm nang Miền Bắc.</div>`;
+        if (moreWrap) moreWrap.classList.add('hidden');
         return;
       }
 
-      grid.innerHTML = list.map(item => {
+      const limit = state.showAllDiscovery ? filtered.length : 6;
+      const visible = filtered.slice(0, limit);
+
+      grid.innerHTML = visible.map(item => {
         const isGolf = item.category === 'Sân Golf';
         return `
-          <article class="bg-white rounded-3xl border border-line shadow-card overflow-hidden flex flex-col justify-between group hover:shadow-soft transition">
+          <article class="bg-white rounded-2xl border border-line shadow-card overflow-hidden flex flex-col justify-between group hover:shadow-soft transition">
             <div>
-              <div class="relative h-44 overflow-hidden">
-                <img src="${item.img}" alt="${item.title}" onerror="handleImgError(this, '${isGolf ? 'golf' : 'dest'}')"
+              <div class="relative h-44 overflow-hidden cursor-pointer" onclick="openGuideModal('${item.id}')">
+                <img src="${item.img}" alt="${escapeHtml(item.title)}" onerror="handleImgError(this, '${isGolf ? 'golf' : 'dest'}')"
                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold text-white ${isGolf ? 'bg-golf' : 'bg-navy'}">${item.category}</span>
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-navy">${item.province}</span>
+                <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-navy shadow-sm">${escapeHtml(item.province)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isGolf ? 'bg-golf text-white' : 'bg-azure text-white'} shadow-sm">${escapeHtml(item.category)}</span>
                 </div>
               </div>
               <div class="p-4 space-y-2">
-                <div class="text-[11px] font-semibold text-azure">📍 ${item.distance}</div>
-                <h3 class="font-display text-sm sm:text-base font-extrabold text-ink leading-snug line-clamp-2">${item.title}</h3>
+                <div class="text-[11px] font-semibold text-azure">📍 ${escapeHtml(item.distance)}</div>
+                <h3 onclick="openGuideModal('${item.id}')" class="font-display text-base font-extrabold text-ink leading-snug cursor-pointer hover:text-azure transition">
+                  ${escapeHtml(item.title)}
+                </h3>
                 <div class="p-2.5 rounded-xl bg-ice border border-line text-[11px] text-slate-600 leading-relaxed">
-                  <strong class="text-navy">Mẹo tài xế bản địa:</strong> ${item.driverTip}
+                  <strong class="text-navy">💡 Mẹo tài xế bản địa:</strong> ${escapeHtml(item.driverTip)}
                 </div>
               </div>
             </div>
             <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-              <button type="button" onclick="openGuideModal('${item.id}')" class="text-xs font-bold text-navy hover:text-azure transition">
-                Đọc cẩm nang ›
+              <button type="button" onclick="openGuideModal('${item.id}')" class="text-xs font-bold text-slate-600 hover:text-navy transition">
+                Đọc cẩm nang →
               </button>
-              <button type="button" onclick="bookDestinationById('${item.id}')"
-                class="px-3 py-1.5 rounded-xl ${isGolf ? 'bg-golfbg text-golf hover:bg-golf hover:text-white' : 'bg-ice text-navy hover:bg-navy hover:text-white'} border border-line text-xs font-bold transition">
-                Đặt xe đi điểm này →
+              <button type="button" onclick="bookDestinationById('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition ${isGolf ? 'bg-golf hover:bg-navy' : 'bg-navy hover:bg-azure'}">
+                Đặt xe đi điểm này
               </button>
             </div>
           </article>
         `;
       }).join('');
 
-      if (filtered.length > 6) {
-        moreWrap.classList.remove('hidden');
-        moreBtn.textContent = state.showAllDiscovery
-          ? 'Thu gọn danh sách ↑'
-          : `Xem thêm ${filtered.length - 6} điểm đến khác ↓`;
-      } else {
-        moreWrap.classList.add('hidden');
+      if (moreWrap && moreBtn) {
+        if (filtered.length > 6) {
+          moreWrap.classList.remove('hidden');
+          moreBtn.textContent = state.showAllDiscovery
+            ? 'Thu gọn danh sách ↑'
+            : `Xem thêm ${filtered.length - 6} điểm đến khác ↓`;
+        } else {
+          moreWrap.classList.add('hidden');
+        }
       }
     }
 
     function openGuideModal(id) {
-      const item = DISCOVERY_ITEMS.find(i => i.id === id);
+      const item = DISCOVERY_ITEMS.find(d => d.id === id);
       if (!item) return;
+      const badge = document.getElementById('guide-modal-badge');
+      const title = document.getElementById('guide-modal-title');
+      const body = document.getElementById('guide-modal-body');
       const isGolf = item.category === 'Sân Golf';
-      document.getElementById('guide-modal-badge').textContent = `${item.province} • ${item.category}`;
-      document.getElementById('guide-modal-title').textContent = item.title;
-      document.getElementById('guide-modal-body').innerHTML = `
-        <img src="${item.img}" alt="${item.title}" onerror="handleImgError(this, '${isGolf ? 'golf' : 'dest'}')" class="w-full h-48 object-cover rounded-2xl border border-line" />
-        <div class="text-xs font-bold text-azure">📍 ${item.distance}</div>
-        <p>${item.guide}</p>
-        <div class="p-3.5 rounded-2xl bg-ice border border-line text-xs text-slate-700">
-          <strong class="text-navy">💡 Kinh nghiệm từ tài xế BắcViệt Go:</strong> ${item.driverTip}
-        </div>
-        <div class="p-4 rounded-2xl ${isGolf ? 'bg-gradient-to-r from-golf to-teal-600' : 'bg-gradient-to-r from-navy to-azure'} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs text-blue-100">${isGolf ? 'Đặt xe cốp rộng đi sân Golf này' : 'Đặt xe đi ' + item.province}</div>
-            <div class="font-display font-bold text-sm">Đón tận Hà Nội / Sân bay Nội Bài — Giá trọn gói</div>
+
+      if (badge) {
+        badge.textContent = `${item.province} • ${item.category}`;
+        badge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white ${isGolf ? 'bg-golf' : 'bg-navy'}`;
+      }
+      if (title) title.textContent = item.title;
+      if (body) {
+        body.innerHTML = `
+          <img src="${item.img}" alt="${escapeHtml(item.title)}" onerror="handleImgError(this, '${isGolf ? 'golf' : 'dest'}')" class="w-full h-52 object-cover rounded-2xl border border-line" />
+          <div class="text-xs font-bold text-azure">📍 ${escapeHtml(item.distance)}</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.guide)}</p>
+          <div class="p-3.5 rounded-2xl bg-ice border border-line text-xs text-slate-700 leading-relaxed">
+            <div class="font-bold text-navy mb-1">💡 Kinh nghiệm thực tế từ tài xế BắcViệt Go:</div>
+            <p>${escapeHtml(item.driverTip)}</p>
           </div>
-          <button onclick="closeModal('guide-modal'); bookDestinationById('${item.id}')"
-            class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-navy font-bold text-xs hover:bg-ice transition">
-            Đặt xe ngay →
-          </button>
-        </div>
-      `;
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-navy to-azure text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] text-blue-100 font-semibold">Bạn định đi cung đường này?</div>
+              <div class="font-display text-sm font-bold">Xe riêng 4–16 chỗ &amp; Carnival đưa đón tận nơi</div>
+            </div>
+            <button type="button" onclick="closeModal('guide-modal'); bookDestinationById('${item.id}');" class="px-4 py-2.5 rounded-xl bg-white text-navy font-bold text-xs hover:bg-blue-50 transition shrink-0">
+              Đặt xe ngay →
+            </button>
+          </div>
+        `;
+      }
       openModal('guide-modal');
     }
 
     function bookDestinationById(id) {
-      const item = DISCOVERY_ITEMS.find(i => i.id === id);
+      const item = DISCOVERY_ITEMS.find(d => d.id === id);
       if (!item) return;
+
       if (item.bookMode === 'golf' && item.golfCourseId) {
         bookGolfCourse(item.golfCourseId);
         return;
       }
-      setFormTab(item.bookMode === 'airport' ? 'airport' : 'province');
-      document.getElementById('pickup-input').value = item.bookMode === 'airport'
-        ? 'Sân bay Nội Bài (Ga T1/T2)'
-        : 'Phố cổ Hà Nội (Hoàn Kiếm)';
-      document.getElementById('dropoff-input').value = item.targetLocation;
-      state.extraPickups = [];
-      state.extraDropoffs = [];
-      state.stops = (item.bookMode === 'province' && item.stopName) ? [item.stopName] : [];
-      state.customCoords = { pickup: null, dropoff: null, golfPickup: null };
+
+      if (item.bookMode === 'airport') {
+        setFormTab('airport');
+        const p = document.getElementById('pickup-input');
+        const d = document.getElementById('dropoff-input');
+        if (p) p.value = 'Sân bay Nội Bài (Ga T1/T2)';
+        if (d) d.value = item.targetLocation;
+      } else {
+        setFormTab('province');
+        const p = document.getElementById('pickup-input');
+        const d = document.getElementById('dropoff-input');
+        if (p) p.value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
+        if (d) d.value = item.targetLocation;
+        state.stops = [item.stopName];
+        renderStops();
+      }
+
+      state.customCoords.pickup = null;
+      state.customCoords.dropoff = null;
       state.isCustomPinRoute = false;
       state.measuredExact = false;
-      renderExtraPickups();
-      renderExtraDropoffs();
-      renderStops();
       recalculatePrice();
       scheduleMapUpdate(true);
-      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast(`Đã điền điểm đến "${item.stopName || item.targetLocation}" vào Form!`);
+      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Đã điền sẵn lộ trình đi ${item.stopName} vào Form!`);
     }
 
-    // 10. FAQ ACCORDION (KHỐI 5)
+    // 11. RENDER FAQ ACCORDION
     function renderFaqs() {
-      const el = document.getElementById('faq-list');
-      if (!el) return;
-      el.innerHTML = FAQS.map((f, idx) => `
-        <div class="rounded-2xl border border-line bg-ice/60 overflow-hidden">
-          <button type="button" onclick="toggleFaq(${idx})" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-bold text-xs sm:text-sm text-navy hover:bg-ice transition">
-            <span>${f.q}</span>
-            <span id="faq-icon-${idx}" class="text-azure text-base font-extrabold shrink-0 transition-transform ${idx === 0 ? 'rotate-45' : ''}">+</span>
-          </button>
-          <div id="faq-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-line/70 pt-3 bg-white">
-            ${f.a}
+      const wrap = document.getElementById('faq-list');
+      if (!wrap) return;
+      wrap.innerHTML = FAQS.map((f, idx) => {
+        const isOpen = state.openFaqIndex === idx;
+        return `
+          <div class="rounded-2xl border transition ${isOpen ? 'border-azure bg-ice/50 shadow-card' : 'border-line bg-white hover:border-blue-200'}">
+            <button type="button" onclick="toggleFaq(${idx})" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3">
+              <span class="font-display text-sm font-bold text-ink">${escapeHtml(f.q)}</span>
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-extrabold transition ${isOpen ? 'bg-navy text-white rotate-180' : 'bg-ice text-navy'}">⌄</span>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ${escapeHtml(f.a)}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function toggleFaq(idx) {
-      const body = document.getElementById('faq-body-' + idx);
-      const icon = document.getElementById('faq-icon-' + idx);
-      if (!body || !icon) return;
-      const isHidden = body.classList.toggle('hidden');
-      icon.classList.toggle('rotate-45', !isHidden);
+      state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+      renderFaqs();
     }
 
-    // 11. SUBMIT ĐẶT XE & COPY MÃ ĐƠN AN TOÀN
-    function handleBookingSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('customer-name').value.trim();
-      const phone = document.getElementById('customer-phone').value.trim();
-      if (phone.replace(/\D/g, '').length < 9) {
-        showToast('Vui lòng nhập số điện thoại hợp lệ (tối thiểu 9 chữ số).');
-        return;
+    // 12. KHỞI TẠO TOÀN BỘ ỨNG DỤNG KHI TẢI TRANG
+    function setDefaultDatetimes() {
+      const now = new Date();
+      now.setHours(now.getHours() + 2, 0, 0, 0);
+      const pad = n => String(n).padStart(2, '0');
+      const localISO = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const elStd = document.getElementById('pickup-datetime');
+      const elGolf = document.getElementById('golf-datetime');
+      if (elStd) elStd.value = localISO;
+      if (elGolf) {
+        const tmr = new Date(now.getTime() + 86400000);
+        elGolf.value = `${tmr.getFullYear()}-${pad(tmr.getMonth() + 1)}-${pad(tmr.getDate())}T05:30`;
       }
-      const code = '#BVG-2026-' + Math.floor(1000 + Math.random() * 9000);
-      state.lastCode = code;
-      document.getElementById('modal-booking-code').textContent = code;
+    }
 
-      let serviceDesc = '';
-      if (state.formTab === 'airport' || state.formTab === 'province') {
-        const p = document.getElementById('pickup-input').value;
-        const d = document.getElementById('dropoff-input').value;
-        const extraP = state.extraPickups.filter(s => s.trim());
-        const extraD = state.extraDropoffs.filter(s => s.trim());
-        const allPickups = [p, ...extraP].join(' → ');
-        const allDropoffs = [d, ...extraD].join(' → ');
-        const stops = state.stops.filter(s => s.trim()).join(' → ');
-        serviceDesc = `
-          <div><strong>Dịch vụ:</strong> ${state.formTab === 'airport' ? 'Đưa đón Sân bay' : 'Xe đi tỉnh / Du lịch'} (${state.vehicle} chỗ)</div>
-          <div><strong>Điểm đón (${1 + extraP.length}):</strong> ${allPickups}</div>
-          ${stops ? `<div><strong>Điểm ghé:</strong> ${stops}</div>` : ''}
-          <div><strong>Điểm đến (${1 + extraD.length}):</strong> ${allDropoffs}</div>
-          <div><strong>Hành khách:</strong> ${state.passengers} khách • ${state.luggage} vali</div>
-        `;
-      } else if (state.formTab === 'golf') {
-        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
-        const extraGP = state.extraGolfPickups.filter(s => s.trim());
-        const extraGD = state.extraGolfDropoffs.filter(s => s.trim());
-        const allGolfPickups = [document.getElementById('golf-pickup').value, ...extraGP].join(' → ');
-        const allGolfDropoffs = [course.name, ...extraGD].join(' → ');
-        serviceDesc = `
-          <div><strong>Dịch vụ:</strong> Thuê xe đi đánh Golf 2 chiều (Chờ 6 tiếng)</div>
-          <div><strong>Điểm đón (${1 + extraGP.length}):</strong> ${allGolfPickups}</div>
-          <div><strong>Điểm đến (${1 + extraGD.length}):</strong> ${allGolfDropoffs}</div>
-          <div><strong>Đoàn:</strong> ${state.golfers} Golfer • ${state.golfBags} bộ gậy (Xe ${state.golfVehicle} chỗ)</div>
-        `;
-      } else {
-        const purposeText = document.getElementById('monthly-purpose').selectedOptions[0].text;
-        const vehText = document.getElementById('monthly-vehicle').selectedOptions[0].text;
-        serviceDesc = `
-          <div><strong>Dịch vụ:</strong> Thuê xe Hợp đồng theo tháng (B2B)</div>
-          <div><strong>Nhu cầu:</strong> ${purposeText}</div>
-          <div><strong>Dòng xe:</strong> ${vehText}</div>
-        `;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('booking-modal');
+        closeModal('guide-modal');
+        closeModal('gmaps-modal');
       }
-
-      document.getElementById('modal-booking-details').innerHTML = `
-        <div><strong>Khách hàng:</strong> ${name} — ${phone}</div>
-        ${serviceDesc}
-        <div><strong>Ước tính:</strong> <span class="font-extrabold text-navy">${formatVND(state.lastSummary.total || 0)}</span> (${state.lastSummary.meta || ''})</div>
-      `;
-      openModal('booking-modal');
-    }
-
-    function copyBookingCode() {
-      const text = state.lastCode;
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Đã sao chép mã đơn ' + text);
-      } catch (err) {
-        showToast('Mã đơn của bạn: ' + text);
-      }
-      document.body.removeChild(ta);
-    }
-
-    // 12. KHỞI TẠO KHI TẢI TRANG
-    function setDefaultDateTimes() {
-      const tomorrow = new Date(Date.now() + 86400000);
-      const y = tomorrow.getFullYear();
-      const m = String(tomorrow.getMonth() + 1).padStart(2, '0');
-      const d = String(tomorrow.getDate()).padStart(2, '0');
-      const dt1 = document.getElementById('pickup-datetime');
-      const dt2 = document.getElementById('golf-datetime');
-      if (dt1) dt1.value = `${y}-${m}-${d}T07:30`;
-      if (dt2) dt2.value = `${y}-${m}-${d}T05:30`;
-    }
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
-      setDefaultDateTimes();
-      renderGolfSection();
-      renderMonthlyCards();
+      setDefaultDatetimes();
+      populateGolfDropdown();
+      renderGolfRegionFilters();
+      renderGolfTable();
+      renderMonthlyPackages();
       renderDiscoveryFilters();
       renderDiscoveryGrid();
       renderFaqs();
