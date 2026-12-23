@@ -264,9 +264,9 @@
                         </button>
                       </div>
                       <div class="flex items-center gap-1.5">
-                        <input id="pickup-input" list="location-presets" type="text" value="Sân bay Nội Bài (Ga T1/T2)" oninput="onAddressInput('pickup')"
-                          placeholder="Nhập điểm đón (Sân bay, quận, địa chỉ...)"
-                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-azure focus:ring-2 focus:ring-blue-100 outline-none text-sm font-semibold text-ink transition" />
+                        <input id="pickup-input" type="text" value="" autocomplete="off" oninput="onAddressInput('pickup')"
+                          placeholder="Ví dụ: Sân bay Nội Bài (Ga T1/T2)"
+                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-azure focus:ring-2 focus:ring-blue-100 outline-none text-sm font-semibold text-ink placeholder:text-slate-400 placeholder:font-normal transition" />
                         <button type="button" onclick="addExtraPickup()" title="Thêm điểm đón dọc đường"
                           class="w-10 h-10 shrink-0 rounded-xl border border-line bg-ice hover:bg-azure text-azure hover:text-white font-extrabold text-lg flex items-center justify-center transition">
                           +
@@ -287,9 +287,9 @@
                         </button>
                       </div>
                       <div class="flex items-center gap-1.5">
-                        <input id="dropoff-input" list="location-presets" type="text" value="Phố cổ Hà Nội (Hoàn Kiếm)" oninput="onAddressInput('dropoff')"
-                          placeholder="Nhập điểm trả khách..."
-                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-navy focus:ring-2 focus:ring-slate-200 outline-none text-sm font-semibold text-ink transition" />
+                        <input id="dropoff-input" type="text" value="" autocomplete="off" oninput="onAddressInput('dropoff')"
+                          placeholder="Ví dụ: Phố cổ Hà Nội (Hoàn Kiếm)"
+                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-line bg-ice/40 focus:bg-white focus:border-navy focus:ring-2 focus:ring-slate-200 outline-none text-sm font-semibold text-ink placeholder:text-slate-400 placeholder:font-normal transition" />
                         <button type="button" onclick="addExtraDropoff()" title="Thêm điểm trả khác"
                           class="w-10 h-10 shrink-0 rounded-xl border border-line bg-ice hover:bg-navy text-navy hover:text-white font-extrabold text-lg flex items-center justify-center transition">
                           +
@@ -403,8 +403,9 @@
                         </button>
                       </div>
                       <div class="flex items-center gap-1.5">
-                        <input id="golf-pickup" list="location-presets" type="text" value="Quận Cầu Giấy, Hà Nội" oninput="onAddressInput('golfPickup')"
-                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-teal-300 bg-golfbg/30 focus:bg-white focus:border-golf outline-none text-sm font-semibold text-ink transition" />
+                        <input id="golf-pickup" type="text" value="" autocomplete="off" oninput="onAddressInput('golfPickup')"
+                          placeholder="Ví dụ: Quận Cầu Giấy, Hà Nội"
+                          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-teal-300 bg-golfbg/30 focus:bg-white focus:border-golf outline-none text-sm font-semibold text-ink placeholder:text-slate-400 placeholder:font-normal transition" />
                         <button type="button" onclick="addExtraGolfPickup()" title="Thêm điểm đón Golfer khác"
                           class="w-10 h-10 shrink-0 rounded-xl border border-teal-300 bg-golfbg hover:bg-golf text-golf hover:text-white font-extrabold text-lg flex items-center justify-center transition">
                           +
@@ -542,34 +543,12 @@
               </div>
             </div>
 
-            <!-- Datalist Presets -->
-            <datalist id="location-presets">
-              <option value="Sân bay Nội Bài (Ga T1/T2)"></option>
-              <option value="Phố cổ Hà Nội (Hoàn Kiếm)"></option>
-              <option value="Quận Cầu Giấy, Hà Nội"></option>
-              <option value="Quận Tây Hồ, Hà Nội"></option>
-              <option value="Quận Ba Đình, Hà Nội"></option>
-              <option value="Quận Đống Đa, Hà Nội"></option>
-              <option value="Quận Long Biên, Hà Nội"></option>
-              <option value="Quận Hai Bà Trưng, Hà Nội"></option>
-              <option value="Quận Thanh Xuân, Hà Nội"></option>
-              <option value="Quận Hoàng Mai, Hà Nội"></option>
-              <option value="Quận Hà Đông, Hà Nội"></option>
-              <option value="Ninh Bình (Tràng An / Tam Cốc)"></option>
-              <option value="Hạ Long (Bến tàu Tuần Châu)"></option>
-              <option value="Cát Bà (Bến phà Đồng Bài)"></option>
-              <option value="Tam Đảo (Vĩnh Phúc)"></option>
-              <option value="Mộc Châu (Sơn La)"></option>
-              <option value="Sa Pa (Lào Cai)"></option>
-              <option value="Hà Giang (TP. Hà Giang)"></option>
-            </datalist>
-
             <!-- ===== BẢN ĐỒ ĐO KM TỐI GIẢN, DỄ NHÌN ===== -->
             <div id="route-map-section" class="rounded-2xl border border-line overflow-hidden bg-white">
               <div class="px-3 py-2 bg-ice/70 border-b border-line flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span id="map-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                  <span id="map-live-summary" class="text-xs font-extrabold text-navy truncate">28 km đường bộ • ~40 phút</span>
+                  <span id="map-status-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+                  <span id="map-live-summary" class="text-xs font-extrabold text-navy truncate">Nhập Điểm đón &amp; Điểm trả để tự động đo km</span>
                   <span id="map-engine-badge" class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-500 border border-line">Miễn phí (OSRM)</span>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -622,13 +601,13 @@
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
                     <span id="price-label" class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Giá trọn gói</span>
-                    <span id="route-meta-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-navy border border-line">~28 km • 40 phút</span>
+                    <span id="route-meta-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-navy border border-line">Chờ nhập lộ trình</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-0.5">
-                    <span id="total-price-display" class="font-display text-2xl sm:text-3xl font-extrabold text-navy">200.000đ</span>
+                    <span id="total-price-display" class="font-display text-2xl sm:text-3xl font-extrabold text-navy">— đ</span>
                     <span id="original-price-display" class="hidden text-xs line-through text-slate-400 font-semibold"></span>
                   </div>
-                  <div id="price-subtitle" class="text-[11px] text-slate-600 font-medium">Đã gồm vé cổng sân bay &amp; 60p chờ miễn phí</div>
+                  <div id="price-subtitle" class="text-[11px] text-slate-600 font-medium">Nhập Điểm đón &amp; Điểm trả để xem giá trọn gói ngay</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="showToast('Đang mở Zalo BắcViệt Go để gửi báo giá nhanh...')" class="py-3 px-4 rounded-xl bg-white hover:bg-blue-50 text-navy border border-line font-bold text-xs transition">
@@ -1337,305 +1316,31 @@
       extraPickups: [],
       extraDropoffs: [],
       stops: [],
-      golfCourseId: 'brg',
+      golfCourseId: '',
       extraGolfPickups: [],
       extraGolfDropoffs: [],
-      golfers: 4,
-      golfBags: 4,
-      golfVehicle: '7',
-      activeGolfRegion: 'Tất cả',
-      golfSearchQuery: '',
-      showAllGolf: false,
-      customCoords: { pickup: null, dropoff: null, golfPickup: null },
-      isCustomPinRoute: false,
-      measuredExact: false,
-      measuredKm: 28,
-      measuredMinutes: 40,
-      pinMode: null,
-      mapCollapsed: false,
-      mapEngine: 'osm',
-      googleApiKey: '',
-      activeProvince: 'Tất cả',
-      activeCategory: 'Tất cả',
-      showAllDiscovery: false,
-      openFaqIndex: 0,
-      lastCode: '#BVG-2026-8868',
-      lastPriceText: '200.000đ'
-    };
-
-    let leafletMap = null;
-    let leafletRouteLayer = null;
-    let leafletMarkersLayer = null;
-    let googleMapObj = null;
-    let googleDirectionsService = null;
-    let googleDirectionsRenderer = null;
-    let mapUpdateTimer = null;
-    let toastTimer = null;
-    const geocodeCache = {};
-
-    // 3. TIỆN ÍCH CHUNG (SVG FALLBACK AN TOÀN, FORMAT, TOAST, MODAL)
-    function makeSvgFallback(bg, accent, label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${accent}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="680" cy="80" r="140" fill="rgba(255,255,255,0.08)"/><circle cx="120" cy="390" r="160" fill="rgba(255,255,255,0.06)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="700">${label}</text></svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    function handleImgError(img, type) {
-      if (!img) return;
-      img.onerror = null;
-      if (type === 'hero') {
-        img.src = makeSvgFallback('#0A4D94', '#1D6FD8', 'BắcViệt Go — Xe Đời Mới 24/7');
-      } else if (type === 'golf') {
-        img.src = makeSvgFallback('#0F766E', '#14B8A6', 'Thuê Xe Đi Đánh Golf VIP');
-      } else {
-        img.src = makeSvgFallback('#1D6FD8', '#0A4D94', 'Khám Phá Miền Bắc');
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function formatVND(amount) {
-      return Math.round(amount).toLocaleString('vi-VN') + 'đ';
-    }
-
-    function formatDuration(minutes) {
-      if (!minutes || minutes <= 0) return '—';
-      if (minutes < 60) return `${Math.round(minutes)} phút`;
-      const h = Math.floor(minutes / 60);
-      const m = Math.round(minutes % 60);
-      return m > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${h}h00`;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    }
-
-    // 4. BẢN ĐỒ ĐO KM (OPENSTREETMAP + OSRM & GOOGLE MAPS SWITCHER)
-    function haversineKm(a, b) {
-      const toRad = d => (d * Math.PI) / 180;
-      const R = 6371;
-      const dLat = toRad(b.lat - a.lat);
-      const dLng = toRad(b.lng - a.lng);
-      const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
-    }
-
-    function findKnownCoord(text) {
-      if (!text) return null;
-      const low = text.toLowerCase();
-      for (const c of GOLF_COURSES) {
-        const shortName = c.name.split('(')[0].trim().toLowerCase();
-        if (low.includes(shortName)) {
-          return { lat: c.lat, lng: c.lng, label: c.name };
-        }
-      }
-      const keys = Object.keys(KNOWN_COORDS).sort((a, b) => b.length - a.length);
-      for (const k of keys) {
-        if (low.includes(k)) return { ...KNOWN_COORDS[k] };
-      }
-      return null;
-    }
-
-    async function resolveCoord(text, customCoord) {
-      if (customCoord && typeof customCoord.lat === 'number') return customCoord;
-      const preset = findKnownCoord(text);
-      if (preset) return preset;
-      const clean = (text || '').trim();
-      if (!clean) return null;
-      if (geocodeCache[clean]) return geocodeCache[clean];
-
-      try {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=vn&q=${encodeURIComponent(clean + ', Việt Nam')}`;
-        const res = await fetch(url, { headers: { 'Accept-Language': 'vi' } });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.length > 0) {
-            const point = { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), label: clean };
-            geocodeCache[clean] = point;
-            return point;
-          }
-        }
-      } catch (err) {
-        // Fallback yên lặng về Hà Nội nếu mạng hạn chế
-      }
-      return { lat: 21.0285, lng: 105.8542, label: clean };
-    }
-
-    async function reverseGeocode(lat, lng) {
-      try {
-        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=16`;
-        const res = await fetch(url, { headers: { 'Accept-Language': 'vi' } });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.display_name) {
-            return data.display_name.split(',').slice(0, 3).join(', ').trim();
-          }
-        }
-      } catch (err) {
-        // Bỏ qua lỗi mạng
-      }
-      return `Vị trí ghim (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-    }
-
-    function initLeafletMap() {
-      const container = document.getElementById('leaflet-map');
-      if (!container || leafletMap) return;
-      if (typeof L === 'undefined') {
-        container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-slate-500 p-4 text-center">Bản đồ đang ngoại tuyến — Hệ thống vẫn tự động tính giá cước theo bảng giá chuẩn.</div>';
-        return;
-      }
-      try {
-        leafletMap = L.map('leaflet-map', { zoomControl: true, scrollWheelZoom: false }).setView([21.12, 105.83], 10);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 18,
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(leafletMap);
-        leafletRouteLayer = L.layerGroup().addTo(leafletMap);
-        leafletMarkersLayer = L.layerGroup().addTo(leafletMap);
-
-        leafletMap.on('click', async (e) => {
-          if (!state.pinMode) return;
-          const mode = state.pinMode;
-          setPinMode(null);
-          await applyPinnedPoint(mode, e.latlng.lat, e.latlng.lng);
-        });
-      } catch (err) {
-        console.warn('Khởi tạo bản đồ fallback:', err);
-      }
-    }
-
-    function setPinMode(mode) {
-      state.pinMode = state.pinMode === mode ? null : mode;
-      const banner = document.getElementById('pin-mode-banner');
-      const text = document.getElementById('pin-mode-text');
-      const btnP = document.getElementById('pin-pickup-btn');
-      const btnD = document.getElementById('pin-dropoff-btn');
-
-      if (btnP) {
-        btnP.classList.toggle('bg-azure', state.pinMode === 'pickup');
-        btnP.classList.toggle('text-white', state.pinMode === 'pickup');
-      }
-      if (btnD) {
-        btnD.classList.toggle('bg-navy', state.pinMode === 'dropoff');
-        btnD.classList.toggle('text-white', state.pinMode === 'dropoff');
-      }
-
-      if (state.pinMode) {
-        if (state.mapCollapsed) toggleMapPanel();
-        if (banner) banner.classList.remove('hidden');
-        if (text) {
-          text.textContent = state.pinMode === 'pickup'
-            ? 'Bấm trực tiếp lên bản đồ để chọn ĐIỂM ĐÓN (A)...'
-            : 'Bấm trực tiếp lên bản đồ để chọn ĐIỂM TRẢ (B)...';
-        }
-      } else if (banner) {
-        banner.classList.add('hidden');
-      }
-    }
-
-    async function applyPinnedPoint(mode, lat, lng) {
-      const summaryEl = document.getElementById('map-live-summary');
-      if (summaryEl) summaryEl.textContent = 'Đang lấy địa chỉ điểm ghim...';
-      const label = await reverseGeocode(lat, lng);
-
-      if (mode === 'pickup') {
-        if (state.formTab === 'golf') {
-          const el = document.getElementById('golf-pickup');
-          if (el) el.value = label;
-          state.customCoords.golfPickup = { lat, lng, label };
-        } else {
-          const el = document.getElementById('pickup-input');
-          if (el) el.value = label;
-          state.customCoords.pickup = { lat, lng, label };
-        }
-      } else if (mode === 'dropoff' && state.formTab !== 'golf') {
-        const el = document.getElementById('dropoff-input');
-        if (el) el.value = label;
-        state.customCoords.dropoff = { lat, lng, label };
-      }
-
-      state.isCustomPinRoute = true;
-      state.measuredExact = false;
-      showToast(`Đã ghim ${mode === 'pickup' ? 'điểm đón' : 'điểm trả'}: ${label}`);
-      scheduleMapUpdate(true);
-    }
-
-    function toggleMapPanel() {
-      state.mapCollapsed = !state.mapCollapsed;
-      const body = document.getElementById('map-body');
-      const btn = document.getElementById('toggle-map-btn');
-      if (body) body.classList.toggle('hidden', state.mapCollapsed);
-      if (btn) btn.textContent = state.mapCollapsed ? 'Mở bản đồ' : 'Thu gọn';
-      if (!state.mapCollapsed && leafletMap) {
-        setTimeout(() => leafletMap.invalidateSize(false), 120);
-      }
-    }
-
-    function onAddressInput(field) {
-      state.customCoords[field] = null;
-      state.isCustomPinRoute = false;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(false);
-    }
-
-    function onGolfCourseChange() {
-      const sel = document.getElementById('golf-course');
-      if (sel) state.golfCourseId = sel.value;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    function scheduleMapUpdate(immediate = false) {
-      clearTimeout(mapUpdateTimer);
-      if (state.formTab === 'monthly') return;
-      mapUpdateTimer = setTimeout(() => updateRouteOnMap(), immediate ? 80 : 550);
-    }
-
+// ... existing code ... -->
     async function collectWaypoints() {
       const points = [];
       if (state.formTab === 'golf') {
-        const pickupText = (document.getElementById('golf-pickup') || {}).value || '';
-        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
+        const pickupText = ((document.getElementById('golf-pickup') || {}).value || '').trim();
+        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || null;
         const validGolfPickups = state.extraGolfPickups.filter(s => s.trim().length > 0);
         const validGolfDropoffs = state.extraGolfDropoffs.filter(s => s.trim().length > 0);
 
-        const p1 = await resolveCoord(pickupText, state.customCoords.golfPickup);
-        if (p1) points.push({ ...p1, tag: validGolfPickups.length > 0 ? 'A1' : 'A' });
+        if (pickupText || state.customCoords.golfPickup) {
+          const p1 = await resolveCoord(pickupText, state.customCoords.golfPickup);
+          if (p1) points.push({ ...p1, tag: validGolfPickups.length > 0 ? 'A1' : 'A' });
+        }
 
         for (let i = 0; i < validGolfPickups.length; i++) {
           const pg = await resolveCoord(validGolfPickups[i], null);
           if (pg) points.push({ ...pg, tag: 'A' + (i + 2) });
         }
 
-        points.push({ lat: course.lat, lng: course.lng, label: course.name, tag: '⛳' });
+        if (course) {
+          points.push({ lat: course.lat, lng: course.lng, label: course.name, tag: '⛳' });
+        }
 
         for (let i = 0; i < validGolfDropoffs.length; i++) {
           const pdg = await resolveCoord(validGolfDropoffs[i], null);
@@ -1643,1348 +1348,105 @@
         }
         return points;
       }
-
-      const pickupText = (document.getElementById('pickup-input') || {}).value || '';
-      const dropoffText = (document.getElementById('dropoff-input') || {}).value || '';
-      const validExtraPickups = state.extraPickups.filter(s => s.trim().length > 0);
-      const validExtraDropoffs = state.extraDropoffs.filter(s => s.trim().length > 0);
-
-      const pStart = await resolveCoord(pickupText, state.customCoords.pickup);
-      if (pStart) points.push({ ...pStart, tag: validExtraPickups.length > 0 ? 'A1' : 'A' });
-
-      for (let i = 0; i < validExtraPickups.length; i++) {
-        const pe = await resolveCoord(validExtraPickups[i], null);
-        if (pe) points.push({ ...pe, tag: 'A' + (i + 2) });
-      }
-
-      if (state.formTab === 'province') {
-        const validStops = state.stops.filter(s => s.trim().length > 0);
-        for (let i = 0; i < validStops.length; i++) {
-          const ps = await resolveCoord(validStops[i], null);
-          if (ps) points.push({ ...ps, tag: String(i + 1) });
-        }
-      }
-
-      const pEnd = await resolveCoord(dropoffText, state.customCoords.dropoff);
-      if (pEnd) points.push({ ...pEnd, tag: validExtraDropoffs.length > 0 ? 'B1' : 'B' });
-
-      for (let i = 0; i < validExtraDropoffs.length; i++) {
-        const pd = await resolveCoord(validExtraDropoffs[i], null);
-        if (pd) points.push({ ...pd, tag: 'B' + (i + 2) });
-      }
-      return points;
-    }
-
-    async function updateRouteOnMap() {
-      const summaryEl = document.getElementById('map-live-summary');
-      const dotEl = document.getElementById('map-status-dot');
-      if (summaryEl) summaryEl.textContent = 'Đang đo tuyến đường bộ...';
-      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-
-      const waypoints = await collectWaypoints();
-      if (waypoints.length < 2) {
-        if (summaryEl) summaryEl.textContent = 'Nhập đủ Điểm đón và Điểm trả để đo km';
-        return;
-      }
-
-      if (state.mapEngine === 'google' && googleDirectionsService && googleDirectionsRenderer) {
-        drawGoogleRoute(waypoints);
-        return;
-      }
-
-      let totalKm = 0;
-      let totalMin = 0;
-      let routeCoords = null;
-      let isDashed = false;
-
-      try {
-        const coordStr = waypoints.map(w => `${w.lng},${w.lat}`).join(';');
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 4500);
-        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`, {
-          signal: controller.signal
-        });
-        clearTimeout(tid);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.routes && data.routes.length > 0) {
-            const route = data.routes[0];
-            totalKm = Math.max(1, Math.round(route.distance / 1000));
-            totalMin = Math.max(5, Math.round(route.duration / 60));
-            routeCoords = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
-          }
-        }
-      } catch (err) {
-        // Fallback sang ước tính đường bộ Haversine
-      }
-
-      if (!routeCoords) {
-        isDashed = true;
-        routeCoords = waypoints.map(w => [w.lat, w.lng]);
-        let straight = 0;
-        for (let i = 0; i < waypoints.length - 1; i++) {
-          straight += haversineKm(waypoints[i], waypoints[i + 1]);
-        }
-        totalKm = Math.max(2, Math.round(straight * 1.24));
-        totalMin = Math.max(10, Math.round((totalKm / 48) * 60));
-      }
-
-      state.measuredKm = totalKm;
-      state.measuredMinutes = totalMin;
-      state.measuredExact = true;
-
-      drawLeafletRoute(waypoints, routeCoords, isDashed);
-      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-      if (summaryEl) {
-        summaryEl.textContent = `${totalKm} km đường bộ • ~${formatDuration(totalMin)}${isDashed ? ' (ước tính)' : ''}`;
-      }
-      recalculatePrice();
-    }
-
-    function drawLeafletRoute(waypoints, latlngs, isDashed) {
-      if (!leafletMap || !leafletRouteLayer || !leafletMarkersLayer) return;
-      leafletMap.invalidateSize(false);
-      leafletRouteLayer.clearLayers();
-      leafletMarkersLayer.clearLayers();
-
-      const lineColor = state.formTab === 'golf' ? '#0F766E' : '#1D6FD8';
-      const poly = L.polyline(latlngs, {
-        color: lineColor,
-        weight: 4.5,
-        opacity: 0.9,
-        dashArray: isDashed ? '8, 8' : null
-      }).addTo(leafletRouteLayer);
-
-      waypoints.forEach((wp, idx) => {
-        const isPickup = wp.tag.startsWith('A');
-        const isDropoff = wp.tag.startsWith('B') || wp.tag === '⛳';
-        const bg = isPickup
-          ? (idx === 0 ? '#1D6FD8' : '#2563EB')
-          : (isDropoff ? (state.formTab === 'golf' ? '#0F766E' : '#0A4D94') : '#F59E0B');
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="bvg-pin" style="background:${bg}">${escapeHtml(wp.tag)}</div>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14]
-        });
-        L.marker([wp.lat, wp.lng], { icon })
-          .bindPopup(`<strong>${escapeHtml(wp.tag)}:</strong> ${escapeHtml(wp.label)}`)
-          .addTo(leafletMarkersLayer);
-      });
-
-      try {
-        leafletMap.fitBounds(poly.getBounds(), { padding: [26, 26], maxZoom: 13 });
-      } catch (e) {
-        // Bỏ qua nếu trùng tọa độ
-      }
-    }
-
+// ... existing code ... -->
     function openExternalGoogleMaps() {
-      const origin = state.formTab === 'golf'
+      const origin = (state.formTab === 'golf'
         ? (document.getElementById('golf-pickup') || {}).value || ''
-        : (document.getElementById('pickup-input') || {}).value || '';
-      const mainDest = state.formTab === 'golf'
-        ? (GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0]).name
-        : (document.getElementById('dropoff-input') || {}).value || '';
-      const extraP = state.formTab === 'golf'
-        ? state.extraGolfPickups.filter(s => s.trim())
-        : state.extraPickups.filter(s => s.trim());
-      const extraD = state.formTab === 'golf'
-        ? state.extraGolfDropoffs.filter(s => s.trim())
-        : state.extraDropoffs.filter(s => s.trim());
-      const activeStops = state.formTab === 'province' ? state.stops.filter(s => s.trim()) : [];
-
-      const finalDest = extraD.length > 0 ? extraD[extraD.length - 1] : mainDest;
-      const midDropoffs = extraD.length > 0 ? [mainDest, ...extraD.slice(0, -1)] : [];
-      const allMidpoints = [...extraP, ...activeStops, ...midDropoffs];
-
-      let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(finalDest)}&travelmode=driving`;
-      if (allMidpoints.length > 0) {
-        url += `&waypoints=${encodeURIComponent(allMidpoints.join('|'))}`;
-      }
-      window.open(url, '_blank', 'noopener');
-    }
-
-    function applyGoogleMapsKey() {
-      const keyEl = document.getElementById('gmaps-api-key-input');
-      const key = keyEl ? keyEl.value.trim() : '';
-      if (!key) {
-        showToast('Vui lòng nhập Google Maps API Key trước khi kích hoạt.');
-        return;
-      }
-      state.googleApiKey = key;
-      closeModal('gmaps-modal');
-      showToast('Đang tải Google Maps API...');
-
-      if (window.google && window.google.maps) {
-        activateGoogleMapView();
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&language=vi`;
-      script.async = true;
-      script.onload = () => activateGoogleMapView();
-      script.onerror = () => {
-        showToast('Không tải được Google Maps API Key này. Đã tự động giữ bản đồ miễn phí.');
-        resetToFreeMap();
-      };
-      document.head.appendChild(script);
-    }
-
-    function activateGoogleMapView() {
-      try {
-        state.mapEngine = 'google';
-        const lEl = document.getElementById('leaflet-map');
-        const gEl = document.getElementById('google-map-canvas');
-        if (lEl) lEl.classList.add('hidden');
-        if (gEl) gEl.classList.remove('hidden');
-
-        if (!googleMapObj && gEl) {
-          googleMapObj = new google.maps.Map(gEl, {
-            center: { lat: 21.05, lng: 105.82 },
-            zoom: 11,
-            mapTypeControl: false,
-            streetViewControl: false
-          });
-          googleMapObj.addListener('click', async (e) => {
-            if (!state.pinMode) return;
-            const mode = state.pinMode;
-            setPinMode(null);
-            await applyPinnedPoint(mode, e.latLng.lat(), e.latLng.lng());
-          });
-          googleDirectionsService = new google.maps.DirectionsService();
-          googleDirectionsRenderer = new google.maps.DirectionsRenderer({ map: googleMapObj });
-        }
-
-        const badge = document.getElementById('map-engine-badge');
-        const curMode = document.getElementById('gmaps-current-mode');
-        if (badge) badge.textContent = 'Google Maps API';
-        if (curMode) curMode.textContent = 'Google Maps Chính Hãng';
-        showToast('Đã kích hoạt Google Maps chính hãng!');
-        scheduleMapUpdate(true);
-      } catch (err) {
-        resetToFreeMap();
-      }
-    }
-
-    function drawGoogleRoute(waypoints) {
-      const origin = new google.maps.LatLng(waypoints[0].lat, waypoints[0].lng);
-      const destination = new google.maps.LatLng(waypoints[waypoints.length - 1].lat, waypoints[waypoints.length - 1].lng);
-      const mids = waypoints.slice(1, -1).map(w => ({
-        location: new google.maps.LatLng(w.lat, w.lng),
-        stopover: true
-      }));
-
-      googleDirectionsService.route({
-        origin,
-        destination,
-        waypoints: mids,
-        travelMode: google.maps.TravelMode.DRIVING
-      }, (result, status) => {
-        if (status === 'OK' && result.routes[0]) {
-          googleDirectionsRenderer.setDirections(result);
-          let distM = 0;
-          let durS = 0;
-          result.routes[0].legs.forEach(leg => {
-            distM += leg.distance.value;
-            durS += leg.duration.value;
-          });
-          state.measuredKm = Math.max(1, Math.round(distM / 1000));
-          state.measuredMinutes = Math.max(5, Math.round(durS / 60));
-          state.measuredExact = true;
-          const dot = document.getElementById('map-status-dot');
-          const sum = document.getElementById('map-live-summary');
-          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-          if (sum) sum.textContent = `${state.measuredKm} km (Google Maps) • ~${formatDuration(state.measuredMinutes)}`;
-          recalculatePrice();
-        } else {
-          showToast('Google Maps không đo được tuyến này, vui lòng kiểm tra quyền Directions API.');
-        }
-      });
-    }
-
-    function resetToFreeMap() {
-      state.mapEngine = 'osm';
-      const gEl = document.getElementById('google-map-canvas');
-      const lEl = document.getElementById('leaflet-map');
-      const badge = document.getElementById('map-engine-badge');
-      const curMode = document.getElementById('gmaps-current-mode');
-      if (gEl) gEl.classList.add('hidden');
-      if (lEl) lEl.classList.remove('hidden');
-      if (badge) badge.textContent = 'Miễn phí (OSRM)';
-      if (curMode) curMode.textContent = 'Miễn phí 0đ (OpenStreetMap + OSRM)';
-      closeModal('gmaps-modal');
-      if (leafletMap) setTimeout(() => leafletMap.invalidateSize(false), 100);
-      scheduleMapUpdate(true);
-      showToast('Đang sử dụng bản đồ đo km miễn phí (OpenStreetMap + OSRM).');
-    }
-
-    // 5. FORM 4-TAB SWITCHING & ĐIỂM ĐÓN / TRẢ / GHÉ
-    function setFormTab(tab) {
-      state.formTab = tab;
-      state.measuredExact = false;
-      ['airport', 'province', 'golf', 'monthly'].forEach(t => {
-        const btn = document.getElementById('ftab-' + t);
-        if (!btn) return;
-        if (t === tab) {
-          btn.className = t === 'golf'
-            ? 'py-2.5 px-2 rounded-2xl text-xs font-bold transition bg-golf text-white shadow-sm'
-            : 'py-2.5 px-2 rounded-2xl text-xs font-bold transition bg-navy text-white shadow-sm';
-        } else {
-          btn.className = t === 'golf'
-            ? 'py-2.5 px-2 rounded-2xl text-xs font-bold transition text-golf hover:bg-white'
-            : 'py-2.5 px-2 rounded-2xl text-xs font-bold transition text-slate-600 hover:bg-white';
-        }
-      });
-
-      const std = document.getElementById('fpanel-standard');
-      const golf = document.getElementById('fpanel-golf');
-      const monthly = document.getElementById('fpanel-monthly');
-      const stopsWrap = document.getElementById('stops-wrapper');
-      const mapSec = document.getElementById('route-map-section');
-      const pinDropoffBtn = document.getElementById('pin-dropoff-btn');
-      const submitText = document.getElementById('submit-btn-text');
-
-      if (std) std.classList.add('hidden');
-      if (golf) golf.classList.add('hidden');
-      if (monthly) monthly.classList.add('hidden');
-      setPinMode(null);
-
-      if (tab === 'airport' || tab === 'province') {
-        if (std) std.classList.remove('hidden');
-        if (mapSec) mapSec.classList.remove('hidden');
-        if (pinDropoffBtn) pinDropoffBtn.classList.remove('hidden');
-        const p = document.getElementById('pickup-input');
-        const d = document.getElementById('dropoff-input');
-        if (tab === 'airport') {
-          if (stopsWrap) stopsWrap.classList.add('hidden');
-          if (p && d && !p.value.includes('Nội Bài') && !d.value.includes('Nội Bài')) {
-            p.value = 'Sân bay Nội Bài (Ga T1/T2)';
-            d.value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
-          }
-          const rt = document.getElementById('opt-roundtrip');
-          if (rt) rt.checked = false;
-        } else {
-          if (stopsWrap) stopsWrap.classList.remove('hidden');
-          if (p && d && (d.value.includes('Hà Nội') || d.value.includes('Nội Bài'))) {
-            p.value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
-            d.value = 'Ninh Bình (Tràng An / Tam Cốc)';
-          }
-        }
-        if (submitText) submitText.textContent = 'Đặt giữ xe ngay →';
-      } else if (tab === 'golf') {
-        if (golf) golf.classList.remove('hidden');
-        if (mapSec) mapSec.classList.remove('hidden');
-        if (pinDropoffBtn) pinDropoffBtn.classList.add('hidden');
-        if (submitText) submitText.textContent = 'Đặt xe đi Golf →';
-      } else if (tab === 'monthly') {
-        if (monthly) monthly.classList.remove('hidden');
-        if (mapSec) mapSec.classList.add('hidden');
-        if (submitText) submitText.textContent = 'Nhận báo giá ngay →';
-      }
-
-      if (tab !== 'monthly') {
-        if (leafletMap) {
-          leafletMap.invalidateSize(false);
-          setTimeout(() => leafletMap.invalidateSize(false), 140);
-        }
-        scheduleMapUpdate(true);
-      }
-      recalculatePrice();
-    }
-
-    function swapLocations() {
-      const p = document.getElementById('pickup-input');
-      const d = document.getElementById('dropoff-input');
-      if (!p || !d) return;
-      [p.value, d.value] = [d.value, p.value];
-      [state.customCoords.pickup, state.customCoords.dropoff] = [state.customCoords.dropoff, state.customCoords.pickup];
-      [state.extraPickups, state.extraDropoffs] = [state.extraDropoffs, state.extraPickups];
-      state.measuredExact = false;
-      renderExtraPickups();
-      renderExtraDropoffs();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    // Điểm đón thêm (Tab Sân bay & Đi tỉnh)
-    function addExtraPickup(val = '') {
-      if (state.extraPickups.length >= 3) {
-        showToast('Tối đa 4 điểm đón trực tuyến. Đoàn đông hơn vui lòng gọi 0777 888 247.');
-        return;
-      }
-      state.extraPickups.push(val);
-      renderExtraPickups();
-      recalculatePrice();
-      if (val) scheduleMapUpdate(false);
-    }
-
-    function updateExtraPickup(i, v) {
-      state.extraPickups[i] = v;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(false);
-    }
-
-    function removeExtraPickup(i) {
-      state.extraPickups.splice(i, 1);
-      state.measuredExact = false;
-      renderExtraPickups();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    function renderExtraPickups() {
-      const wrap = document.getElementById('extra-pickups-wrapper');
-      const list = document.getElementById('extra-pickups-list');
-      if (!wrap || !list) return;
-      if (state.extraPickups.length === 0) {
-        wrap.classList.add('hidden');
-        list.innerHTML = '';
-        return;
-      }
-      wrap.classList.remove('hidden');
+        : (document.getElementById('pickup-input') || {}).value || '').trim();
+      const selectedGolf = GOLF_COURSES.find(c => c.id === state.golfCourseId) || null;
+      const mainDest = (state.formTab === 'golf'
+        ? (selectedGolf ? selectedGolf.name : '')
+        : (document.getElementById('dropoff-input') || {}).value || '').trim();
+      if (!origin || !mainDest) {
+// ... existing code ... -->
       list.innerHTML = state.extraPickups.map((p, i) => `
         <div class="flex items-center gap-1.5">
           <span class="px-2 h-9 rounded-xl bg-blue-50 text-azure border border-blue-200 text-[11px] font-bold flex items-center justify-center shrink-0">Đón ${i + 2}</span>
-          <input type="text" list="location-presets" value="${escapeHtml(p)}" oninput="updateExtraPickup(${i}, this.value)" placeholder="Nhập địa chỉ đón thêm..."
-            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-white text-xs sm:text-sm font-medium outline-none focus:border-azure" />
+          <input type="text" autocomplete="off" value="${escapeHtml(p)}" oninput="updateExtraPickup(${i}, this.value)" placeholder="Ví dụ: Quận Cầu Giấy, Hà Nội"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-white text-xs sm:text-sm font-medium placeholder:text-slate-400 placeholder:font-normal outline-none focus:border-azure" />
           <button type="button" onclick="removeExtraPickup(${i})" title="Xóa điểm đón này" class="w-9 h-9 rounded-xl bg-ice hover:bg-red-50 border border-line text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
-
-    // Điểm trả thêm (Tab Sân bay & Đi tỉnh)
-    function addExtraDropoff(val = '') {
-      if (state.extraDropoffs.length >= 3) {
-        showToast('Tối đa 4 điểm trả trực tuyến. Lộ trình nhiều điểm hơn vui lòng gọi 0777 888 247.');
-        return;
-      }
-      state.extraDropoffs.push(val);
-      renderExtraDropoffs();
-      recalculatePrice();
-      if (val) scheduleMapUpdate(false);
-    }
-
-    function updateExtraDropoff(i, v) {
-      state.extraDropoffs[i] = v;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(false);
-    }
-
-    function removeExtraDropoff(i) {
-      state.extraDropoffs.splice(i, 1);
-      state.measuredExact = false;
-      renderExtraDropoffs();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    function renderExtraDropoffs() {
-      const wrap = document.getElementById('extra-dropoffs-wrapper');
-      const list = document.getElementById('extra-dropoffs-list');
-      if (!wrap || !list) return;
-      if (state.extraDropoffs.length === 0) {
-        wrap.classList.add('hidden');
-        list.innerHTML = '';
-        return;
-      }
-      wrap.classList.remove('hidden');
+// ... existing code ... -->
       list.innerHTML = state.extraDropoffs.map((d, i) => `
         <div class="flex items-center gap-1.5">
           <span class="px-2 h-9 rounded-xl bg-ice text-navy border border-line text-[11px] font-bold flex items-center justify-center shrink-0">Trả ${i + 2}</span>
-          <input type="text" list="location-presets" value="${escapeHtml(d)}" oninput="updateExtraDropoff(${i}, this.value)" placeholder="Nhập địa chỉ trả khách tiếp theo..."
-            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-white text-xs sm:text-sm font-medium outline-none focus:border-navy" />
+          <input type="text" autocomplete="off" value="${escapeHtml(d)}" oninput="updateExtraDropoff(${i}, this.value)" placeholder="Ví dụ: Quận Hoàn Kiếm, Hà Nội"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-line bg-white text-xs sm:text-sm font-medium placeholder:text-slate-400 placeholder:font-normal outline-none focus:border-navy" />
           <button type="button" onclick="removeExtraDropoff(${i})" title="Xóa điểm trả này" class="w-9 h-9 rounded-xl bg-ice hover:bg-red-50 border border-line text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
-
-    // Điểm đón Golfer thêm (Tab Golf)
-    function addExtraGolfPickup(val = '') {
-      if (state.extraGolfPickups.length >= 3) {
-        showToast('Tối đa 4 điểm đón Golfer trực tuyến. Đoàn lớn vui lòng gọi 0777 888 247.');
-        return;
-      }
-      state.extraGolfPickups.push(val);
-      renderExtraGolfPickups();
-      recalculatePrice();
-      if (val) scheduleMapUpdate(false);
-    }
-
-    function updateExtraGolfPickup(i, v) {
-      state.extraGolfPickups[i] = v;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(false);
-    }
-
-    function removeExtraGolfPickup(i) {
-      state.extraGolfPickups.splice(i, 1);
-      state.measuredExact = false;
-      renderExtraGolfPickups();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    function renderExtraGolfPickups() {
-      const wrap = document.getElementById('extra-golf-pickups-wrapper');
-      const list = document.getElementById('extra-golf-pickups-list');
-      if (!wrap || !list) return;
-      if (state.extraGolfPickups.length === 0) {
-        wrap.classList.add('hidden');
-        list.innerHTML = '';
-        return;
-      }
-      wrap.classList.remove('hidden');
+// ... existing code ... -->
       list.innerHTML = state.extraGolfPickups.map((p, i) => `
         <div class="flex items-center gap-1.5">
           <span class="px-2 h-9 rounded-xl bg-golfbg text-golf border border-teal-200 text-[11px] font-bold flex items-center justify-center shrink-0">Đón ${i + 2}</span>
-          <input type="text" list="location-presets" value="${escapeHtml(p)}" oninput="updateExtraGolfPickup(${i}, this.value)" placeholder="Nhập địa chỉ đón Golfer tiếp theo..."
-            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm font-medium outline-none focus:border-golf" />
+          <input type="text" autocomplete="off" value="${escapeHtml(p)}" oninput="updateExtraGolfPickup(${i}, this.value)" placeholder="Ví dụ: Quận Tây Hồ, Hà Nội"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm font-medium placeholder:text-slate-400 placeholder:font-normal outline-none focus:border-golf" />
           <button type="button" onclick="removeExtraGolfPickup(${i})" title="Xóa điểm đón này" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 border border-teal-200 text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
-
-    // Điểm trả thêm (Tab Golf)
-    function addExtraGolfDropoff(val = '') {
-      if (state.extraGolfDropoffs.length >= 3) {
-        showToast('Tối đa 4 điểm trả trực tuyến. Lịch trình dài hơn vui lòng gọi 0777 888 247.');
-        return;
-      }
-      state.extraGolfDropoffs.push(val);
-      renderExtraGolfDropoffs();
-      recalculatePrice();
-      if (val) scheduleMapUpdate(false);
-    }
-
-    function updateExtraGolfDropoff(i, v) {
-      state.extraGolfDropoffs[i] = v;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(false);
-    }
-
-    function removeExtraGolfDropoff(i) {
-      state.extraGolfDropoffs.splice(i, 1);
-      state.measuredExact = false;
-      renderExtraGolfDropoffs();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    function renderExtraGolfDropoffs() {
-      const wrap = document.getElementById('extra-golf-dropoffs-wrapper');
-      const list = document.getElementById('extra-golf-dropoffs-list');
-      if (!wrap || !list) return;
-      if (state.extraGolfDropoffs.length === 0) {
-        wrap.classList.add('hidden');
-        list.innerHTML = '';
-        return;
-      }
-      wrap.classList.remove('hidden');
+// ... existing code ... -->
       list.innerHTML = state.extraGolfDropoffs.map((d, i) => `
         <div class="flex items-center gap-1.5">
           <span class="px-2 h-9 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center shrink-0">Trả ${i + 2}</span>
-          <input type="text" list="location-presets" value="${escapeHtml(d)}" oninput="updateExtraGolfDropoff(${i}, this.value)" placeholder="Nhập nhà hàng, khách sạn tiếp theo..."
-            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm font-medium outline-none focus:border-golf" />
+          <input type="text" autocomplete="off" value="${escapeHtml(d)}" oninput="updateExtraGolfDropoff(${i}, this.value)" placeholder="Ví dụ: Nhà hàng / Khách sạn sau đánh Golf"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm font-medium placeholder:text-slate-400 placeholder:font-normal outline-none focus:border-golf" />
           <button type="button" onclick="removeExtraGolfDropoff(${i})" title="Xóa điểm trả này" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 border border-teal-200 text-slate-400 hover:text-red-500 hover:border-red-200 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
-
-    // Điểm ghé tham quan / ăn uống (Tab Đi tỉnh / Tour)
-    function addStop(val = '') {
-      if (state.stops.length >= 4) {
-        showToast('Tối đa 4 điểm ghé dọc đường trên form. Lịch trình dài hơn vui lòng gọi 0777 888 247.');
-        return;
-      }
-      state.stops.push(val);
-      renderStops();
-      recalculatePrice();
-      if (val) scheduleMapUpdate(false);
-    }
-
-    function updateStop(i, v) {
-      state.stops[i] = v;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(false);
-    }
-
-    function removeStop(i) {
-      state.stops.splice(i, 1);
-      state.measuredExact = false;
-      renderStops();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    }
-
-    function renderStops() {
-      const list = document.getElementById('stops-list');
-      if (!list) return;
-      if (state.stops.length === 0) {
-        list.innerHTML = '';
-        return;
-      }
+// ... existing code ... -->
       list.innerHTML = state.stops.map((s, i) => `
         <div class="flex items-center gap-1.5">
           <span class="px-2 h-9 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold flex items-center justify-center shrink-0">Ghé ${i + 1}</span>
-          <input type="text" list="location-presets" value="${escapeHtml(s)}" oninput="updateStop(${i}, this.value)" placeholder="Nhập điểm tham quan, quán ăn muốn ghé..."
-            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs sm:text-sm font-medium outline-none focus:border-amber-400" />
+          <input type="text" autocomplete="off" value="${escapeHtml(s)}" oninput="updateStop(${i}, this.value)" placeholder="Ví dụ: Hang Múa / Quán ăn đặc sản dọc đường"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs sm:text-sm font-medium placeholder:text-slate-400 placeholder:font-normal outline-none focus:border-amber-400" />
           <button type="button" onclick="removeStop(${i})" title="Xóa điểm ghé" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 border border-line text-slate-400 hover:text-red-500 text-xs flex items-center justify-center shrink-0 transition">✕</button>
         </div>
       `).join('');
     }
-
-    // 6. CHỌN XE, SỐ KHÁCH / VALI / GOLFER & TÍNH GIÁ ĐỒNG BỘ
-    function selectVehicle(v) {
-      state.vehicle = String(v);
-      const sel = document.getElementById('vehicle-select');
-      if (sel && sel.value !== state.vehicle) sel.value = state.vehicle;
-      checkLuggageCapacity();
-      recalculatePrice();
-    }
-
-    function adjustCount(field, delta) {
-      if (field === 'passengers') {
-        state.passengers = Math.max(1, Math.min(16, state.passengers + delta));
-        const el = document.getElementById('passengers-val');
-        if (el) el.textContent = state.passengers;
-      } else if (field === 'luggage') {
-        state.luggage = Math.max(0, Math.min(16, state.luggage + delta));
-        const el = document.getElementById('luggage-val');
-        if (el) el.textContent = state.luggage;
-      }
-      checkLuggageCapacity();
-      recalculatePrice();
-    }
-
-    function checkLuggageCapacity() {
-      const warn = document.getElementById('luggage-warning');
-      if (!warn) return;
-      const p = state.passengers;
-      const l = state.luggage;
-      let suggested = null;
-      let reason = '';
-
-      if (state.vehicle === '4' && (p > 4 || l > 2)) {
-        suggested = (p > 6 || l > 5) ? '16' : '7';
-        reason = `Xe 4 chỗ chỉ chở tối đa 4 khách & 2 vali 24". Với ${p} khách + ${l} vali, bạn nên chuyển sang ${suggested === '16' ? 'Xe 16 chỗ' : 'Xe 7 chỗ MPV / Carnival'}.`;
-      } else if (state.vehicle === '7' && (p > 6 || l > 5)) {
-        suggested = '16';
-        reason = `Xe 7 chỗ chở thoải mái tối đa 6 khách & 5 vali. Với ${p} khách + ${l} vali, bạn nên chọn Xe 16 chỗ Solati để rộng cốp.`;
-      } else if (state.vehicle === '9' && (p > 10 || l > 8)) {
-        suggested = '16';
-        reason = `Limousine VIP phù hợp tối đa 9–10 khách & 8 vali. Đoàn lớn hơn nên chọn Xe 16 chỗ.`;
-      }
-
-      if (suggested) {
-        warn.classList.remove('hidden');
-        warn.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><span>⚠️ ${reason}</span><button type="button" onclick="selectVehicle('${suggested}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shrink-0">Đổi ngay</button></div>`;
-      } else {
-        warn.classList.add('hidden');
-        warn.innerHTML = '';
-      }
-    }
-
-    function selectGolfVehicle(v) {
-      state.golfVehicle = String(v);
-      const sel = document.getElementById('golf-vehicle');
-      if (sel && sel.value !== state.golfVehicle) sel.value = state.golfVehicle;
-      checkGolfCapacity();
-      recalculatePrice();
-    }
-
-    function adjustGolfCount(field, delta) {
-      if (field === 'golfers') {
-        state.golfers = Math.max(1, Math.min(15, state.golfers + delta));
-        const el = document.getElementById('golfers-val');
-        if (el) el.textContent = state.golfers;
-      } else if (field === 'golfBags') {
-        state.golfBags = Math.max(1, Math.min(12, state.golfBags + delta));
-        const el = document.getElementById('golfbags-val');
-        if (el) el.textContent = state.golfBags;
-      }
-      checkGolfCapacity();
-      recalculatePrice();
-    }
-
-    function checkGolfCapacity() {
-      const warn = document.getElementById('golf-capacity-warning');
-      if (!warn) return;
-      const g = state.golfers;
-      const b = state.golfBags;
-      let suggested = null;
-      let msg = '';
-
-      if (state.golfVehicle === '4' && (g > 3 || b > 2)) {
-        suggested = b > 4 || g > 6 ? '16' : '7';
-        msg = `Sedan 4 chỗ chỉ chứa tối đa 2 bộ gậy Golf. Với ${g} Golfer + ${b} bộ gậy, bạn nên chọn ${suggested === '16' ? 'Xe 16 chỗ Solati' : 'Kia Carnival / SUV 7 chỗ'}.`;
-      } else if (state.golfVehicle === '7' && (g > 6 || b > 4)) {
-        suggested = b > 6 || g > 8 ? '16' : '9';
-        msg = `Xe 7 chỗ chứa đẹp nhất 4 bộ gậy Golf. Với ${g} Golfer + ${b} bộ gậy, nên nâng lên ${suggested === '16' ? 'Xe 16 chỗ Solati' : 'Limousine VIP'}.`;
-      } else if (state.golfVehicle === '9' && (g > 9 || b > 6)) {
-        suggested = '16';
-        msg = `Limousine VIP chứa tối đa 6 bộ gậy. Với ${b} bộ gậy, nên chọn Xe 16 chỗ Solati.`;
-      }
-
-      if (suggested) {
-        warn.classList.remove('hidden');
-        warn.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><span>⛳ ${msg}</span><button type="button" onclick="selectGolfVehicle('${suggested}')" class="px-2.5 py-1 rounded-lg bg-golf hover:bg-navy text-white text-[11px] font-bold shrink-0">Đổi xe phù hợp</button></div>`;
-      } else {
-        warn.classList.add('hidden');
-        warn.innerHTML = '';
-      }
-    }
-
-    function calcDistancePrice(km, vehicle) {
-      const rateTable = {
-        '4': { base: 200000, mid: 10000, long: 8800 },
-        '7': { base: 250000, mid: 12000, long: 10500 },
-        '16': { base: 380000, mid: 17500, long: 15000 },
-        '9': { base: 550000, mid: 21500, long: 18500 }
-      };
-      const r = rateTable[vehicle] || rateTable['4'];
-      if (km <= 25) return r.base;
-      if (km <= 100) return Math.round((km * r.mid) / 10000) * 10000;
-      return Math.round((100 * r.mid + (km - 100) * r.long) / 10000) * 10000;
-    }
-
-    function recalculatePrice() {
-      const labelEl = document.getElementById('price-label');
-      const badgeEl = document.getElementById('route-meta-badge');
-      const totalEl = document.getElementById('total-price-display');
-      const origEl = document.getElementById('original-price-display');
-      const subEl = document.getElementById('price-subtitle');
-      if (!totalEl) return;
-
-      if (origEl) {
-        origEl.classList.add('hidden');
-        origEl.textContent = '';
-      }
-
-      // 1. TAB HỢP ĐỒNG THÁNG (B2B)
-      if (state.formTab === 'monthly') {
-        const veh = (document.getElementById('monthly-vehicle') || {}).value || '4';
-        const mode = (document.getElementById('monthly-mode') || {}).value || 'driver';
-        const quota = (document.getElementById('monthly-quota') || {}).value || '2600';
-        const eng = (document.getElementById('monthly-english') || {}).checked;
-        const vat = (document.getElementById('monthly-vat') || {}).checked;
-
-        let price = MONTHLY_BASE_PRICES[veh] || 26000000;
-        if (quota === '3000') price += 2500000;
-        if (quota === '3500') price += 4800000;
-        if (mode === 'self') price = Math.round(price * 0.7);
-        if (eng && mode === 'driver') price += 1500000;
-        if (vat) price = Math.round(price * 1.08);
-
-        if (labelEl) labelEl.textContent = 'ƯỚC TÍNH HỢP ĐỒNG THÁNG';
-        if (badgeEl) badgeEl.textContent = `${Number(quota).toLocaleString('vi-VN')} km / tháng`;
-        totalEl.textContent = formatVND(price);
-        if (subEl) {
-          subEl.textContent = `${mode === 'driver' ? '26 ngày/tháng • Gồm tài xế & bảo dưỡng' : 'Thuê tự lái dài hạn'} ${vat ? '• Đã gồm VAT 8%' : '• Chưa gồm VAT'}`;
-        }
-        state.lastPriceText = formatVND(price) + '/tháng';
-        return;
-      }
-
+// ... existing code ... -->
       // 2. TAB ĐI ĐÁNH GOLF
       if (state.formTab === 'golf') {
-        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
+        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || null;
+        if (!course) {
+          if (labelEl) labelEl.textContent = 'TRỌN GÓI 2 CHIỀU ĐI GOLF';
+          if (badgeEl) badgeEl.textContent = 'Chờ chọn Sân Golf';
+          totalEl.textContent = '— đ';
+          if (subEl) subEl.textContent = 'Nhập Điểm đón & chọn Sân Golf để xem giá trọn gói 2 chiều (gồm 6h chờ)';
+          state.lastPriceText = 'Báo giá theo sân Golf';
+          return;
+        }
         const vKey = 'p' + state.golfVehicle;
-        let base = course[vKey] || course.p7;
-        const extraPickupsCount = state.extraGolfPickups.length;
-        const extraDropoffsCount = state.extraGolfDropoffs.length;
-        const extraFee = (extraPickupsCount + extraDropoffsCount) * 50000;
-        const total = base + extraFee;
-        const kmShow = state.measuredExact ? state.measuredKm : course.km;
-        const timeShow = state.measuredExact ? formatDuration(state.measuredMinutes) : course.time;
-
-        if (labelEl) labelEl.textContent = 'TRỌN GÓI 2 CHIỀU ĐI GOLF';
-        if (badgeEl) badgeEl.textContent = `~${kmShow} km/chiều • ${timeShow}`;
-        totalEl.textContent = formatVND(total);
-        if (subEl) {
-          const extraNote = (extraPickupsCount + extraDropoffsCount) > 0
-            ? ` • Đã gồm +${formatVND(extraFee)} đón/trả thêm`
-            : '';
-          subEl.textContent = `Gồm 6h chờ 18 hố & cao tốc 2 chiều${extraNote}`;
-        }
-        state.lastPriceText = formatVND(total);
-        return;
-      }
-
-      // 3. TAB SÂN BAY & ĐI TỈNH / TOUR
-      const pickupVal = ((document.getElementById('pickup-input') || {}).value || '').toLowerCase();
-      const dropoffVal = ((document.getElementById('dropoff-input') || {}).value || '').toLowerCase();
-      const isRoundTrip = (document.getElementById('opt-roundtrip') || {}).checked;
-      const isVat = (document.getElementById('opt-vat') || {}).checked;
-      const vKey = 'p' + state.vehicle;
-
-      let oneWayBase = 0;
-      let kmShow = state.measuredKm || 28;
-      let timeShow = formatDuration(state.measuredMinutes || 40);
-
-      if (state.formTab === 'airport') {
-        const matchedDistrict = PRICING_AIRPORT_DISTRICTS.find(d =>
-          pickupVal.includes(d.district) || dropoffVal.includes(d.district)
-        );
-        if (matchedDistrict && !state.isCustomPinRoute) {
-          oneWayBase = matchedDistrict[vKey] || matchedDistrict.p4;
-          if (!state.measuredExact) {
-            kmShow = matchedDistrict.km;
-            timeShow = matchedDistrict.time;
-          }
-          if (pickupVal.includes('nội bài') && matchedDistrict.district !== 'hoàn kiếm' && matchedDistrict.district !== 'phố cổ') {
-            oneWayBase += 30000;
-          }
-        } else {
-          oneWayBase = calcDistancePrice(kmShow, state.vehicle);
-        }
-      } else {
-        const matchedRoute = PRICING_NORTHERN_ROUTES.find(r =>
-          dropoffVal.includes(r.key) || pickupVal.includes(r.key)
-        );
-        if (matchedRoute && !state.isCustomPinRoute) {
-          oneWayBase = matchedRoute[vKey] || matchedRoute.p4;
-          if (!state.measuredExact) {
-            kmShow = matchedRoute.km;
-            timeShow = matchedRoute.time;
-          }
-        } else {
-          oneWayBase = calcDistancePrice(kmShow, state.vehicle);
-        }
-      }
-
-      const extraPerPoint = state.formTab === 'airport' ? 30000 : 50000;
-      const extraPointsCount = state.extraPickups.length + state.extraDropoffs.length;
-      const stopsCount = state.formTab === 'province' ? state.stops.length : 0;
-      const extraPointsFee = extraPointsCount * extraPerPoint;
-      const stopsFee = stopsCount * 100000;
-
-      let total = oneWayBase + extraPointsFee + stopsFee;
-      let originalTotal = null;
-
-      if (isRoundTrip) {
-        originalTotal = total * 2;
-        total = Math.round((originalTotal * 0.9) / 10000) * 10000;
-      }
-      if (isVat) {
-        total = Math.round((total * 1.08) / 1000) * 1000;
-        if (originalTotal) originalTotal = Math.round((originalTotal * 1.08) / 1000) * 1000;
-      }
-
-      if (labelEl) labelEl.textContent = isRoundTrip ? 'GIÁ TRỌN GÓI 2 CHIỀU (-10%)' : 'GIÁ TRỌN GÓI 1 CHIỀU';
-      if (badgeEl) badgeEl.textContent = `~${kmShow} km • ${timeShow}`;
-      totalEl.textContent = formatVND(total);
-
-      if (origEl && originalTotal) {
-        origEl.textContent = formatVND(originalTotal);
-        origEl.classList.remove('hidden');
-      }
-
-      if (subEl) {
-        const notes = [];
-        if (state.formTab === 'airport') notes.push('Đã gồm vé cổng sân bay & 60p chờ miễn phí');
-        else notes.push('Xe riêng trọn gói theo km, không ghép khách');
-        if (extraPointsCount > 0) notes.push(`+${extraPointsCount} điểm đón/trả`);
-        if (stopsCount > 0) notes.push(`+${stopsCount} điểm ghé`);
-        if (isVat) notes.push('Đã gồm VAT 8%');
-        subEl.textContent = notes.join(' • ');
-      }
-      state.lastPriceText = formatVND(total);
-    }
-
-    // 7. XỬ LÝ GỬI FORM & PHIẾU XÁC NHẬN
-    function handleBookingSubmit(event) {
-      event.preventDefault();
-      const name = ((document.getElementById('customer-name') || {}).value || '').trim();
-      const phone = ((document.getElementById('customer-phone') || {}).value || '').trim();
-      const cleanPhone = phone.replace(/[\s.\-()]/g, '');
-
-      if (!name) {
-        showToast('Vui lòng nhập Họ tên hoặc Tên Công ty.');
-        return;
-      }
-      if (!/^(\+84|0)[0-9]{8,10}$/.test(cleanPhone)) {
-        showToast('Số điện thoại chưa đúng định dạng Việt Nam (VD: 0912345678).');
-        return;
-      }
-
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      state.lastCode = `#BVG-2026-${rand}`;
-      const codeEl = document.getElementById('modal-booking-code');
-      const detailsEl = document.getElementById('modal-booking-details');
-      if (codeEl) codeEl.textContent = state.lastCode;
-
-      const rows = [
-        ['Khách hàng', `${name} — ${phone}`]
-      ];
-
-      if (state.formTab === 'monthly') {
-        const purposeSel = document.getElementById('monthly-purpose');
-        const modeSel = document.getElementById('monthly-mode');
-        const vehSel = document.getElementById('monthly-vehicle');
-        const quotaSel = document.getElementById('monthly-quota');
-        rows.push(['Dịch vụ', 'Thuê xe Hợp đồng theo tháng (B2B)']);
-        rows.push(['Nhu cầu', purposeSel ? purposeSel.options[purposeSel.selectedIndex].text : '']);
-        rows.push(['Hình thức', modeSel ? modeSel.options[modeSel.selectedIndex].text : '']);
-        rows.push(['Dòng xe', vehSel ? vehSel.options[vehSel.selectedIndex].text : '']);
-        rows.push(['Định mức', quotaSel ? quotaSel.options[quotaSel.selectedIndex].text : '']);
+// ... existing code ... -->
       } else if (state.formTab === 'golf') {
-        const course = GOLF_COURSES.find(c => c.id === state.golfCourseId) || GOLF_COURSES[0];
-        const pickupMain = (document.getElementById('golf-pickup') || {}).value || '';
-        const extraP = state.extraGolfPickups.filter(s => s.trim());
-        const extraD = state.extraGolfDropoffs.filter(s => s.trim());
-        const dt = (document.getElementById('golf-datetime') || {}).value || '';
-        rows.push(['Dịch vụ', 'Thuê xe đi đánh Golf VIP (Khứ hồi + 6h chờ)']);
-        rows.push(['Điểm đón', [pickupMain, ...extraP].join(' → ')]);
-        rows.push(['Sân Golf / Trả', [course.name, ...extraD].join(' → ')]);
-        rows.push(['Đoàn Golfer', `${state.golfers} Golfer • ${state.golfBags} bộ gậy • ${VEHICLE_LABELS[state.golfVehicle]}`]);
-        if (dt) rows.push(['Giờ đón', dt.replace('T', ' ')]);
-      } else {
-        const pickupMain = (document.getElementById('pickup-input') || {}).value || '';
-        const dropoffMain = (document.getElementById('dropoff-input') || {}).value || '';
-        const extraP = state.extraPickups.filter(s => s.trim());
-        const extraD = state.extraDropoffs.filter(s => s.trim());
-        const activeStops = state.formTab === 'province' ? state.stops.filter(s => s.trim()) : [];
-        const dt = (document.getElementById('pickup-datetime') || {}).value || '';
-        const rt = (document.getElementById('opt-roundtrip') || {}).checked;
-        rows.push(['Dịch vụ', state.formTab === 'airport' ? 'Đưa đón Sân bay Nội Bài' : 'Thuê xe Đi tỉnh / Du lịch']);
-        rows.push(['Điểm đón', [pickupMain, ...extraP].join(' → ')]);
-        if (activeStops.length > 0) rows.push(['Điểm ghé', activeStops.join(' → ')]);
-        rows.push(['Điểm trả', [dropoffMain, ...extraD].join(' → ')]);
-        rows.push(['Xe & Hành lý', `${VEHICLE_LABELS[state.vehicle]} • ${state.passengers} khách • ${state.luggage} vali${rt ? ' • 2 chiều' : ''}`]);
-        if (dt) rows.push(['Giờ đón', dt.replace('T', ' ')]);
+        const gpEl = document.getElementById('golf-pickup');
+        const gcEl = document.getElementById('golf-course');
+        if (!gpEl || !gpEl.value.trim()) {
+          showToast('Vui lòng nhập Điểm đón Golfer trước khi đặt xe.');
+          if (gpEl) gpEl.focus();
+          return;
+        }
+        if (!state.golfCourseId) {
+          showToast('Vui lòng chọn Sân Golf đến trước khi đặt xe.');
+          if (gcEl) gcEl.focus();
+          return;
+        }
       }
-
-      rows.push(['Giá trọn gói', `<strong class="text-navy text-sm">${escapeHtml(state.lastPriceText)}</strong>`]);
-
-      if (detailsEl) {
-        detailsEl.innerHTML = rows.map(([k, v]) => `
-          <div class="flex items-start justify-between gap-3 py-1 border-b border-slate-100 last:border-0">
-            <span class="text-slate-500 font-semibold shrink-0">${escapeHtml(k)}:</span>
-            <span class="text-right font-semibold text-ink">${k === 'Giá trọn gói' ? v : escapeHtml(v)}</span>
-          </div>
-        `).join('');
-      }
-
-      openModal('booking-modal');
-    }
-
-    function copyBookingCode() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(state.lastCode).then(() => {
-          showToast('Đã sao chép mã đơn ' + state.lastCode);
-        }).catch(() => {
-          showToast('Mã đơn của bạn: ' + state.lastCode);
-        });
-      } else {
-        showToast('Mã đơn của bạn: ' + state.lastCode);
-      }
-    }
-
+// ... existing code ... -->
     // 8. RENDER 34 SÂN GOLF MIỀN BẮC (DROPDOWN + LỌC KHU VỰC + TÌM KIẾM + BẢNG GIÁ)
     function populateGolfDropdown() {
       const sel = document.getElementById('golf-course');
       if (!sel) return;
       const regions = [...new Set(GOLF_COURSES.map(c => c.region))];
-      sel.innerHTML = regions.map(reg => {
+      sel.innerHTML = `<option value="">-- Chọn Sân Golf Miền Bắc --</option>` + regions.map(reg => {
         const items = GOLF_COURSES.filter(c => c.region === reg);
         return `<optgroup label="${escapeHtml(reg)} (${items.length} sân)">
           ${items.map(c => `<option value="${c.id}" ${c.id === state.golfCourseId ? 'selected' : ''}>${escapeHtml(c.name)} — ${c.km} km</option>`).join('')}
         </optgroup>`;
       }).join('');
     }
-
-    function renderGolfRegionFilters() {
-      const wrap = document.getElementById('golf-region-filters');
-      if (!wrap) return;
-      const regions = ['Tất cả', ...new Set(GOLF_COURSES.map(c => c.region))];
-      wrap.innerHTML = regions.map(reg => {
-        const count = reg === 'Tất cả' ? GOLF_COURSES.length : GOLF_COURSES.filter(c => c.region === reg).length;
-        const active = state.activeGolfRegion === reg;
-        return `<button type="button" onclick="selectGolfRegion('${escapeHtml(reg)}')"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? 'bg-golf text-white border-golf shadow-sm' : 'bg-ice/70 text-slate-600 border-line hover:bg-golfbg hover:text-golf'}">
-          ${escapeHtml(reg)} <span class="opacity-75">(${count})</span>
-        </button>`;
-      }).join('');
-    }
-
-    function selectGolfRegion(region) {
-      state.activeGolfRegion = region;
-      state.showAllGolf = region !== 'Tất cả';
-      renderGolfRegionFilters();
-      renderGolfTable();
-    }
-
-    function onGolfSearch(val) {
-      state.golfSearchQuery = (val || '').trim().toLowerCase();
-      renderGolfTable();
-    }
-
-    function toggleShowAllGolf() {
-      state.showAllGolf = !state.showAllGolf;
-      renderGolfTable();
-    }
-
-    function renderGolfTable() {
-      const tbody = document.getElementById('golf-table-body');
-      const countBadge = document.getElementById('golf-count-badge');
-      const moreWrap = document.getElementById('golf-more-wrap');
-      const moreBtn = document.getElementById('golf-more-btn');
-      if (!tbody) return;
-
-      const filtered = GOLF_COURSES.filter(c => {
-        const matchReg = state.activeGolfRegion === 'Tất cả' || c.region === state.activeGolfRegion;
-        const matchSearch = !state.golfSearchQuery ||
-          c.name.toLowerCase().includes(state.golfSearchQuery) ||
-          c.region.toLowerCase().includes(state.golfSearchQuery);
-        return matchReg && matchSearch;
-      });
-
-      if (countBadge) countBadge.textContent = `${filtered.length} sân`;
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">Không tìm thấy sân Golf phù hợp với từ khóa "${escapeHtml(state.golfSearchQuery)}".</td></tr>`;
-        if (moreWrap) moreWrap.classList.add('hidden');
-        return;
-      }
-
-      const limit = (state.showAllGolf || state.golfSearchQuery) ? filtered.length : 10;
-      const visible = filtered.slice(0, limit);
-
-      tbody.innerHTML = visible.map(c => `
-        <tr class="hover:bg-golfbg/40 transition">
-          <td class="py-3 px-4">
-            <div class="font-bold text-ink text-xs sm:text-sm">${escapeHtml(c.name)}</div>
-          </td>
-          <td class="py-3 px-4">
-            <span class="inline-block px-2 py-0.5 rounded-lg bg-ice border border-line text-[11px] font-bold text-navy">${escapeHtml(c.region)}</span>
-            <span class="ml-1 text-[11px] font-semibold text-golf">${escapeHtml(c.holes)}</span>
-          </td>
-          <td class="py-3 px-4 text-xs text-slate-600 font-medium">${c.km} km • ${escapeHtml(c.time)}</td>
-          <td class="py-3 px-4 font-extrabold text-golf text-xs sm:text-sm">${formatVND(c.p7)}</td>
-          <td class="py-3 px-4 font-bold text-navy text-xs sm:text-sm">${formatVND(c.p16)}</td>
-          <td class="py-3 px-4 font-bold text-slate-700 text-xs sm:text-sm">${formatVND(c.p9)}</td>
-          <td class="py-3 px-4 text-right">
-            <button type="button" onclick="bookGolfCourse('${c.id}')" class="px-3 py-1.5 rounded-xl bg-golf hover:bg-navy text-white text-xs font-bold transition">
-              Đặt xe
-            </button>
-          </td>
-        </tr>
-      `).join('');
-
-      if (moreWrap && moreBtn) {
-        if (filtered.length > 10 && !state.golfSearchQuery) {
-          moreWrap.classList.remove('hidden');
-          moreBtn.textContent = state.showAllGolf
-            ? 'Thu gọn danh sách sân Golf ↑'
-            : `Xem tất cả ${filtered.length} sân Golf Miền Bắc ↓`;
-        } else {
-          moreWrap.classList.add('hidden');
-        }
-      }
-    }
-
-    function bookGolfCourse(courseId) {
-      const course = GOLF_COURSES.find(c => c.id === courseId);
-      if (!course) return;
-      state.golfCourseId = courseId;
-      const sel = document.getElementById('golf-course');
-      if (sel) sel.value = courseId;
-      setFormTab('golf');
-      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth' });
-      showToast(`Đã chọn ${course.name} — Bản đồ đang đo tuyến đường bộ!`);
-    }
-
-    // 9. RENDER HỢP ĐỒNG THEO THÁNG B2B
-    function renderMonthlyPackages() {
-      const grid = document.getElementById('monthly-cards-grid');
-      if (!grid) return;
-      grid.innerHTML = MONTHLY_PACKAGES.map(pkg => `
-        <div class="rounded-2xl p-5 border flex flex-col justify-between transition ${pkg.featured ? 'bg-gradient-to-b from-ice to-white border-azure shadow-soft ring-1 ring-azure/20' : 'bg-white border-line shadow-card hover:border-azure/50'}">
-          <div>
-            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${pkg.featured ? 'bg-navy text-white' : 'bg-ice text-navy border border-line'}">${escapeHtml(pkg.badge)}</span>
-            <h3 class="font-display text-lg font-extrabold text-ink mt-3">${escapeHtml(pkg.title)}</h3>
-            <p class="text-xs font-semibold text-azure mt-1">${escapeHtml(pkg.vehicle)}</p>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="font-display text-2xl font-extrabold text-navy">${formatVND(pkg.price)}</span>
-              <span class="text-xs text-slate-500 font-medium">/ tháng</span>
-            </div>
-            <ul class="mt-4 space-y-2 text-xs text-slate-600">
-              ${pkg.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-azure font-bold">✓</span><span>${escapeHtml(h)}</span></li>`).join('')}
-            </ul>
-          </div>
-          <button type="button" onclick="selectMonthlyPackage('${pkg.id}')" class="mt-5 w-full py-2.5 rounded-xl font-bold text-xs transition ${pkg.featured ? 'bg-navy hover:bg-azure text-white' : 'bg-ice hover:bg-navy text-navy hover:text-white border border-line'}">
-            Nhận báo giá gói này →
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function selectMonthlyPackage(pkgId) {
-      const pkg = MONTHLY_PACKAGES.find(p => p.id === pkgId);
-      if (!pkg) return;
-      const vSel = document.getElementById('monthly-vehicle');
-      const pSel = document.getElementById('monthly-purpose');
-      const qSel = document.getElementById('monthly-quota');
-      if (vSel) vSel.value = pkg.id;
-      if (pSel) pSel.value = pkg.purpose;
-      if (qSel) qSel.value = pkg.quota;
-      setFormTab('monthly');
-      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth' });
-      showToast(`Đã chọn ${pkg.title} — Nhập SĐT/Email để nhận báo giá VAT 8%!`);
-    }
-
-    // 10. RENDER KHÁM PHÁ MIỀN BẮC (LỌC 2 TẦNG + MODAL CẨM NANG)
-    function renderDiscoveryFilters() {
-      const provWrap = document.getElementById('province-filters');
-      const catWrap = document.getElementById('category-filters');
-      const provinces = ['Tất cả', ...new Set(DISCOVERY_ITEMS.map(d => d.province))];
-      const categories = ['Tất cả', 'Điểm du lịch', 'Ăn uống', 'Check-in', 'Sân Golf'];
-
-      if (provWrap) {
-        provWrap.innerHTML = provinces.map(p => {
-          const active = state.activeProvince === p;
-          return `<button type="button" onclick="filterProvince('${escapeHtml(p)}')"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-600 border-line hover:border-azure hover:text-navy'}">
-            ${escapeHtml(p)}
-          </button>`;
-        }).join('');
-      }
-
-      if (catWrap) {
-        catWrap.innerHTML = categories.map(c => {
-          const active = state.activeCategory === c;
-          const isGolfCat = c === 'Sân Golf';
-          return `<button type="button" onclick="filterCategory('${escapeHtml(c)}')"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${active ? (isGolfCat ? 'bg-golf text-white border-golf' : 'bg-azure text-white border-azure') : 'bg-white text-slate-600 border-line hover:bg-blue-50 hover:text-navy'}">
-            ${escapeHtml(c)}
-          </button>`;
-        }).join('');
-      }
-    }
-
-    function filterProvince(prov) {
-      state.activeProvince = prov;
-      renderDiscoveryFilters();
-      renderDiscoveryGrid();
-    }
-
-    function filterCategory(cat) {
-      state.activeCategory = cat;
-      renderDiscoveryFilters();
-      renderDiscoveryGrid();
-    }
-
-    function toggleShowAllDiscovery() {
-      state.showAllDiscovery = !state.showAllDiscovery;
-      renderDiscoveryGrid();
-    }
-
-    function renderDiscoveryGrid() {
-      const grid = document.getElementById('discovery-grid');
-      const moreWrap = document.getElementById('discovery-more-wrap');
-      const moreBtn = document.getElementById('discovery-more-btn');
-      if (!grid) return;
-
-      const filtered = DISCOVERY_ITEMS.filter(item => {
-        const matchP = state.activeProvince === 'Tất cả' || item.province === state.activeProvince;
-        const matchC = state.activeCategory === 'Tất cả' || item.category === state.activeCategory;
-        return matchP && matchC;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-500 bg-white rounded-2xl border border-line">Chưa có bài viết cho bộ lọc này. Hãy chọn "Tất cả" để xem trọn bộ cẩm nang Miền Bắc.</div>`;
-        if (moreWrap) moreWrap.classList.add('hidden');
-        return;
-      }
-
-      const limit = state.showAllDiscovery ? filtered.length : 6;
-      const visible = filtered.slice(0, limit);
-
-      grid.innerHTML = visible.map(item => {
-        const isGolf = item.category === 'Sân Golf';
-        return `
-          <article class="bg-white rounded-2xl border border-line shadow-card overflow-hidden flex flex-col justify-between group hover:shadow-soft transition">
-            <div>
-              <div class="relative h-44 overflow-hidden cursor-pointer" onclick="openGuideModal('${item.id}')">
-                <img src="${item.img}" alt="${escapeHtml(item.title)}" onerror="handleImgError(this, '${isGolf ? 'golf' : 'dest'}')"
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                <div class="absolute top-2.5 left-2.5 flex gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-navy shadow-sm">${escapeHtml(item.province)}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isGolf ? 'bg-golf text-white' : 'bg-azure text-white'} shadow-sm">${escapeHtml(item.category)}</span>
-                </div>
-              </div>
-              <div class="p-4 space-y-2">
-                <div class="text-[11px] font-semibold text-azure">📍 ${escapeHtml(item.distance)}</div>
-                <h3 onclick="openGuideModal('${item.id}')" class="font-display text-base font-extrabold text-ink leading-snug cursor-pointer hover:text-azure transition">
-                  ${escapeHtml(item.title)}
-                </h3>
-                <div class="p-2.5 rounded-xl bg-ice border border-line text-[11px] text-slate-600 leading-relaxed">
-                  <strong class="text-navy">💡 Mẹo tài xế bản địa:</strong> ${escapeHtml(item.driverTip)}
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-              <button type="button" onclick="openGuideModal('${item.id}')" class="text-xs font-bold text-slate-600 hover:text-navy transition">
-                Đọc cẩm nang →
-              </button>
-              <button type="button" onclick="bookDestinationById('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition ${isGolf ? 'bg-golf hover:bg-navy' : 'bg-navy hover:bg-azure'}">
-                Đặt xe đi điểm này
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      if (moreWrap && moreBtn) {
-        if (filtered.length > 6) {
-          moreWrap.classList.remove('hidden');
-          moreBtn.textContent = state.showAllDiscovery
-            ? 'Thu gọn danh sách ↑'
-            : `Xem thêm ${filtered.length - 6} điểm đến khác ↓`;
-        } else {
-          moreWrap.classList.add('hidden');
-        }
-      }
-    }
-
-    function openGuideModal(id) {
-      const item = DISCOVERY_ITEMS.find(d => d.id === id);
-      if (!item) return;
-      const badge = document.getElementById('guide-modal-badge');
-      const title = document.getElementById('guide-modal-title');
-      const body = document.getElementById('guide-modal-body');
-      const isGolf = item.category === 'Sân Golf';
-
-      if (badge) {
-        badge.textContent = `${item.province} • ${item.category}`;
-        badge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white ${isGolf ? 'bg-golf' : 'bg-navy'}`;
-      }
-      if (title) title.textContent = item.title;
-      if (body) {
-        body.innerHTML = `
-          <img src="${item.img}" alt="${escapeHtml(item.title)}" onerror="handleImgError(this, '${isGolf ? 'golf' : 'dest'}')" class="w-full h-52 object-cover rounded-2xl border border-line" />
-          <div class="text-xs font-bold text-azure">📍 ${escapeHtml(item.distance)}</div>
-          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.guide)}</p>
-          <div class="p-3.5 rounded-2xl bg-ice border border-line text-xs text-slate-700 leading-relaxed">
-            <div class="font-bold text-navy mb-1">💡 Kinh nghiệm thực tế từ tài xế BắcViệt Go:</div>
-            <p>${escapeHtml(item.driverTip)}</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-navy to-azure text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] text-blue-100 font-semibold">Bạn định đi cung đường này?</div>
-              <div class="font-display text-sm font-bold">Xe riêng 4–16 chỗ &amp; Carnival đưa đón tận nơi</div>
-            </div>
-            <button type="button" onclick="closeModal('guide-modal'); bookDestinationById('${item.id}');" class="px-4 py-2.5 rounded-xl bg-white text-navy font-bold text-xs hover:bg-blue-50 transition shrink-0">
-              Đặt xe ngay →
-            </button>
-          </div>
-        `;
-      }
-      openModal('guide-modal');
-    }
-
-    function bookDestinationById(id) {
-      const item = DISCOVERY_ITEMS.find(d => d.id === id);
-      if (!item) return;
-
-      if (item.bookMode === 'golf' && item.golfCourseId) {
-        bookGolfCourse(item.golfCourseId);
-        return;
-      }
-
-      if (item.bookMode === 'airport') {
-        setFormTab('airport');
-        const p = document.getElementById('pickup-input');
-        const d = document.getElementById('dropoff-input');
-        if (p) p.value = 'Sân bay Nội Bài (Ga T1/T2)';
-        if (d) d.value = item.targetLocation;
-      } else {
-        setFormTab('province');
-        const p = document.getElementById('pickup-input');
-        const d = document.getElementById('dropoff-input');
-        if (p) p.value = 'Phố cổ Hà Nội (Hoàn Kiếm)';
-        if (d) d.value = item.targetLocation;
-        state.stops = [item.stopName];
-        renderStops();
-      }
-
-      state.customCoords.pickup = null;
-      state.customCoords.dropoff = null;
-      state.isCustomPinRoute = false;
-      state.measuredExact = false;
-      recalculatePrice();
-      scheduleMapUpdate(true);
-      document.getElementById('dat-xe').scrollIntoView({ behavior: 'smooth' });
-      showToast(`Đã điền sẵn lộ trình đi ${item.stopName} vào Form!`);
-    }
-
-    // 11. RENDER FAQ ACCORDION
-    function renderFaqs() {
-      const wrap = document.getElementById('faq-list');
-      if (!wrap) return;
-      wrap.innerHTML = FAQS.map((f, idx) => {
-        const isOpen = state.openFaqIndex === idx;
-        return `
-          <div class="rounded-2xl border transition ${isOpen ? 'border-azure bg-ice/50 shadow-card' : 'border-line bg-white hover:border-blue-200'}">
-            <button type="button" onclick="toggleFaq(${idx})" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3">
-              <span class="font-display text-sm font-bold text-ink">${escapeHtml(f.q)}</span>
-              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-extrabold transition ${isOpen ? 'bg-navy text-white rotate-180' : 'bg-ice text-navy'}">⌄</span>
-            </button>
-            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              ${escapeHtml(f.a)}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleFaq(idx) {
-      state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
-      renderFaqs();
-    }
-
-    // 12. KHỞI TẠO TOÀN BỘ ỨNG DỤNG KHI TẢI TRANG
-    function setDefaultDatetimes() {
-      const now = new Date();
-      now.setHours(now.getHours() + 2, 0, 0, 0);
-      const pad = n => String(n).padStart(2, '0');
-      const localISO = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
-      const elStd = document.getElementById('pickup-datetime');
-      const elGolf = document.getElementById('golf-datetime');
-      if (elStd) elStd.value = localISO;
-      if (elGolf) {
-        const tmr = new Date(now.getTime() + 86400000);
-        elGolf.value = `${tmr.getFullYear()}-${pad(tmr.getMonth() + 1)}-${pad(tmr.getDate())}T05:30`;
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeModal('booking-modal');
-        closeModal('guide-modal');
-        closeModal('gmaps-modal');
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      setDefaultDatetimes();
-      populateGolfDropdown();
-      renderGolfRegionFilters();
-      renderGolfTable();
-      renderMonthlyPackages();
-      renderDiscoveryFilters();
-      renderDiscoveryGrid();
-      renderFaqs();
-      initLeafletMap();
-      recalculatePrice();
-      scheduleMapUpdate(true);
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
